@@ -1320,60 +1320,68 @@ static void forward_test_and_execute_revelations_recursive(move_effect_journal_i
           record_decision_outcome("%s","the revealed piece isn't here (any more?)");
           REPORT_DEADEND;
         }
-        else if (get_walk_of_piece_on_square(on)==walk_revealed
-                 && TSTFLAG(being_solved.spec[on],side_revealed))
-        {
-          PieceIdType const id_revealed = GetPieceId(flags_revealed);
-
-          PieceIdType const id_original = GetPieceId(entry->u.revelation_of_placed_piece.flags_original);
-          purpose_type const purpose_original = motivation[id_original].last.purpose;
-
-          square const on = entry->u.revelation_of_placed_piece.on;
-          PieceIdType const id_on_board = GetPieceId(being_solved.spec[on]);
-
-          reveal_placed(entry);
-
-          TraceSquare(on);
-          TraceEOL();
-          TraceValue("%u",id_revealed);
-          TraceWalk(entry->u.revelation_of_placed_piece.walk_revealed);
-          TraceEOL();
-          TraceValue("%u",id_on_board);
-          TraceWalk(being_solved.board[on]);
-          TraceEOL();
-          TraceValue("%u",id_original);
-          TraceWalk(entry->u.revelation_of_placed_piece.walk_original);
-          TraceEOL();
-
-          /*
-           assert(id_revealed==id_on_board); doesn't hold:
-           *  begin
-              pieces white ke2 pc4 black ke8 bg7 pc5h5
-              total 3
-              stip h#3.5
-              option movenumbers start 1:16:4:2:4:1 upto 1:16:4:2:4:1
-              end
-           */
-
-          /* the following distinction isn't strictly necessary, but it clarifies nicely
-           * that the two ids may be, but aren't necessarily equal */
-          if (id_revealed==id_original)
-            forward_test_and_execute_revelations_recursive(curr+1);
-          else
-          {
-            motivation[id_original].last.purpose = purpose_none;
-            forward_test_and_execute_revelations_recursive(curr+1);
-            motivation[id_original].last.purpose = purpose_original;
-          }
-
-          unreveal_placed(entry);
-        }
         else
         {
-          assert(play_phase==play_validating_mate);
-          TraceText("the revelation has been violated - terminating redoing effects with this ply\n");
-          record_decision_outcome("%s","the revelation has been violated - terminating redoing effects with this ply");
-          REPORT_DEADEND;
+          piece_walk_type const walk_on_board = get_walk_of_piece_on_square(on);
+          Side const side_on_board = TSTFLAG(being_solved.spec[on],White) ? White : Black;
+
+          TraceWalk(walk_on_board);
+          TraceEnumerator(Side,side_on_board);
+          TraceEOL();
+
+          if (walk_on_board==walk_revealed && side_on_board==side_revealed)
+          {
+            PieceIdType const id_revealed = GetPieceId(flags_revealed);
+
+            PieceIdType const id_original = GetPieceId(entry->u.revelation_of_placed_piece.flags_original);
+            purpose_type const purpose_original = motivation[id_original].last.purpose;
+
+            square const on = entry->u.revelation_of_placed_piece.on;
+            PieceIdType const id_on_board = GetPieceId(being_solved.spec[on]);
+
+            reveal_placed(entry);
+
+            TraceSquare(on);
+            TraceEOL();
+            TraceValue("%u",id_revealed);
+            TraceWalk(entry->u.revelation_of_placed_piece.walk_revealed);
+            TraceEOL();
+            TraceValue("%u",id_on_board);
+            TraceWalk(being_solved.board[on]);
+            TraceEOL();
+            TraceValue("%u",id_original);
+            TraceWalk(entry->u.revelation_of_placed_piece.walk_original);
+            TraceEOL();
+
+            /*
+             assert(id_revealed==id_on_board); doesn't hold:
+             *  begin
+                pieces white ke2 pc4 black ke8 bg7 pc5h5
+                total 3
+                stip h#3.5
+                option movenumbers start 1:16:4:2:4:1 upto 1:16:4:2:4:1
+                end
+             */
+
+            /* the following distinction isn't strictly necessary, but it clarifies nicely
+             * that the two ids may be, but aren't necessarily equal */
+            if (id_revealed==id_original)
+              forward_test_and_execute_revelations_recursive(curr+1);
+            else
+            {
+              motivation[id_original].last.purpose = purpose_none;
+              forward_test_and_execute_revelations_recursive(curr+1);
+              motivation[id_original].last.purpose = purpose_original;
+            }
+
+            unreveal_placed(entry);
+          }
+          else
+          {
+            TraceText("the revelation has been violated - terminating redoing effects with this ply\n");
+            record_decision_outcome("%s","the revelation has been violated - terminating redoing effects with this ply");
+            REPORT_DEADEND;
+          }
         }
         break;
       }

@@ -39,4 +39,11 @@ Stip s#1
 Cond bicolores dangercirce
 Opti Var 
 
+NextProblem
+
+title 4.103 produced forward_test_and_execute_revelations_recursive: Assertion `play_phase==play_validating_mate' failed after 6:Pg7-h8=Q 7:Sg6-h8 8:Rf6-h6
+pieces white kf7 rf6 pg7 total 2
+stip h#1.5
+option movenum start 23:1:11 upto 23:1:11
+
 end

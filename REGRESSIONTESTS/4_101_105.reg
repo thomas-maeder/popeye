@@ -189,3 +189,40 @@ solution finished.
 solution finished.
 
 
+
+4.103 produced forward_test_and_execute_revelations_recursive: Assertion `play_phase==play_validating_mate' failed after 6:Pg7-h8=Q 7:Sg6-h8 8:Rf6-h6
+
++---a---b---c---d---e---f---g---h---+
+|                                   |
+8   .   .   .   .   .   .   .   .   8
+|                                   |
+7   .   .   .   .   .   K   P   .   7
+|                                   |
+6   .   .   .   .   .   R   .   .   6
+|                                   |
+5   .   .   .   .   .   .   .   .   5
+|                                   |
+4   .   .   .   .   .   .   .   .   4
+|                                   |
+3   .   .   .   .   .   .   .   .   3
+|                                   |
+2   .   .   .   .   .   .   .   .   2
+|                                   |
+1   .   .   .   .   .   .   .   .   1
+|                                   |
++---a---b---c---d---e---f---g---h---+
+  h#1.5                3 + 0 + 2 TI
+
+ 23  ([+bTIh8]g7*h8=Q )
+ 23:1  (TI~*h8 )
+ 23:1:11  (Rf6-h6 )
+  1...[+bTIh8]g7*h8=Q   2.TI~*h8[h8=bK] Rf6-h6 #
+  add_to_move_generation_stack:          51
+                     play_move:          65
+ is_white_king_square_attacked:           0
+ is_black_king_square_attacked:           8
+                  TI decisions:         166
+
+solution finished.
+
+
