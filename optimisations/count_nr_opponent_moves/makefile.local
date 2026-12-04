@@ -1,6 +1,0 @@
-# -*- Makefile -*-
-#
-SRC_CFILES = move_generator.c opponent_moves_counter.c prioriser.c
-INCLUDES =  move_generator.h opponent_moves_counter.h prioriser.h
-
-include makefile.rules $(CURRPWD)depend

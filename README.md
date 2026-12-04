@@ -16,11 +16,36 @@ It was later converted into C by Norbert Geissler.
 Development of most features has been done in C.
 
 
+## Building from source
+
+Popeye uses GNU Autotools. From the top level of the source tree, run:
+
+```
+./configure
+make
+make install
+```
+
+This builds and installs the `py` executable. By default it is installed in
+`/usr/local/bin`; use `./configure --prefix=...` to choose another location.
+`make -j$(nproc)` is a faster way to build.
+
+The platform implementation defaults to `unix`. Other implementations can be
+selected with `./configure --with-platform=PLATFORM`, where `PLATFORM` is one of
+`unix`, `other`, `dos`, `windows32` or `windows64`.
+
+If you change `configure.ac` or any `Makefile.am`, regenerate the build system
+with `./autogen.sh` (this requires Autoconf, Automake and a recent GNU make).
+
+The example and regression suites in `BEISPIEL`, `EXAMPLES`, `TESTS` and
+`REGRESSIONS` are not built or installed by default.
+
 ## Portability
 
-Popeye can be easily compiled using make and e.g. gcc for Linux and other Unix-oid
-operating systems. Depending on the availability of cross-compilers, executables for
-Windows and MacOS are provided for released versions.
+Popeye can be compiled with any reasonably standard C compiler, such as gcc or
+clang, on Linux and other Unix-like operating systems. Depending on the
+availability of cross-compilers, executables for Windows and MacOS are provided
+for released versions.
 
 Popeye is known to have been compiled for other platforms, e.g. Android or WebAssembly.
 

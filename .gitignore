@@ -7,7 +7,16 @@
 .project
 .cproject
 makefile
+Makefile
+.deps/
+.dirstamp
+autom4te.cache/
+config.log
+config.status
+configure~
+*~
 py
 pymacos
 gengmarr
+pygmarr.c
 .settings

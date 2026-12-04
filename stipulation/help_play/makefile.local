@@ -1,6 +1,0 @@
-# -*- Makefile -*-
-#
-SRC_CFILES = adapter.c branch.c
-INCLUDES = adapter.h branch.h
-
-include makefile.rules $(CURRPWD)depend

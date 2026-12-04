@@ -1,8 +1,0 @@
-# -*- Makefile -*-
-#
-
-SRC_CFILES = maxmem.c maxtime.c pytime.c priority.c beep.c tmpfile.c
-
-INCLUDES = mac.h
-
-include makefile.rules $(CURRPWD)depend

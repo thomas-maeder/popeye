@@ -1,7 +1,0 @@
-# -*- Makefile -*-
-#
-SRC_CFILES = maxsolutions.c initialiser.c guard.c
-
-INCLUDES = maxsolutions.h initialiser.h guard.h
-
-include makefile.rules $(CURRPWD)depend

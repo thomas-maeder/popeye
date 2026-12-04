@@ -1,6 +1,0 @@
-# -*- Makefile -*-
-#
-SRC_CFILES = half.c
-INCLUDES = neutral.h half.h
-
-include makefile.rules $(CURRPWD)depend

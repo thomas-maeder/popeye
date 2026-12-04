@@ -1,28 +1,31 @@
-To install on MacOS (tested on an M2 Macbook Pro in 2023 under MacOS Monerey):
+To install on macOS:
 
-1. Popeye's build system requires an up-to-date `clang`, `ld` etc. which are not provided by Apple by default.
-
-```
-$ brew install llvm
-```
-
-2. Either copy the following lines into your .zshrc to point at the newly installed tools, or execute the following commands in a shell where you will be building Popeye:
+1. Install the Xcode command line tools (which provide `clang` and `make`):
 
 ```
-export PATH="/opt/homebrew/opt/llvm/bin:$PATH"
-export LDFLAGS="-L/opt/homebrew/opt/llvm/lib"
-export CPPFLAGS="-I/opt/homebrew/opt/llvm/include" 
+$ xcode-select --install
 ```
 
-3. At the top level of the Popeye source code distribution, edit `makefile.defaults`. Find the line that says `TOOLCHAIN` and ensure it is pointing at `clang`:
+2. At the top level of the Popeye source code distribution, configure and build:
 
 ```
-TOOLCHAIN=clang
+$ ./configure
+$ make -j$(sysctl -n hw.ncpu)
 ```
 
-4. Now simply run `make -f makefile.unx`, which, after compiling and linking 500-odd source files, should result in a working Popeye binary called `py` in the current directory.
+This should result in a working Popeye binary called `py` in the current
+directory. To install it, run `sudo make install` (or `make install` with a
+prefix you can write to, set via `./configure --prefix=...`).
 
-5. (Optional: basic testing) Launch `py` with no arguments. It should display the following header (or some variation, depending on your MacOS version):
+If you prefer a newer LLVM toolchain, install it with `brew install llvm` and
+configure Popeye with that compiler, for example:
+
+```
+$ ./configure CC=/opt/homebrew/opt/llvm/bin/clang
+```
+
+3. (Optional: basic testing) Launch `py` with no arguments. It should display
+the following header (or some variation, depending on your macOS version):
 
 `Popeye Darwin-21.6.0-arm-64Bit v4.87 (1024 MB)`
 
@@ -49,4 +52,6 @@ Popeye should respond by solving the problem, then exiting with no errors:
 solution finished. Time = 0.018 s
 ```
 
-6. (Optional: comprehensive testing) Run any of the self-test scripts (`solveExamples.sh` is quite comprehensive, for instance) to confirm all functionality works.
+4. (Optional: comprehensive testing) Run any of the self-test scripts
+(`solveExamples.sh` is quite comprehensive, for instance) to confirm all
+functionality works.

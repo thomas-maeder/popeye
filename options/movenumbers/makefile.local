@@ -1,7 +1,0 @@
-# -*- Makefile -*-
-#
-SRC_CFILES = restart_guard_intelligent.c
-
-INCLUDES = restart_guard_intelligent.h
-
-include makefile.rules $(CURRPWD)depend

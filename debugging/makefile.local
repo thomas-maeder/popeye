@@ -1,7 +1,0 @@
-# -*- Makefile -*-
-#
-SRC_CFILES = assert.c measure.c trace.c has_solution_type.c
-
-INCLUDES = assert.h measure.h trace.h
-
-include makefile.rules $(CURRPWD)depend
