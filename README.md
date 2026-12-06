@@ -36,7 +36,7 @@ The platform implementation defaults to `unix`. Other implementations can be
 selected with `./configure --with-platform=PLATFORM`, where `PLATFORM` is one of `unix`, `windows64`, `dos`, `windows32`, or `other`.
 
 If you change `configure.ac` or any `Makefile.am`, regenerate the build system
-with `./autogen.sh` (this requires Autoconf, Automake and a recent GNU make).
+with `./autogen.sh` (this requires autoconf, automake and a recent GNU make).
 
 The example and regression suites in `BEISPIEL`, `EXAMPLES`, `TESTS` and
 `REGRESSIONS` are not built or installed by default.
@@ -53,6 +53,8 @@ Popeye is known to have been compiled for other platforms, e.g. Android or WebAs
 ### Configuration examples
 
 #### Compiler selection
+
+The selected compiler must support C99 or more recent.
 
 ```
 ./configure CC=gcc
