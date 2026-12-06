@@ -116,6 +116,11 @@ endif
 AM_CPPFLAGS = -I$(top_srcdir) -I$(top_builddir)
 DEFAULT_INCLUDES =
 
+CC_FOR_BUILD = @CC_FOR_BUILD@
+CFLAGS_FOR_BUILD = @CFLAGS_FOR_BUILD@
+CPPFLAGS_FOR_BUILD = @CPPFLAGS_FOR_BUILD@
+LDFLAGS_FOR_BUILD = @LDFLAGS_FOR_BUILD@
+
 bin_PROGRAMS = py
 noinst_PROGRAMS = gengmarr
 
@@ -222,6 +227,16 @@ py_LDADD = \
 
 gengmarr_SOURCES = gengmarr.c position/position.c position/board.c
 gengmarr_CPPFLAGS = $(AM_CPPFLAGS) -DAUXILIARY
+
+# gengmarr runs on the build machine, not on the target machine.  Link it
+# without $(LIBS), which is reserved for the target executable.
+gengmarr_LINK = $(CC_FOR_BUILD) $(AM_CFLAGS) $(CFLAGS_FOR_BUILD) $(AM_LDFLAGS) $(LDFLAGS_FOR_BUILD) -o $@
+gengmarr$(EXEEXT): $(gengmarr_OBJECTS) $(gengmarr_DEPENDENCIES) $(EXTRA_gengmarr_DEPENDENCIES)
+	@rm -f gengmarr$(EXEEXT)
+	$(AM_V_GEN)$(gengmarr_LINK) $(gengmarr_OBJECTS) $(gengmarr_LDADD)
+$(gengmarr_OBJECTS): CC = $(CC_FOR_BUILD)
+$(gengmarr_OBJECTS): CFLAGS = $(CFLAGS_FOR_BUILD)
+$(gengmarr_OBJECTS): CPPFLAGS = $(CPPFLAGS_FOR_BUILD)
 
 BUILT_SOURCES = pygmarr.c
 CLEANFILES = pygmarr.c

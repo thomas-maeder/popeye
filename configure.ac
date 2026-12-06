@@ -40,6 +40,51 @@ CPPFLAGS="$CPPFLAGS -UVERSION -DVERSION=$PACKAGE_VERSION -DOSTYPE=\\\"$POPEYE_OS
 CPPFLAGS="$CPPFLAGS -DSIGNALS -DMSG_IN_MEM -DFXF"
 CPPFLAGS="$CPPFLAGS -DFXF_MAX_ALIGNMENT_TYPE=void* -DFXF_NOT_MULTIPLE_ALIGNMENT_TYPE=short"
 
+# gengmarr is executed while building to generate pygmarr.c, so it has to be
+# compiled for the build machine even when py is cross-compiled for the target.
+AC_ARG_VAR([CC_FOR_BUILD], [C compiler command for the build machine])
+AC_ARG_VAR([CFLAGS_FOR_BUILD], [C compiler flags for the build machine])
+AC_ARG_VAR([CPPFLAGS_FOR_BUILD], [C preprocessor flags for the build machine])
+AC_ARG_VAR([LDFLAGS_FOR_BUILD], [linker flags for the build machine])
+
+if test "x$CC_FOR_BUILD" = x; then
+  if test "x$cross_compiling" = xyes; then
+    AC_CHECK_PROGS([CC_FOR_BUILD], [gcc cc clang])
+    if test "x$CC_FOR_BUILD" = x; then
+      AC_MSG_ERROR([cannot find a C compiler for the build machine; set CC_FOR_BUILD])
+    fi
+  else
+    CC_FOR_BUILD="$CC"
+  fi
+fi
+
+if test "x$CFLAGS_FOR_BUILD" = x; then
+  if test "x$cross_compiling" = xyes; then
+    CFLAGS_FOR_BUILD="-g -O2"
+  else
+    CFLAGS_FOR_BUILD="$CFLAGS"
+  fi
+fi
+if test "x$CPPFLAGS_FOR_BUILD" = x; then
+  if test "x$cross_compiling" = xyes; then
+    CPPFLAGS_FOR_BUILD=
+  else
+    CPPFLAGS_FOR_BUILD="$CPPFLAGS"
+  fi
+fi
+if test "x$LDFLAGS_FOR_BUILD" = x; then
+  if test "x$cross_compiling" = xyes; then
+    LDFLAGS_FOR_BUILD=
+  else
+    LDFLAGS_FOR_BUILD="$LDFLAGS"
+  fi
+fi
+
+AC_SUBST([CC_FOR_BUILD])
+AC_SUBST([CFLAGS_FOR_BUILD])
+AC_SUBST([CPPFLAGS_FOR_BUILD])
+AC_SUBST([LDFLAGS_FOR_BUILD])
+
 AC_CONFIG_FILES([
     DHT/Makefile
     conditions/Makefile

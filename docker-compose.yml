@@ -1,0 +1,14 @@
+services:
+  opencode:
+    image: ghcr.io/anomalyco/opencode:2.4.5
+    stdin_open: true
+    tty: true
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+      - opencode2_data:/root/.local/share/opencode
+    profiles:
+      - tools
+
+volumes:
+  opencode2_data:
