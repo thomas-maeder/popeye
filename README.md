@@ -62,6 +62,26 @@ Popeye is known to have been compiled for other platforms, e.g. Android or WebAs
 ./configure CC=clang
 ```
 
+
+#### Activation of features
+
+`CPPFLAGS` can be used to activate various features:
+```
+./configure CPPFLAGS="-DNDEBUG"
+```
+disables many runtime checks; these checks are used during development, but may slow down Popeye and are therefore not activated in released executables.
+
+```
+./configure CPPFLAGS="-DDOMEASURE"
+```
+produces an executable that makes a number of measurements that are useful during development; these measurements can be seen in the output files in directory REGRESSIONSTESTS.
+
+```
+./configure CPPFLAGS="-DTRACE"
+```
+produces an executable that prints a lot of diagnostic output useful during development, in particular debugging.
+
+
 #### Cross compilation
 
 With a cross-compiler targetting Windows installed locally:
