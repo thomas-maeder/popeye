@@ -14,7 +14,7 @@
 
 #include "debugging/assert.h"
 
-boolean messigny_rex_inclusive;
+bool messigny_rex_inclusive;
 
 static void find_forbidden_squares(square *from, square *to)
 {

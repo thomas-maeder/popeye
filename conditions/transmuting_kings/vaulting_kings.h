@@ -8,7 +8,7 @@
 #include "solving/observation.h"
 #include "utilities/boolean.h"
 
-extern boolean vaulting_kings_transmuting[nr_sides];
+extern bool vaulting_kings_transmuting[nr_sides];
 extern piece_walk_type king_vaulters[nr_sides][nr_piece_walks];
 extern unsigned int nr_king_vaulters[nr_sides];
 
@@ -36,7 +36,7 @@ void vaulting_king_is_square_observed(slice_index si);
 
 /* Make sure to behave correctly while detecting observations by vaulting kings
  */
-boolean vaulting_kings_enforce_observer_walk(slice_index si);
+bool vaulting_kings_enforce_observer_walk(slice_index si);
 
 /* Initialise the solving machinery with Vaulting Kings
  * @param si root slice of the solving machinery

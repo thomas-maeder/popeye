@@ -17,7 +17,7 @@ void reset_max_threat_length(void);
  * @param textToken text token from which to read
  * @return true iff max threat length setting was successfully read
  */
-boolean read_max_threat_length(const char *textToken);
+bool read_max_threat_length(const char *textToken);
 
 /* Retrieve the current max threat length setting
  * @return current max threat length setting
@@ -29,7 +29,7 @@ stip_length_type get_max_threat_length(void);
  * @param si identifies slice where to start
  * @return true iff the stipulation could be instrumented
  */
-boolean solving_insert_maxthreatlength_guards(slice_index si);
+bool solving_insert_maxthreatlength_guards(slice_index si);
 
 /* Try to solve in solve_nr_remaining half-moves.
  * @param si slice index

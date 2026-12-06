@@ -19,7 +19,7 @@ piece_walk_type sentinelle_walk;
 
 sentinelles_pawn_mode_type sentinelles_pawn_mode;
 
-boolean sentinelles_is_para;
+bool sentinelles_is_para;
 
 static void insert_sentinelle(Side trait_ply)
 {

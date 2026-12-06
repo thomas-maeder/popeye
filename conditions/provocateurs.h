@@ -23,7 +23,7 @@ void provocateurs_remove_unobserved_captures_solve(slice_index si);
 /* Validate an observation according to Provocation Chess
  * @return true iff the observation is valid
  */
-boolean provocateurs_validate_observation(slice_index si);
+bool provocateurs_validate_observation(slice_index si);
 
 /* Initialise solving in Provokation Chess
  * @param si identifies the root slice of the stipulation

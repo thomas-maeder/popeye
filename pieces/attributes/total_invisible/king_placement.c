@@ -28,7 +28,7 @@ static void done_validating_king_placements(void)
 
     case play_validating_mate:
     {
-      boolean replay_result;
+      bool replay_result;
 
       record_decision_outcome("%s","Replaying moves for validation");
       play_phase = play_initialising_replay;
@@ -84,7 +84,7 @@ static void done_validating_king_placements(void)
       break;
   }
 
-//  printf("%u:",play_phase);
+/*  printf("%u:",play_phase);
 //  total_invisible_write_flesh_out_history();
 //  fputs(" - ", stdout);
 //  {
@@ -123,7 +123,7 @@ static void done_validating_king_placements(void)
 //    default:
 //      break;
 //  }
-//  printf(":%u\n",end_of_iteration);
+//  printf(":%u\n",end_of_iteration);*/
 
   TracePosition(being_solved.board,being_solved.spec);
 

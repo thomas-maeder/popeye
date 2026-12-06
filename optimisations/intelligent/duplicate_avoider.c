@@ -63,9 +63,9 @@ void intelligent_duplicate_avoider_cleanup(void)
 /* Allocate room for storing the current solution
  * @return true iff room could be allocated
  */
-static boolean alloc_room_for_solution(void)
+static bool alloc_room_for_solution(void)
 {
-  boolean result;
+  bool result;
 
   if (stored_solutions==NULL)
     result = false;
@@ -147,20 +147,23 @@ static void store_solution(void)
 /* Determine whether the current solution was already found earlier
  * @return true iff the current solution was already found earlier
  */
-static boolean is_duplicate_solution(void)
+static bool is_duplicate_solution(void)
 {
-  boolean found = false;
+  bool found = false;
+  unsigned int sol_index;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
 
-  for (unsigned int sol_index = 0;
+  for (sol_index = 0;
        sol_index<nr_stored_solutions && !found;
        ++sol_index)
   {
+    ply cp;
+
     found = true;
 
-    for (ply cp = nbply; cp>ply_retro_move; cp = parent_ply[cp])
+    for (cp = nbply; cp>ply_retro_move; cp = parent_ply[cp])
     {
       const simplified_move_type * const elmt = stored_solutions[sol_index] + cp;
       if (elmt->from!=move_generation_stack[CURRMOVE_OF_PLY(cp)].departure

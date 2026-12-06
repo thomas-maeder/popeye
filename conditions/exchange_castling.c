@@ -13,7 +13,7 @@
 
 #include "debugging/assert.h"
 
-static boolean castling_right_used_up[nr_sides];
+static bool castling_right_used_up[nr_sides];
 
 /* Try to solve in solve_nr_remaining half-moves.
  * @param si slice index

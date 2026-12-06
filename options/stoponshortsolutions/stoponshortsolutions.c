@@ -75,9 +75,9 @@ void stoponshortsolutions_instrument_twin(slice_index si)
 
 /* Has a short solution been found in the current phase?
  */
-boolean has_short_solution_been_found_in_phase(slice_index si)
+bool has_short_solution_been_found_in_phase(slice_index si)
 {
-  boolean const result = SLICE_U(si).flag_handler.value;
+  bool const result = SLICE_U(si).flag_handler.value;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -114,7 +114,7 @@ void stoponshortsolutions_was_short_solution_found_solve(slice_index si)
 
 typedef struct
 {
-    boolean inserted;
+    bool inserted;
     slice_index initialiser;
 } insertion_type;
 

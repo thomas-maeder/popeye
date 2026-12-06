@@ -9,7 +9,7 @@
 #include "debugging/trace.h"
 #include "debugging/assert.h"
 
-boolean powertransfer_is_rex_inclusive;
+bool powertransfer_is_rex_inclusive;
 
 /* Try to solve in solve_nr_remaining half-moves.
  * @param si slice index

@@ -12,6 +12,6 @@ void hamster_generate_moves(void);
 
 void contrahamster_generate_moves(void);
 
-boolean contrahamster_check(validator_id evaluate);
+bool contrahamster_check(validator_id evaluate);
 
 #endif

@@ -113,9 +113,9 @@ void solving_insert_king_capture_avoiders(slice_index si)
   TraceFunctionResultEnd();
 }
 
-static boolean is_king_captured(Side side)
+static bool is_king_captured(Side side)
 {
-  boolean result = false;
+  bool result = false;
 
   move_effect_journal_index_type const base = move_effect_journal_base[nbply];
   move_effect_journal_index_type const top = move_effect_journal_base[nbply+1];

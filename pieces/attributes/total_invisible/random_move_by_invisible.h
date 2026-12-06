@@ -6,7 +6,7 @@
 
 void forward_flesh_out_random_move_by_invisible(void);
 
-boolean is_random_move_by_invisible(ply ply);
+bool is_random_move_by_invisible(ply ply);
 
 void backward_fleshout_random_move_by_invisible(void);
 

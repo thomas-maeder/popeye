@@ -10,15 +10,15 @@
 
 #include "debugging/trace.h"
 
-boolean madrasi_is_rex_inclusive;
+bool madrasi_is_rex_inclusive;
 
 /* Determine whether a particular piece of the moving side is observed
  * @param sq position of the piece
  * @return true iff the piece occupying square sq is observed by the opponent
  */
-boolean madrasi_is_moving_piece_observed(square sq)
+bool madrasi_is_moving_piece_observed(square sq)
 {
-  boolean result;
+  bool result;
   Side const observed_side = trait[nbply];
   Flags const mask = BIT(observed_side)|BIT(Royal);
 
@@ -60,11 +60,11 @@ boolean madrasi_is_moving_piece_observed(square sq)
  * @param observed_side we are interested in observations by the opponent
  * @return true iff there is >=1 matchin observation
  */
-boolean madrasi_is_piece_observed_by_walk(square sq_observee,
+bool madrasi_is_piece_observed_by_walk(square sq_observee,
                                           piece_walk_type walk,
                                           Side observed_side)
 {
-  boolean result;
+  bool result;
   Side const observing_side = advers(observed_side);
 
   TraceFunctionEntry(__func__);
@@ -91,10 +91,10 @@ boolean madrasi_is_piece_observed_by_walk(square sq_observee,
   return result;
 }
 
-static boolean is_paralysed(numecoup n)
+static bool is_paralysed(numecoup n)
 {
   square const sq_departure = move_generation_stack[n].departure;
-  boolean result;
+  bool result;
   Side const observed_side = trait[nbply];
   Flags const mask = BIT(observed_side)|BIT(Royal);
 
@@ -119,9 +119,9 @@ static boolean is_paralysed(numecoup n)
 /* Validate an observater according to Madrasi
  * @return true iff the observation is valid
  */
-boolean madrasi_validate_observer(slice_index si)
+bool madrasi_validate_observer(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

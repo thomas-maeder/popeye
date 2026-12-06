@@ -8,10 +8,10 @@
  * @param adapter the overrider
  * @return true if the adapter hasn't been overridden yet
  */
-boolean circe_override_relevant_side_overrider(struct circe_variant_type *variant,
+bool circe_override_relevant_side_overrider(struct circe_variant_type *variant,
                                                circe_relevant_side_overrider_type overrider)
 {
-  boolean result;
+  bool result;
 
   if (variant->relevant_side_overrider==circe_relevant_side_overrider_none)
   {

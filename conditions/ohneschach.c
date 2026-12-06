@@ -16,7 +16,7 @@
 
 #include "debugging/assert.h"
 
-boolean ohneschach_undecidable_goal_detected[maxply+1];
+bool ohneschach_undecidable_goal_detected[maxply+1];
 
 static slice_index alloc_immobility_test_branch(void)
 {
@@ -81,7 +81,7 @@ static void remember_instrumentation_not_necessary_check(slice_index si,
 
   if (SLICE_U(si).goal_filter.applies_to_who==goal_applies_to_starter)
   {
-    boolean * const result = st->param;
+    bool * const result = st->param;
     *result = false;
   }
   else
@@ -94,7 +94,7 @@ static void remember_instrumentation_not_necessary_check(slice_index si,
 static void remember_instrumentation_not_necessary(slice_index si,
                                                    stip_structure_traversal *st)
 {
-  boolean * const result = st->param;
+  bool * const result = st->param;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -106,9 +106,9 @@ static void remember_instrumentation_not_necessary(slice_index si,
   TraceFunctionResultEnd();
 }
 
-static boolean is_instrumentation_needed(slice_index si, stip_structure_traversal *st)
+static bool is_instrumentation_needed(slice_index si, stip_structure_traversal *st)
 {
-  boolean result = true;
+  bool result = true;
   stip_structure_traversal st_nested;
 
   TraceFunctionEntry(__func__);

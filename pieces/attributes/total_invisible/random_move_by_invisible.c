@@ -101,7 +101,7 @@ static void forward_accidental_capture_by_invisible(piece_walk_type walk_moving)
     TraceAction(&motivation[id_victim].last);TraceEOL();
 
     assert(motivation[id_victim].first.purpose!=purpose_none);
-    //assert(motivation[id_victim].last.purpose!=purpose_none);
+    /*assert(motivation[id_victim].last.purpose!=purpose_none);*/
     if (motivation[id_victim].last.acts_when>nbply)
     {
       TraceText("the planned victim was added to later act from its current square\n");
@@ -404,9 +404,9 @@ static void forward_random_move_by_unfleshed_out_non_king_to(square sq_arrival,
   TraceFunctionResultEnd();
 }
 
-static void forward_random_move_by_invisible_to(square sq_arrival, boolean is_sacrifice)
+static void forward_random_move_by_invisible_to(square sq_arrival, bool is_sacrifice)
 {
-  boolean is_sq_arrival_reachable = false;
+  bool is_sq_arrival_reachable = false;
   const square* curr;
 
   move_effect_journal_index_type const effects_base = move_effect_journal_base[nbply];
@@ -534,7 +534,7 @@ static void forward_random_move_by_invisible_to(square sq_arrival, boolean is_sa
           {
             Side const side_under_attack = advers(side_playing);
             square const king_pos = being_solved.king_square[side_under_attack];
-            boolean are_allocations_exhausted;
+            bool are_allocations_exhausted;
 
             being_solved.king_square[side_playing] = sq_departure;
 
@@ -646,7 +646,7 @@ static void forward_random_move_by_invisible_pawn_from(piece_walk_type walk_movi
       }
     }
 
-    // TODO add capture victim if arrival square empty and nr_total...>0
+    /* TODO add capture victim if arrival square empty and nr_total...>0*/
 
     if (can_decision_level_be_continued())
     {
@@ -940,7 +940,7 @@ static void forward_random_move_by_specific_invisible_from(square sq_departure)
   TraceSquare(sq_departure);
   TraceEOL();
 
-  // TODO use a sibling ply and the regular move generation machinery?
+  /* TODO use a sibling ply and the regular move generation machinery? */
 
   if (save_walk_moving==Dummy)
   {
@@ -958,7 +958,7 @@ static void forward_random_move_by_specific_invisible_from(square sq_departure)
 
     if (being_solved.king_square[side_playing]==initsquare)
     {
-      boolean are_allocations_exhausted;
+      bool are_allocations_exhausted;
 
       being_solved.king_square[side_playing] = sq_departure;
 
@@ -1055,13 +1055,13 @@ static void forward_random_move_by_invisible_from(square const *start_square)
   }
   else
   {
-    // TODO Strictly speaking, there is no guarantee that such a move exists
+    /* TODO Strictly speaking, there is no guarantee that such a move exists
     // but we probably save a lot of time by not fleshing it out. As long as we
     // restrict ourselves to h#n, the risk is printing some wrong cooks.
     // Options:
     // * find out how high the cost would be
     // * fleshing it out
-    // * option for activating fleshing out
+    // * option for activating fleshing out */
 
     dynamic_consumption_type const save_consumption = current_consumption;
 
@@ -1514,7 +1514,7 @@ static void backward_random_move_by_specific_invisible_to(square sq_arrival)
 
       if (being_solved.king_square[side_playing]==initsquare)
       {
-        boolean are_allocations_exhausted;
+        bool are_allocations_exhausted;
 
         being_solved.king_square[side_playing] = sq_arrival;
 
@@ -1560,11 +1560,11 @@ static void backward_random_move_by_specific_invisible_to(square sq_arrival)
   TraceFunctionResultEnd();
 }
 
-boolean is_random_move_by_invisible(ply ply)
+bool is_random_move_by_invisible(ply ply)
 {
   move_effect_journal_index_type const effects_base = move_effect_journal_base[ply];
   move_effect_journal_index_type const movement = effects_base+move_effect_journal_index_offset_movement;
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceValue("%u",ply);
@@ -1616,7 +1616,7 @@ static void backward_random_move_by_invisible_to(square const *start_square)
   TraceSquare(*start_square);
   TraceFunctionParamListEnd();
 
-  // TODO should we retract accidental captures?
+  /* TODO should we retract accidental captures? */
 
   s = find_next_backward_mover(start_square);
 
@@ -1651,13 +1651,13 @@ static void backward_random_move_by_invisible_to(square const *start_square)
   }
   else
   {
-    // TODO Strictly speaking, there is no guarantee that such a move exists
+    /* TODO Strictly speaking, there is no guarantee that such a move exists
     // but we probably save a lot of time by not fleshing it out. As long as we
     // restrict ourselves to h#n, the risk is printing some wrong cooks.
     // Options:
     // * find out how high the cost would be
     // * fleshing it out
-    // * option for activating fleshing out
+    // * option for activating fleshing out*/
 
     dynamic_consumption_type const save_consumption = current_consumption;
 

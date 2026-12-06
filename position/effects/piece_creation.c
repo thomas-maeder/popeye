@@ -11,13 +11,13 @@
  * @param for which side is the (potentially neutral) piece created
  * @return true iff we have successfully created the piece
  */
-boolean move_effect_journal_do_piece_creation(move_effect_reason_type reason,
+bool move_effect_journal_do_piece_creation(move_effect_reason_type reason,
                                               square on,
                                               piece_walk_type created,
                                               Flags createdspec,
                                               Side for_side)
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",reason);

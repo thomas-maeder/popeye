@@ -34,7 +34,7 @@ static slice_index alloc_keepmating_filter_slice(Side mating)
  * deliver the mate.
  * @return true iff the mating side has such a piece
  */
-static boolean is_a_mating_piece_left(Side mating_side)
+static bool is_a_mating_piece_left(Side mating_side)
 {
   piece_walk_type p = King+1;
   while (p<nr_piece_walks && being_solved.number_of_pieces[mating_side][p]==0)
@@ -81,7 +81,7 @@ void keepmating_filter_solve(slice_index si)
  */
 typedef struct
 {
-  boolean for_side[nr_sides];
+  bool for_side[nr_sides];
 } insertion_state_type;
 
 static slice_index alloc_appropriate_filter(insertion_state_type const *state)

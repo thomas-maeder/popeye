@@ -38,9 +38,9 @@ square next_latent_pawn(square s, Side c)
 /* Does the current position contain an illegal latent white pawn?
  * @return true iff it does
  */
-boolean singlebox_illegal_latent_white_pawn(void)
+bool singlebox_illegal_latent_white_pawn(void)
 {
-  boolean result = false;
+  bool result = false;
   square const next_latent_white = next_latent_pawn(initsquare,White);
 
   TraceFunctionEntry(__func__);
@@ -67,9 +67,9 @@ boolean singlebox_illegal_latent_white_pawn(void)
 /* Does the current position contain an illegal latent black pawn?
  * @return true iff it does
  */
-boolean singlebox_illegal_latent_black_pawn(void)
+bool singlebox_illegal_latent_black_pawn(void)
 {
-  boolean result = false;
+  bool result = false;
   square const next_latent_black = next_latent_pawn(initsquare,Black);
 
   TraceFunctionEntry(__func__);
@@ -92,9 +92,9 @@ boolean singlebox_illegal_latent_black_pawn(void)
   return result;
 }
 
-static boolean is_last_move_illegal(void)
+static bool is_last_move_illegal(void)
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();

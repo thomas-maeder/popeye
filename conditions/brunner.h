@@ -6,7 +6,7 @@
 /* Validate an observation according to Brunner Chess
  * @return true iff the observation is valid
  */
-boolean brunner_validate_observation(slice_index si);
+bool brunner_validate_observation(slice_index si);
 
 /* Inialise solving in Brunner Chess
  * @param si identifies the root slice of the solving machinery

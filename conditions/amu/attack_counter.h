@@ -6,9 +6,9 @@
 
 /* This module implements the condition Traitor Chess */
 
-extern boolean amu_attacked_exactly_once[maxply+1];
+extern bool amu_attacked_exactly_once[maxply+1];
 
-boolean amu_count_observation(slice_index si);
+bool amu_count_observation(slice_index si);
 
 /* Try to solve in solve_nr_remaining half-moves.
  * @param si slice index

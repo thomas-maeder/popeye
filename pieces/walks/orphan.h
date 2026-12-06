@@ -15,6 +15,6 @@ extern piece_walk_type orphanpieces[nr_piece_walks];
  */
 void orphan_generate_moves(void);
 
-boolean orphan_check(validator_id evaluate);
+bool orphan_check(validator_id evaluate);
 
 #endif

@@ -17,11 +17,11 @@
 
 static square pieceid2pos[MaxPieceId+1];
 
-static boolean goes_back_home(numecoup n)
+static bool goes_back_home(numecoup n)
 {
   square const sq_departure = move_generation_stack[n].departure;
   square const sq_arrival = move_generation_stack[n].arrival;
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -59,9 +59,9 @@ void back_home_moves_only_solve(slice_index si)
   TraceFunctionResultEnd();
 }
 
-static boolean exists_legal_move_back_home(void)
+static bool exists_legal_move_back_home(void)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -83,9 +83,9 @@ static boolean exists_legal_move_back_home(void)
   return result;
 }
 
-static boolean exists[maxply+1];
+static bool exists[maxply+1];
 
-static boolean goes_back_home_or_neednt(numecoup n)
+static bool goes_back_home_or_neednt(numecoup n)
 {
   return !exists[nbply] || goes_back_home(n);
 }
@@ -93,9 +93,9 @@ static boolean goes_back_home_or_neednt(numecoup n)
 /* Determine whether there are moves Back Home for observation validation
  * @return true iff the observation is valid
  */
-boolean backhome_existance_tester_validate_observation(slice_index si)
+bool backhome_existance_tester_validate_observation(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -113,9 +113,9 @@ boolean backhome_existance_tester_validate_observation(slice_index si)
 /* Validate an observation according to Back Home
  * @return true iff the observation is valid
  */
-boolean back_home_validate_observation(slice_index si)
+bool back_home_validate_observation(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

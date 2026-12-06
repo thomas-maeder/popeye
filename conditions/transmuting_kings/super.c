@@ -24,7 +24,7 @@
 
 static piece_walk_type supertransmutation[toppile+1];
 
-static boolean exists_transmutation[maxply+1];
+static bool exists_transmutation[maxply+1];
 
 #define MAX_OTHER_LEN 1000 /* needs to be at least the max of any value that can be returned in the len functions */
 
@@ -81,7 +81,7 @@ void supertransmuting_kings_transmuter_solve(slice_index si)
   TraceFunctionResultEnd();
 }
 
-static boolean move_has_transmutation(numecoup n)
+static bool move_has_transmutation(numecoup n)
 {
   return supertransmutation[move_generation_stack[n].id]!=Empty;
 }

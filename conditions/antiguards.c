@@ -6,9 +6,9 @@
 #include "solving/pipe.h"
 #include "debugging/trace.h"
 
-static boolean is_target_guarded(numecoup n)
+static bool is_target_guarded(numecoup n)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",n);
@@ -29,9 +29,9 @@ static boolean is_target_guarded(numecoup n)
 /* Validate an observation according to Antiguards
  * @return true iff the observation is valid
  */
-boolean antiguards_validate_observation(slice_index si)
+bool antiguards_validate_observation(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

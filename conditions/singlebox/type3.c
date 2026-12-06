@@ -24,9 +24,9 @@ static struct
 /* Determine whether the move just played is legal according to Singlebox Type 3
  * @return true iff the move is legal
  */
-static boolean is_last_move_illegal(void)
+static bool is_last_move_illegal(void)
 {
-  boolean result = false;
+  bool result = false;
 
   if (singlebox_type1_illegal())
     result = true;
@@ -123,9 +123,9 @@ void singlebox_type3_legality_tester_solve(slice_index si)
 * @param si identifies tester slice
 * @return true iff observation is valid
 */
-boolean singleboxtype3_enforce_observer_walk(slice_index si)
+bool singleboxtype3_enforce_observer_walk(slice_index si)
 {
-  boolean result;
+  bool result;
   Side const side_attacking = trait[nbply];
   square const sq_dep = move_generation_stack[CURRMOVE_OF_PLY(nbply)].departure;
   SquareFlags const flag = side_attacking==White ? WhPromSq : BlPromSq;

@@ -9,8 +9,8 @@
 
 static void remember_goal_immobile(slice_index si, stip_structure_traversal *st)
 {
-  boolean * const instrumenting_goal_immobile = st->param;
-  boolean const save_instrumenting_goal_immobile = *instrumenting_goal_immobile;
+  bool * const instrumenting_goal_immobile = st->param;
+  bool const save_instrumenting_goal_immobile = *instrumenting_goal_immobile;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -40,7 +40,7 @@ static void remember_goal_immobile(slice_index si, stip_structure_traversal *st)
 
 static void forget_goal_immobile(slice_index si, stip_structure_traversal *st)
 {
-  boolean * const instrumenting_goal_immobile = st->param;
+  bool * const instrumenting_goal_immobile = st->param;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -57,8 +57,8 @@ static void forget_goal_immobile(slice_index si, stip_structure_traversal *st)
 
 static void plan_optimisation(slice_index si, stip_structure_traversal *st)
 {
-  boolean const * const instrumenting_goal_immobile = st->param;
-  boolean const to_be_optimised = *instrumenting_goal_immobile;
+  bool const * const instrumenting_goal_immobile = st->param;
+  bool const to_be_optimised = *instrumenting_goal_immobile;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -74,7 +74,7 @@ static void plan_optimisation(slice_index si, stip_structure_traversal *st)
 static void determine_slice_fates(slice_index si)
 {
   stip_structure_traversal st;
-  boolean instrumenting_goal_immobile = false;
+  bool instrumenting_goal_immobile = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

@@ -14,7 +14,7 @@
 typedef struct
 {
     slice_index tester;
-    boolean goal_found[nr_goals];
+    bool goal_found[nr_goals];
     unsigned int nr_unique_goals_found;
 } goal_is_end_one_search_state_type;
 
@@ -104,7 +104,7 @@ static slice_index make_goal_is_end_tester(slice_index si)
 typedef struct
 {
     slice_index const tester;
-    boolean inserted;
+    bool inserted;
 } goal_is_end_tester_insertion_state_type;
 
 static void insert_goal_is_end_tester_battle(slice_index adapter,
@@ -189,7 +189,7 @@ static void insert_goal_is_end_tester_help(slice_index adapter,
  * @param tester identifies goal tester slice
  * @return true iff option GoalIsEnd is applicable
  */
-static boolean insert_goal_is_end_testers(slice_index root_slice, slice_index tester)
+static bool insert_goal_is_end_testers(slice_index root_slice, slice_index tester)
 {
   goal_is_end_tester_insertion_state_type state = { tester, false };
   stip_structure_traversal st;
@@ -214,10 +214,10 @@ static boolean insert_goal_is_end_testers(slice_index root_slice, slice_index te
  * @param root_slice identifies root slice of stipulation
  * @return true iff option GoalIsEnd is applicable
  */
-static boolean insert_testers(slice_index root_slice)
+static bool insert_testers(slice_index root_slice)
 {
   goal_is_end_one_search_state_type state = { no_slice, { false }, 0 };
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",root_slice);

@@ -102,9 +102,9 @@ static void redo_centre_revolution(move_effect_journal_entry_type const *entry)
   TraceFunctionResultEnd();
 }
 
-static boolean does_move_trigger_revolution(void)
+static bool does_move_trigger_revolution(void)
 {
-  boolean result;
+  bool result;
   square const sq_departure = move_generation_stack[CURRMOVE_OF_PLY(nbply)].departure;
   square const sq_arrival = move_generation_stack[CURRMOVE_OF_PLY(nbply)].arrival;
 

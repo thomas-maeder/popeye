@@ -152,10 +152,10 @@ void backtrack_no_further_than(decision_level_type level);
 void record_decision_result(has_solution_type recorded_result);
 has_solution_type get_decision_result(void);
 
-boolean can_decision_level_be_continued(void);
+bool can_decision_level_be_continued(void);
 
 void decision_make_relevant(decision_level_type level);
 
-boolean has_decision_failed_capture(void);
+bool has_decision_failed_capture(void);
 
 #endif

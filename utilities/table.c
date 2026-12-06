@@ -35,9 +35,9 @@ typedef struct
 
 static table_elmt_type tables_stack[tables_stack_size];
 
-static boolean is_effect_relevant(move_effect_journal_index_type idx)
+static bool is_effect_relevant(move_effect_journal_index_type idx)
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",idx);
@@ -178,7 +178,7 @@ static void make_move_snapshot(table_elmt_type *snapshot)
   TraceFunctionResultEnd();
 }
 
-static boolean moves_equal(table_elmt_type const *snapshot)
+static bool moves_equal(table_elmt_type const *snapshot)
 {
   move_effect_journal_index_type const top = move_effect_journal_base[nbply+1];
   move_effect_journal_index_type curr;
@@ -338,10 +338,10 @@ unsigned int table_length(table t)
  * @param t table identifier
  * @return true iff the move just played is in table t
  */
-boolean is_current_move_in_table(table t)
+bool is_current_move_in_table(table t)
 {
   table_position i;
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();

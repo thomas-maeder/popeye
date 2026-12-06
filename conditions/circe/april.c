@@ -11,7 +11,7 @@
 #include "debugging/assert.h"
 
 /* Allocate an April Chess fork slice
- * @param is_walk_affected map a walk to a boolean value indicating which path to take
+ * @param is_walk_affected map a walk to a bool value indicating which path to take
  *                         for the walk
  * @return the allocated fork
  */

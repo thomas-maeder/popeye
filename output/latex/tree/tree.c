@@ -25,7 +25,7 @@
 typedef struct
 {
     FILE * const file;
-    boolean solving_constraint;
+    bool solving_constraint;
 } insert_state_type;
 
 static void insert_zugzwang_writer(slice_index si, stip_structure_traversal *st)
@@ -134,7 +134,7 @@ static void insert_writer_remember_constraint(slice_index si,
                                               stip_structure_traversal *st)
 {
   insert_state_type * const insert_state = st->param;
-  boolean const save_solving_constraint = insert_state->solving_constraint;
+  bool const save_solving_constraint = insert_state->solving_constraint;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -268,14 +268,14 @@ static void insert_try_writers(slice_index si, FILE *file)
 
 typedef struct
 {
-    boolean is_postkey_play;
+    bool is_postkey_play;
     FILE *file;
 } insertion_state_type;
 
 static void remember_postkey_play(slice_index si, stip_structure_traversal *st)
 {
   insertion_state_type * const state = st->param;
-  boolean const save_is_postkey_play = state->is_postkey_play;
+  bool const save_is_postkey_play = state->is_postkey_play;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -291,7 +291,7 @@ static void remember_postkey_play(slice_index si, stip_structure_traversal *st)
 
 static void insert_key_writer(slice_index si, stip_structure_traversal *st)
 {
-  boolean const * const is_postkey_play = st->param;
+  bool const * const is_postkey_play = st->param;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -312,7 +312,7 @@ static void insert_key_writer(slice_index si, stip_structure_traversal *st)
 
 static void insert_postkey_writers(slice_index si, stip_structure_traversal *st)
 {
-  boolean const * const is_postkey_play = st->param;
+  bool const * const is_postkey_play = st->param;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -338,7 +338,7 @@ static void insert_postkey_writers(slice_index si, stip_structure_traversal *st)
 static void insert_refuting_variation_writer(slice_index si,
                                              stip_structure_traversal *st)
 {
-  boolean const * const is_postkey_play = st->param;
+  bool const * const is_postkey_play = st->param;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -449,7 +449,7 @@ static void insert_root_writer_slices(slice_index si, FILE *file)
 typedef struct
 {
   Goal goal;
-  boolean branch_has_key_writer;
+  bool branch_has_key_writer;
 } leaf_optimisation_state_structure;
 
 /* Remember that we are about to deal with a goal (and which one)

@@ -10,12 +10,12 @@
  */
 void reflecting_bishop_generate_moves(void);
 
-boolean reflecting_bishop_check(validator_id evaluate);
+bool reflecting_bishop_check(validator_id evaluate);
 
 /* Generate moves for an reflecting bishop
  */
 void archbishop_generate_moves(void);
 
-boolean archbishop_check(validator_id evaluate);
+bool archbishop_check(validator_id evaluate);
 
 #endif

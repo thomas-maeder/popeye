@@ -103,7 +103,7 @@ void input_instrument_duplex(slice_index start, slice_type type)
 
 static void report_instrumented(slice_index si, stip_structure_traversal *st)
 {
-  boolean * const result = st->param;
+  bool * const result = st->param;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -119,9 +119,9 @@ static void report_instrumented(slice_index si, stip_structure_traversal *st)
  * @param start entry into input branch
  * @return true iff input branch has already been instrumend
  */
-boolean input_is_instrumented_with_duplex(slice_index start)
+bool input_is_instrumented_with_duplex(slice_index start)
 {
-  boolean result = false;
+  bool result = false;
   stip_structure_traversal st;
 
   TraceFunctionEntry(__func__);

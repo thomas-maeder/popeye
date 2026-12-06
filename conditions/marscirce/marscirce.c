@@ -38,7 +38,7 @@ void marscirce_reset_variant(circe_variant_type *variant)
 /* Control a Mars Circe variant for meaningfulness
  * @param variant address of the variant
  */
-boolean marscirce_is_variant_consistent(circe_variant_type const *variant)
+bool marscirce_is_variant_consistent(circe_variant_type const *variant)
 {
   if (variant->on_occupied_rebirth_square_default!=circe_on_occupied_rebirth_square_strict)
     return false;
@@ -299,12 +299,12 @@ void marscirce_move_to_rebirth_square_solve(slice_index si)
   TraceFunctionResultEnd();
 }
 
-boolean mars_enforce_observer(slice_index si)
+bool mars_enforce_observer(slice_index si)
 {
   circe_rebirth_context_elmt_type * context;
   square sq_departure;
   square sq_observer;
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

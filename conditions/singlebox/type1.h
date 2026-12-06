@@ -12,7 +12,7 @@ extern ConditionNumberedVariantType SingleBoxType;
 /* Determine whether the move just played is legal according to Singlebox Type 1
  * @return true iff the move is legal
  */
-boolean singlebox_type1_illegal(void);
+bool singlebox_type1_illegal(void);
 
 /* Initialise solving in Singlebox Type 1
  * @param si identifies root slice of stipulation

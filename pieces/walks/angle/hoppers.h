@@ -12,72 +12,72 @@
  */
 void elk_generate_moves(void);
 
-boolean moose_check(validator_id evaluate);
+bool moose_check(validator_id evaluate);
 
 /* Generated moves for an Rook Moose
  */
 void rook_moose_generate_moves(void);
 
-boolean rookmoose_check(validator_id evaluate);
+bool rookmoose_check(validator_id evaluate);
 
 /* Generated moves for an Bishop Moose
  */
 void bishop_moose_generate_moves(void);
 
-boolean bishopmoose_check(validator_id evaluate);
+bool bishopmoose_check(validator_id evaluate);
 
 /* Generated moves for an Eagle
  */
 void eagle_generate_moves(void);
 
-boolean eagle_check(validator_id evaluate);
+bool eagle_check(validator_id evaluate);
 
 /* Generated moves for a Rook Eagle
  */
 void rook_eagle_generate_moves(void);
 
-boolean rookeagle_check(validator_id evaluate);
+bool rookeagle_check(validator_id evaluate);
 
 /* Generated moves for a Bishop Eagle
  */
 void bishop_eagle_generate_moves(void);
 
-boolean bishopeagle_check(validator_id evaluate);
+bool bishopeagle_check(validator_id evaluate);
 
 /* Generated moves for a Sparrow
  */
 void sparrow_generate_moves(void);
 
-boolean sparrow_check(validator_id evaluate);
+bool sparrow_check(validator_id evaluate);
 
 /* Generated moves for a Rook Sparrow
  */
 void rook_sparrow_generate_moves(void);
 
-boolean rooksparrow_check(validator_id evaluate);
+bool rooksparrow_check(validator_id evaluate);
 
 /* Generated moves for a Bishop Sparrow
  */
 void bishop_sparrow_generate_moves(void);
 
-boolean bishopsparrow_check(validator_id evaluate);
+bool bishopsparrow_check(validator_id evaluate);
 
 /* Generated moves for a scarabeus
  */
 void scarabeus_generate_moves(void);
 
-boolean scarabeus_check(validator_id evaluate);
+bool scarabeus_check(validator_id evaluate);
 
 /* Generated moves for a Marguerite
  */
 void marguerite_generate_moves(void);
 
-boolean marguerite_check(validator_id evaluate);
+bool marguerite_check(validator_id evaluate);
 
 void eagle_equihopper_generate_moves(void);
-boolean eagle_equihopper_check(validator_id evaluate);
+bool eagle_equihopper_check(validator_id evaluate);
 
 void eagle_nonstop_equihopper_generate_moves(void);
-boolean eagle_nonstop_equihopper_check(validator_id evaluate);
+bool eagle_nonstop_equihopper_check(validator_id evaluate);
 
 #endif

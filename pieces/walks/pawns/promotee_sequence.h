@@ -25,7 +25,7 @@ typedef struct
 #define ForwardPromSq(col,sq) (TSTFLAG(sq_spec(sq),(col)==White?WhPromSq:BlPromSq))
 #define ReversePromSq(col,sq) (TSTFLAG(sq_spec(sq),(col)==Black?WhPromSq:BlPromSq))
 
-extern boolean promonly[nr_piece_walks];
+extern bool promonly[nr_piece_walks];
 
 /* Start a sequence of promotees
  * @param sq_arrival arrival square of the move
@@ -52,7 +52,7 @@ void pieces_pawns_continue_promotee_sequence(pieces_pawns_promotion_sequence_typ
  * @param as_side side for which the pawn may occupy the square
  * @return true iff the pawn occupies a prmotion square
  */
-boolean is_square_occupied_by_promotable_pawn(square square_reached,
+bool is_square_occupied_by_promotable_pawn(square square_reached,
                                               Side as_side);
 
 /* Initialise the set of promotion pieces for the current twin

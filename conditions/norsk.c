@@ -29,12 +29,12 @@ static piece_walk_type norsk_walk(piece_walk_type p)
     return p;
 }
 
-static boolean find_promotion(square sq_arrival)
+static bool find_promotion(square sq_arrival)
 {
   move_effect_journal_index_type const base = move_effect_journal_base[nbply];
   move_effect_journal_index_type const top = move_effect_journal_base[nbply+1];
   move_effect_journal_index_type curr;
-  boolean result = false;
+  bool result = false;
 
   for (curr = base+move_effect_journal_index_offset_other_effects; curr<top; ++curr)
     if (move_effect_journal[curr].type==move_effect_walk_change
@@ -131,9 +131,9 @@ void norsk_arriving_adjuster_solve(slice_index si)
   TraceFunctionResultEnd();
 }
 
-static boolean is_not_illegal_capture(numecoup n)
+static bool is_not_illegal_capture(numecoup n)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();

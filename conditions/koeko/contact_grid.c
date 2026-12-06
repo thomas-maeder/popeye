@@ -10,7 +10,7 @@
 #include "debugging/trace.h"
 #include "debugging/assert.h"
 
-static boolean nogridcontact(square sq_arrival)
+static bool nogridcontact(square sq_arrival)
 {
   vec_index_type k;
 

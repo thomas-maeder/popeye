@@ -50,9 +50,9 @@ static trouble_maker_type const null_trouble_maker = {0};
 static immobilisation_state_type * current_state;
 
 static
-boolean can_we_block_all_necessary_squares(trouble_maker_type const *state)
+bool can_we_block_all_necessary_squares(trouble_maker_type const *state)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",state->requirement);
@@ -122,9 +122,9 @@ static void block_squares(slice_index si,
 
 /* @return true iff >=1 black pieces needed to be immobilised
  */
-boolean intelligent_stalemate_immobilise_black(slice_index si)
+bool intelligent_stalemate_immobilise_black(slice_index si)
 {
-  boolean result = false;
+  bool result = false;
   immobilisation_state_type immobilisation_state = null_state;
   castling_rights_type const save_castling_flag = being_solved.castling_rights;
   unsigned int const save_en_passant_top = en_passant_top[nbply];
@@ -185,7 +185,7 @@ static void update_leaper_requirement(immobilisation_requirement_type if_unblock
   move_effect_journal_index_type const capture = base+move_effect_journal_index_offset_capture;
   move_effect_journal_index_type const movement = base+move_effect_journal_index_offset_movement;
   square const sq_arrival = move_effect_journal[movement].u.piece_movement.to;
-  boolean const is_block_possible = (move_effect_journal[capture].type==move_effect_no_piece_removal
+  bool const is_block_possible = (move_effect_journal[capture].type==move_effect_no_piece_removal
                                      && nr_reasons_for_staying_empty[sq_arrival]==0
                                      && *where_to_start_placing_black_pieces<=sq_arrival);
   immobilisation_requirement_type const new_req = is_block_possible ? block_of_officer_required : if_unblockable;
@@ -211,7 +211,7 @@ static void update_rider_requirement(immobilisation_requirement_type if_unblocka
     move_effect_journal_index_type const movement = base+move_effect_journal_index_offset_movement;
     square const sq_departure = move_effect_journal[movement].u.piece_movement.from;
     square const closest_flight = sq_departure+dir;
-    boolean const is_block_possible = (move_effect_journal[capture].type==move_effect_no_piece_removal
+    bool const is_block_possible = (move_effect_journal[capture].type==move_effect_no_piece_removal
                                        && nr_reasons_for_staying_empty[closest_flight]==0
                                        && *where_to_start_placing_black_pieces<=closest_flight);
     immobilisation_requirement_type const new_req = is_block_possible ? block_of_officer_required : if_unblockable;

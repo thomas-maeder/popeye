@@ -14,7 +14,7 @@
 
 #include <string.h>
 
-static boolean recursion_breaker;
+static bool recursion_breaker;
 
 /* Determine whether moving to a specific square is forbidden according
  * to the moves just generated in an auxiliary ply
@@ -22,9 +22,9 @@ static boolean recursion_breaker;
  * @param base the base index of the auxiliary ply (which is the current one)
  * @return true iff the destination square is forbidden
  */
-static boolean is_forbidden_destination_square(square s, numecoup base)
+static bool is_forbidden_destination_square(square s, numecoup base)
 {
-  boolean result = false;
+  bool result = false;
   numecoup curr;
 
   TraceFunctionEntry(__func__);
@@ -49,9 +49,9 @@ static boolean is_forbidden_destination_square(square s, numecoup base)
  * using a specific walk
  * @param walk_paralysing the walk
  */
-static boolean does_walk_reach_target(piece_walk_type walk_paralysing)
+static bool does_walk_reach_target(piece_walk_type walk_paralysing)
 {
-  boolean result = false;
+  bool result = false;
   square const sq_observer = move_generation_stack[CURRMOVE_OF_PLY(nbply)].departure;
   square const sq_observee = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
   Side const side_observing = trait[nbply];
@@ -89,9 +89,9 @@ static boolean does_walk_reach_target(piece_walk_type walk_paralysing)
  * because the observer is partially paralysed
  * @return true iff the observation is forbidden
  */
-static boolean is_observation_forbidden_by_partial_paralysis(void)
+static bool is_observation_forbidden_by_partial_paralysis(void)
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -124,9 +124,9 @@ static boolean is_observation_forbidden_by_partial_paralysis(void)
 /* Validate an observater according to Partial Paralysis
  * @return true iff the observation is valid
  */
-boolean partial_paralysis_validate_observer(slice_index si)
+bool partial_paralysis_validate_observer(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

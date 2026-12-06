@@ -47,7 +47,7 @@ void singlebox_type3_legality_tester_solve(slice_index si);
 * @param si identifies tester slice
 * @return true iff observation is valid
 */
-boolean singleboxtype3_enforce_observer_walk(slice_index si);
+bool singleboxtype3_enforce_observer_walk(slice_index si);
 
 /* Generate moves for a single piece
  * @param identifies generator slice

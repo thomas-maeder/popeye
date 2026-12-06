@@ -24,7 +24,7 @@ static fate_type fate[max_nr_slices];
  * @param to_be_optimised true iff stop is going to be optimised away
  */
 void ohneschach_stop_if_check_plan_to_optimise_away_stop(slice_index stop,
-                                                         boolean to_be_optimised)
+                                                         bool to_be_optimised)
 {
   slice_index const immobility_tester = SLICE_NEXT2(stop);
 

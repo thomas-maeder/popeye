@@ -105,9 +105,9 @@ static void generate_pawn_capture_left(slice_index si, int dir_vertical)
   TraceFunctionResultEnd();
 }
 
-static boolean can_allocate_castling_partner(Side side)
+static bool can_allocate_castling_partner(Side side)
 {
-  boolean result;
+  bool result;
   dynamic_consumption_type const save_consumption = current_consumption;
 
   TraceFunctionEntry(__func__);

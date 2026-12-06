@@ -28,9 +28,9 @@ void post_move_iteration_init_ply(void)
   TraceFunctionResultEnd();
 }
 
-boolean post_move_iteration_ply_was_ended(void)
+bool post_move_iteration_ply_was_ended(void)
 {
-  boolean result = iteration_level==current_level;
+  bool result = iteration_level==current_level;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -160,9 +160,9 @@ void post_move_iteration_cancel(void)
  * @param *lock our lock
  * @return true iff is post move iteration is locked
  */
-boolean post_move_iteration_is_locked(void)
+bool post_move_iteration_is_locked(void)
 {
-  boolean const result = iteration_level>current_level+1;
+  bool const result = iteration_level>current_level+1;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -178,9 +178,9 @@ boolean post_move_iteration_is_locked(void)
 /* Is the post move iterator holding an specific id iterating in the current ply?
  * @return true iff he is
  */
-boolean post_move_am_i_iterating(void)
+bool post_move_am_i_iterating(void)
 {
-  boolean const result = iteration_level>current_level;
+  bool const result = iteration_level>current_level;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -196,9 +196,9 @@ boolean post_move_am_i_iterating(void)
 /* Determine whether the current post move iteration participant has the lock
  * @param true iff it has
  */
-boolean post_move_have_i_lock(void)
+bool post_move_have_i_lock(void)
 {
-  boolean const result = iteration_level==current_level+1;
+  bool const result = iteration_level==current_level+1;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -302,12 +302,12 @@ void square_observation_post_move_iterator_solve(slice_index si)
  * @param evaluate identifies the set of restrictions imposed on the observation
  * @return true iff the square is observed
  */
-boolean is_square_observed_general_post_move_iterator_solve(Side side,
+bool is_square_observed_general_post_move_iterator_solve(Side side,
                                                             square s,
                                                             validator_id evaluate)
 {
   unsigned int const save_iteration_level = iteration_level;
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();

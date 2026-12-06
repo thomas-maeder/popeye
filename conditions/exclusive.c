@@ -28,9 +28,9 @@ static ply ply_horizon = maxply;
  * @param si identifies root slice of stipulation
  * @return true iff verification passed
  */
-boolean exclusive_verifie_position(slice_index si)
+bool exclusive_verifie_position(slice_index si)
 {
-  boolean result;
+  bool result;
   Goal goal;
 
   TraceFunctionEntry(__func__);
@@ -102,9 +102,9 @@ void optimise_away_unnecessary_selfcheckguards(slice_index si)
 
 typedef struct
 {
-    boolean is_this_mating_move_played_for_testing_exclusivity;
-    boolean are_we_testing_exclusivity;
-    boolean are_we_counting_goal_reaching_moves;
+    bool is_this_mating_move_played_for_testing_exclusivity;
+    bool are_we_testing_exclusivity;
+    bool are_we_counting_goal_reaching_moves;
 } insertion_state_type;
 
 static void avoid_instrumenting_exclusivity_detecting_move(slice_index si,
@@ -156,7 +156,7 @@ static void insert_legality_tester(slice_index si,
                                    stip_structure_traversal *st)
 {
   insertion_state_type * const state = st->param;
-  boolean const save_is_this_mating_move_played_for_testing_exclusivity = state->is_this_mating_move_played_for_testing_exclusivity;
+  bool const save_is_this_mating_move_played_for_testing_exclusivity = state->is_this_mating_move_played_for_testing_exclusivity;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

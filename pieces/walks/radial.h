@@ -9,30 +9,30 @@
  */
 void radialknight_generate_moves(void);
 
-boolean radialknight_check(validator_id evaluate);
+bool radialknight_check(validator_id evaluate);
 
 /* Generate moves for a (lesser) tree hopper
  */
 void treehopper_generate_moves(void);
 
-boolean treehopper_check(validator_id evaluate);
+bool treehopper_check(validator_id evaluate);
 
 /* Generate moves for a greater tree hopper
  */
 void greater_treehopper_generate_moves(void);
 
-boolean greatertreehopper_check(validator_id evaluate);
+bool greatertreehopper_check(validator_id evaluate);
 
 /* Generate moves for a (lesser) leaf hopper
  */
 void leafhopper_generate_moves(void);
 
-boolean leafhopper_check(validator_id evaluate);
+bool leafhopper_check(validator_id evaluate);
 
 /* Generate moves for a greater leaf hopper
  */
 void greater_leafhopper_generate_moves(void);
 
-boolean greaterleafhopper_check(validator_id evaluate);
+bool greaterleafhopper_check(validator_id evaluate);
 
 #endif

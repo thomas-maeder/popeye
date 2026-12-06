@@ -35,12 +35,12 @@ extern unsigned int observation_context;
  * @param si identifies the slice with which to continue
  * @return rue iff the observation is valid
  */
-boolean validate_observation_recursive(slice_index si);
+bool validate_observation_recursive(slice_index si);
 
 /* Validate an observation
  * @return true iff the observation is valid
  */
-boolean validate_observation_geometry(void);
+bool validate_observation_geometry(void);
 
 /* Instrument observation geometry validation with a slice type
  * @param identifies where to start instrumentation
@@ -54,7 +54,7 @@ void stip_instrument_observation_geometry_validation(slice_index si,
 /* Validate an observer
  * @return true iff the observation is valid
  */
-boolean validate_observer(void);
+bool validate_observer(void);
 
 
 /* Instrument observer validation with a slice type
@@ -69,7 +69,7 @@ void stip_instrument_observer_validation(slice_index si,
 /* Validate an observation
  * @return true iff the observation is valid
  */
-boolean validate_observation(void);
+bool validate_observation(void);
 
 /* Instrumenvalidationvation validation with a slice type
  * @param identifies where to start instrumentation
@@ -85,7 +85,7 @@ void stip_instrument_observation_validation(slice_index si,
  * @param sq_landing landing square of the observer (normally==sq_observee)
  * @return true iff the observation is valid
  */
-boolean validate_check(void);
+bool validate_check(void);
 
 /* Instrument observation validation with a slice type
  * @param identifies where to start instrumentation
@@ -104,7 +104,7 @@ void stip_instrument_check_validation(slice_index si,
 void observation_play_move_to_validate(slice_index si, Side side);
 
 /* version with function pointers
-typedef boolean (*validator_id)(void);
+typedef bool (*validator_id)(void);
 #define EVALUATE(key) (&validate_##key)
 #define INVOKE_EVALUATE(validator) ((*validator)())
 */
@@ -124,12 +124,12 @@ typedef slice_index validator_id;
   )
 
 extern validator_id observation_validator;
-extern boolean observation_result;
+extern bool observation_result;
 
 /* Determine whether a square is observed be the side at the move
  * @return true iff the target square is observed
  */
-boolean is_square_observed(validator_id evaluate);
+bool is_square_observed(validator_id evaluate);
 
 /* Determine whether a square is observed by a side
  * @param side observing side
@@ -137,7 +137,7 @@ boolean is_square_observed(validator_id evaluate);
  * @param evaluate identifies the set of restrictions imposed on the observation
  * @return true iff the square is observed
  */
-boolean is_square_observed_general(Side side, square s, validator_id evaluate);
+bool is_square_observed_general(Side side, square s, validator_id evaluate);
 
 /* Perform a nested observation validation run from within an observation
  * validation run
@@ -145,7 +145,7 @@ boolean is_square_observed_general(Side side, square s, validator_id evaluate);
  * values before returning.
  * @return true iff the target square is observed
  */
-boolean is_square_observed_nested(slice_index si, validator_id evaluate);
+bool is_square_observed_nested(slice_index si, validator_id evaluate);
 
 #if defined(DOTRACE)
 #define is_square_observed_recursive(si) \

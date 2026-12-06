@@ -35,7 +35,7 @@ typedef char const *output_symbol_table_type[output_nr_symbols];
  * @param goal goal written by goal writer
  * @return true iff the check writer should be replaced by the goal writer
  */
-boolean output_goal_preempts_check(goal_type goal);
+bool output_goal_preempts_check(goal_type goal);
 
 /* Allocate an STOutputModeSelector slice
  * @param mode output mode to be selected by the allocated slice
@@ -51,6 +51,6 @@ slice_index alloc_output_mode_selector(output_mode mode);
  */
 void output_notify_twinning(slice_index si,
                             twinning_event_type event,
-                            boolean continued);
+                            bool continued);
 
 #endif

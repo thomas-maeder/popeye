@@ -25,13 +25,13 @@ void optimise_away_observations_by_queen(slice_index si);
 
 /* Restore matters after optimisation observations by queen
  */
-boolean undo_optimise_observation_by_queen(slice_index si);
+bool undo_optimise_observation_by_queen(slice_index si);
 
 /* Determine whether observations are trivially validated (allowing for some
  * optimisations)
  * @param side for which side?
  */
-boolean is_observation_trivially_validated(Side side);
+bool is_observation_trivially_validated(Side side);
 
 /* Optimise the square observation machinery if possible
  * @param si identifies the root slice of the solving machinery

@@ -10,7 +10,7 @@
 /* Validate an observation according to Shielded Kings
  * @return true iff the observation is valid
  */
-boolean shielded_kings_validate_observation(slice_index si);
+bool shielded_kings_validate_observation(slice_index si);
 
 /* Try to solve in solve_nr_remaining half-moves.
  * @param si slice index

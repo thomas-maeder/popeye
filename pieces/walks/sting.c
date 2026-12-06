@@ -10,7 +10,7 @@ void sting_generate_moves(void)
   leaper_generate_moves(vec_queen_start,vec_queen_end);
 }
 
-boolean sting_check(validator_id evaluate)
+bool sting_check(validator_id evaluate)
 {
   return king_check(evaluate) || grasshopper_check(evaluate);
 }

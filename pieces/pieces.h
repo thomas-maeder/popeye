@@ -218,8 +218,8 @@ extern Flags some_pieces_flags;
 extern Flags all_pieces_flags;
 extern Flags all_royals_flags;
 
-extern boolean piece_walk_exists[nr_piece_walks];
-extern boolean piece_walk_may_exist[nr_piece_walks];
-extern boolean piece_walk_may_exist_fairy;
+extern bool piece_walk_exists[nr_piece_walks];
+extern bool piece_walk_may_exist[nr_piece_walks];
+extern bool piece_walk_may_exist_fairy;
 
 #endif

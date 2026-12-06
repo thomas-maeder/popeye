@@ -21,14 +21,14 @@ void reset_nontrivial_settings(void);
  *            acceptable non-trivial variations (apart from main variation)
  * @return true iff setting was successfully read
  */
-boolean read_max_nr_nontrivial(char const *tok);
+bool read_max_nr_nontrivial(char const *tok);
 
 /* Read the requested non-trivial optimisation settings from user input
  * @param tok text token from which to read minimimal length of what
  *            is to be considered a non-trivial variation
  * @return true iff setting was successfully read
  */
-boolean read_min_length_nontrivial(char const *tok);
+bool read_min_length_nontrivial(char const *tok);
 
 /* Retrieve the current minimum length (in full moves) of what is to
  * be considered a non-trivial variation

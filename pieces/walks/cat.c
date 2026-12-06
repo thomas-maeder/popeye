@@ -30,7 +30,7 @@ void cat_generate_moves(void)
   }
 }
 
-boolean cat_check(validator_id evaluate)
+bool cat_check(validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
   if (leapers_check(vec_knight_start,vec_knight_end,evaluate))

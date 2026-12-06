@@ -13,7 +13,7 @@ extern ConditionNumberedVariantType RepublicanType;
  * @param si identifies root slice of stipulation
  * @return true iff verification passed
  */
-boolean republican_verifie_position(slice_index si);
+bool republican_verifie_position(slice_index si);
 
 /* Instrument a stipulation
  * @param si identifies root slice of stipulation

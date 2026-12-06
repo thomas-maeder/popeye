@@ -11,7 +11,7 @@
 /* Number of move inversions up to the current move.
  * Exposed for read-only access only
  */
-extern boolean is_end_of_intro_series[maxply+1];
+extern bool is_end_of_intro_series[maxply+1];
 
 
 /* Allocate a STOutputPlaintextLineEndOfIntroSeriesMarker slice.

@@ -14,7 +14,7 @@ extern ConditionLetteredVariantType annan_type;
 /* Make sure that the observer has the expected walk - annanised or originally
  * @return true iff the observation is valid
  */
-boolean annan_enforce_observer_walk(slice_index si);
+bool annan_enforce_observer_walk(slice_index si);
 
 /* Generate moves for a single piece
  * @param identifies generator slice
@@ -29,7 +29,7 @@ void annan_initialise_solving(slice_index si);
 /* Make sure that the observer has the expected walk - nannaised or originally
  * @return true iff the observation is valid
  */
-boolean nanna_enforce_observer_walk(slice_index si);
+bool nanna_enforce_observer_walk(slice_index si);
 
 /* Generate moves for a single piece
  * @param identifies generator slice

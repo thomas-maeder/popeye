@@ -21,11 +21,11 @@ static square current_observer_pos[maxply+1];
 /* Validate an observation or observer by making sure it's the checking piece
  * @param si identifies the validator slice
  */
-boolean mate_C_enforce_observer(slice_index si)
+bool mate_C_enforce_observer(slice_index si)
 {
   square const sq_departure = move_generation_stack[CURRMOVE_OF_PLY(nbply)].departure;
   square const sq_observer = current_observer_pos[parent_ply[nbply]];
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -44,9 +44,9 @@ boolean mate_C_enforce_observer(slice_index si)
  * @param by_that position of the potential observer
  * @return true iff the piece on by_that observes the piece on on_this
  */
-static boolean observes(square sq_observer)
+static bool observes(square sq_observer)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceSquare(sq_observer);
@@ -64,9 +64,9 @@ static boolean observes(square sq_observer)
   return result;
 }
 
-static boolean is_recoloring_candidate(square sq_observer)
+static bool is_recoloring_candidate(square sq_observer)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceSquare(sq_observer);

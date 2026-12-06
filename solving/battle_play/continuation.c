@@ -92,8 +92,8 @@ static void insert_continuation_solvers_postkey_play(slice_index si,
 static void insert_continuation_solvers_remember_attack(slice_index si,
                                                         stip_structure_traversal *st)
 {
-  boolean * const attack_played = st->param;
-  boolean const save_attack_played = *attack_played;
+  bool * const attack_played = st->param;
+  bool const save_attack_played = *attack_played;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -110,7 +110,7 @@ static void insert_continuation_solvers_remember_attack(slice_index si,
 static void insert_continuation_solvers_attack(slice_index si,
                                                stip_structure_traversal *st)
 {
-  boolean const * const attack_played = st->param;
+  bool const * const attack_played = st->param;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -151,7 +151,7 @@ enum
 void solving_insert_continuation_solvers(slice_index si)
 {
   stip_structure_traversal st;
-  boolean attack_played = false;
+  bool attack_played = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

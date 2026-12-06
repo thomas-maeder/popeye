@@ -12,7 +12,7 @@
 
 #include "debugging/assert.h"
 
-boolean vaulting_kings_transmuting[nr_sides];
+bool vaulting_kings_transmuting[nr_sides];
 piece_walk_type king_vaulters[nr_sides][nr_piece_walks];
 unsigned int nr_king_vaulters[nr_sides];
 
@@ -37,10 +37,10 @@ void append_king_vaulter(Side side, piece_walk_type p)
   ++nr_king_vaulters[side];
 }
 
-static boolean is_kingsquare_observed(void)
+static bool is_kingsquare_observed(void)
 {
   Side const side = trait[nbply];
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -114,10 +114,10 @@ void vaulting_king_is_square_observed(slice_index si)
   TraceFunctionResultEnd();
 }
 
-static boolean is_king_vaulter(Side side, piece_walk_type walk)
+static bool is_king_vaulter(Side side, piece_walk_type walk)
 {
   unsigned int i;
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceEnumerator(Side,side);
@@ -139,9 +139,9 @@ static boolean is_king_vaulter(Side side, piece_walk_type walk)
 
 /* Make sure to behave correctly while detecting observations by vaulting kings
  */
-boolean vaulting_kings_enforce_observer_walk(slice_index si)
+bool vaulting_kings_enforce_observer_walk(slice_index si)
 {
-  boolean result;
+  bool result;
   Side const side_observing = trait[nbply];
   square const sq_king = being_solved.king_square[side_observing];
 

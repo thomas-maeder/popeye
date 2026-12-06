@@ -26,9 +26,9 @@ void solving_insert_isardam_legality_testers(slice_index si)
   TraceFunctionResultEnd();
 }
 
-static boolean is_piece_illegally_observed(Side side, square z)
+static bool is_piece_illegally_observed(Side side, square z)
 {
-  boolean result;
+  bool result;
 
   if (TSTFLAG(being_solved.spec[z],side))
   {
@@ -41,10 +41,10 @@ static boolean is_piece_illegally_observed(Side side, square z)
   return result;
 }
 
-static boolean find_illegal_observation(void)
+static bool find_illegal_observation(void)
 {
   Side const save_trait = trait[nbply];
-  boolean result = false;
+  bool result = false;
   square square_h = square_h8;
   int i;
 

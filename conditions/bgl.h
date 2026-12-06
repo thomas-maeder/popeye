@@ -7,7 +7,7 @@
 /* This module implements the BGL condition */
 
 extern long int BGL_values[nr_sides];
-extern boolean BGL_global;
+extern bool BGL_global;
 
 enum
 {
@@ -17,7 +17,7 @@ enum
 /* Validate an observation according to BGL
  * @return true iff the observation is valid
  */
-boolean bgl_validate_observation(slice_index si);
+bool bgl_validate_observation(slice_index si);
 
 /* Try to solve in solve_nr_remaining half-moves.
  * @param si slice index

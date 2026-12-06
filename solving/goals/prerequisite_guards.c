@@ -16,11 +16,11 @@
 /* remember if the prerequistes for the relvant goals are met */
 unsigned int goal_preprequisites_met[maxply];
 
-static boolean insert_goal_prerequisite_guard_battle_filter(slice_index si,
+static bool insert_goal_prerequisite_guard_battle_filter(slice_index si,
                                                             goal_type goal,
                                                             stip_traversal_context_type context)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -63,9 +63,9 @@ static boolean insert_goal_prerequisite_guard_battle_filter(slice_index si,
   return result;
 }
 
-static boolean insert_goal_prerequisite_guard_help(slice_index si, goal_type goal)
+static bool insert_goal_prerequisite_guard_help(slice_index si, goal_type goal)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

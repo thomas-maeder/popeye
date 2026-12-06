@@ -291,9 +291,9 @@ typedef enum
   ConditionNumberedVariantTypeCount
 } ConditionNumberedVariantType;
 
-extern boolean CondFlag[CondCount];
-extern boolean ExtraCondFlag[ExtraCondCount];
+extern bool CondFlag[CondCount];
+extern bool ExtraCondFlag[ExtraCondCount];
 extern square royal_square[nr_sides];
-extern boolean calc_reflective_king[nr_sides];
+extern bool calc_reflective_king[nr_sides];
 
 #endif

@@ -36,9 +36,9 @@ void reset_nontrivial_settings(void)
  *            acceptable non-trivial variations (apart from main variation)
  * @return true iff setting was successfully read
  */
-boolean read_max_nr_nontrivial(char const *tok)
+bool read_max_nr_nontrivial(char const *tok)
 {
-  boolean result;
+  bool result;
   char *end;
   unsigned long const requested_max_nr_nontrivial = strtoul(tok,&end,10);
 
@@ -67,9 +67,9 @@ boolean read_max_nr_nontrivial(char const *tok)
  *            is to be considered a non-trivial variation
  * @return true iff setting was successfully read
  */
-boolean read_min_length_nontrivial(char const *tok)
+bool read_min_length_nontrivial(char const *tok)
 {
-  boolean result;
+  bool result;
   char *end;
   unsigned long const requested_min_length_nontrivial = strtoul(tok,&end,10);
 

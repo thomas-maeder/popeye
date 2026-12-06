@@ -34,9 +34,9 @@ slice_index alloc_restart_guard_intelligent(void)
   return result;
 }
 
-static boolean is_length_ruled_out_by_option_restart(void)
+static bool is_length_ruled_out_by_option_restart(void)
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();

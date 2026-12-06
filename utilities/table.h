@@ -48,6 +48,6 @@ void append_to_table(table t);
  * @param t table identifier
  * @return true iff the move just played is in table t
  */
-boolean is_current_move_in_table(table t);
+bool is_current_move_in_table(table t);
 
 #endif

@@ -12,7 +12,7 @@
 
 /* Number of move inversions up to the current move
  */
-boolean is_end_of_intro_series[maxply+1];
+bool is_end_of_intro_series[maxply+1];
 
 /* Allocate a STOutputPlaintextLineEndOfIntroSeriesMarker slice.
  * @return index of allocated slice

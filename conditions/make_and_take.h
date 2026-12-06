@@ -11,7 +11,7 @@
  * @param side_in_check which side?
  * @return true iff side_in_check is in check according to slice si
  */
-boolean
+bool
 make_and_take_limit_move_generation_make_walk_is_in_check(slice_index si,
                                                           Side side_king_attacked);
 
@@ -35,7 +35,7 @@ void make_and_take_reset_move_ids_castling_as_make_in_move_generation(slice_inde
  * @param side_in_check which side?
  * @return true iff side_in_check is in check according to slice si
  */
-boolean make_and_take_reset_move_ids_castling_as_make_in_check_test(slice_index si,
+bool make_and_take_reset_move_ids_castling_as_make_in_check_test(slice_index si,
                                                                     Side side_observed);
 
 /* Try to solve in solve_nr_remaining half-moves.

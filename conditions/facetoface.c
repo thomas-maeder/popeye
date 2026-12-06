@@ -29,14 +29,14 @@ static void generate_moves_for_possibly_confronted_piece(slice_index si,
   TraceFunctionResultEnd();
 }
 
-static boolean enforce_possibly_confronted_observer_walk(slice_index si,
+static bool enforce_possibly_confronted_observer_walk(slice_index si,
                                                          numvec dir_confronter)
 {
   square const sq_departure = move_generation_stack[CURRMOVE_OF_PLY(nbply)].departure;
   Side const side_attacking = trait[nbply];
   square const pos_confronter = sq_departure+dir_confronter;
   piece_walk_type walk;
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -87,10 +87,10 @@ void facetoface_generate_moves_for_piece(slice_index si)
 /* Make sure that the observer has the expected walk - confronted or originally
  * @return true iff the observation is valid
  */
-boolean facetoface_enforce_observer_walk(slice_index si)
+bool facetoface_enforce_observer_walk(slice_index si)
 {
   numvec const dir_confronter = trait[nbply]==White ? dir_up : dir_down;
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -187,10 +187,10 @@ void backtoback_generate_moves_for_piece(slice_index si)
 /* Make sure that the observer has the expected walk - confronted or originally
  * @return true iff the observation is valid
  */
-boolean backtoback_enforce_observer_walk(slice_index si)
+bool backtoback_enforce_observer_walk(slice_index si)
 {
   numvec const dir_confronter = trait[nbply]==White ? dir_down : dir_up;
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -225,7 +225,7 @@ void backtoback_initialise_solving(slice_index si)
  */
 void cheektocheek_generate_moves_for_piece(slice_index si)
 {
-  boolean is_cheeked = false;
+  bool is_cheeked = false;
   square const pos_left = curr_generation->departure+dir_left;
   square const pos_right = curr_generation->departure+dir_right;
 
@@ -255,9 +255,9 @@ void cheektocheek_generate_moves_for_piece(slice_index si)
 /* Make sure that the observer has the expected walk - confronted or originally
  * @return true iff the observation is valid
  */
-boolean cheektocheek_enforce_observer_walk(slice_index si)
+bool cheektocheek_enforce_observer_walk(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

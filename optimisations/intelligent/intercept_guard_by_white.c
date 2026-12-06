@@ -15,7 +15,7 @@
  * @param go_on what to do after each successful interception?
  */
 static void black_piece_on(slice_index si,
-                           boolean is_check,
+                           bool is_check,
                            square where_to_intercept,
                            void (*go_on)(slice_index si))
 {
@@ -54,7 +54,7 @@ static void black_piece(slice_index si,
                         void (*go_on)(slice_index si))
 {
   Flags const mask = BIT(Black)|BIT(Royal);
-  boolean const is_check = TSTFULLFLAGMASK(being_solved.spec[target+dir_from_rider],mask);
+  bool const is_check = TSTFULLFLAGMASK(being_solved.spec[target+dir_from_rider],mask);
   square where_to_intercept;
 
   TraceFunctionEntry(__func__);
@@ -83,7 +83,7 @@ static void black_piece(slice_index si,
 static void promoted_white_pawn(slice_index si,
                                 unsigned int intercepter_index,
                                 square where_to_intercept,
-                                boolean is_diagonal,
+                                bool is_diagonal,
                                 void (*go_on)(slice_index si))
 {
   TraceFunctionEntry(__func__);
@@ -144,7 +144,7 @@ static void promoted_white_pawn(slice_index si,
  */
 static void white_piece_on(slice_index si,
                            square where_to_intercept,
-                           boolean is_diagonal,
+                           bool is_diagonal,
                            void (*go_on)(slice_index si))
 {
   unsigned int intercepter_index;
@@ -232,7 +232,7 @@ static void white_piece(slice_index si,
                         void (*go_on)(slice_index si))
 {
   square const start = target-dir_from_rider;
-  boolean const is_diagonal = SquareCol(start)==SquareCol(target);
+  bool const is_diagonal = SquareCol(start)==SquareCol(target);
   square where_to_intercept;
 
   TraceFunctionEntry(__func__);

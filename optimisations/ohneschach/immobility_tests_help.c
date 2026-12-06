@@ -9,7 +9,7 @@
 
 typedef struct
 {
-    boolean move_to_leaf;
+    bool move_to_leaf;
     stip_length_type length;
 } optimisation_state_type;
 
@@ -79,7 +79,7 @@ static void plan_optimisation(slice_index si, stip_structure_traversal *st)
   TraceEOL();
 
   {
-    boolean const to_be_optimised = (st->context==stip_traversal_context_help
+    bool const to_be_optimised = (st->context==stip_traversal_context_help
                                      && (!state->move_to_leaf
                                          || (state->length-slack_length)%2==0));
     ohneschach_stop_if_check_plan_to_optimise_away_stop(si,to_be_optimised);

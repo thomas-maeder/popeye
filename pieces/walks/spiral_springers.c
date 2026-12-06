@@ -24,10 +24,10 @@ static void generate_zigzag(vec_index_type idx_zig, vec_index_type idx_zag)
     push_move_regular_capture();
 }
 
-static boolean zigzag_check(vec_index_type idx_zig, vec_index_type idx_zag,
+static bool zigzag_check(vec_index_type idx_zig, vec_index_type idx_zag,
                             validator_id evaluate)
 {
-  boolean result;
+  bool result;
   square const sq_arrival = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
   square sq_departure = sq_arrival+vec[idx_zig];
 
@@ -79,7 +79,7 @@ void spiralspringer_generate_moves(void)
   }
 }
 
-boolean spiralspringer_check(validator_id evaluate)
+bool spiralspringer_check(validator_id evaluate)
 {
   vec_index_type const top = vec_knight_start+vec_knight_end;
   vec_index_type k;
@@ -104,7 +104,7 @@ void diagonalspiralspringer_generate_moves(void)
   }
 }
 
-boolean diagonalspiralspringer_check(validator_id evaluate)
+bool diagonalspiralspringer_check(validator_id evaluate)
 {
   vec_index_type k;
 
@@ -129,7 +129,7 @@ void boyscout_generate_moves(void)
   }
 }
 
-boolean boyscout_check(validator_id evaluate)
+bool boyscout_check(validator_id evaluate)
 {
   vec_index_type const top = vec_bishop_start+vec_bishop_end;
   vec_index_type k;
@@ -153,7 +153,7 @@ void girlscout_generate_moves(void)
   }
 }
 
-boolean girlscout_check(validator_id evaluate)
+bool girlscout_check(validator_id evaluate)
 {
   vec_index_type const top = vec_rook_start+vec_rook_end;
   vec_index_type k;
@@ -176,9 +176,9 @@ void spiralspringer40_generate_moves(void)
   }
 }
 
-boolean spiralspringer40_check(validator_id evaluate)
+bool spiralspringer40_check(validator_id evaluate)
 {
-  boolean result = false;
+  bool result = false;
   vec_index_type k;
 
   for (k = vec_knight_start; k<=vec_knight_end; k += 2)
@@ -201,9 +201,9 @@ void spiralspringer20_generate_moves(void)
   }
 }
 
-boolean spiralspringer20_check(validator_id evaluate)
+bool spiralspringer20_check(validator_id evaluate)
 {
-  boolean result = false;
+  bool result = false;
   vec_index_type k;
 
   for (k = vec_knight_start; k<=vec_knight_end; k += 2)
@@ -226,9 +226,9 @@ void spiralspringer33_generate_moves(void)
   }
 }
 
-boolean spiralspringer33_check(validator_id evaluate)
+bool spiralspringer33_check(validator_id evaluate)
 {
-  boolean result = false;
+  bool result = false;
   vec_index_type k;
 
   for (k = vec_knight_start; k<=vec_knight_end; k += 2)
@@ -251,9 +251,9 @@ void spiralspringer11_generate_moves(void)
   }
 }
 
-boolean spiralspringer11_check(validator_id evaluate)
+bool spiralspringer11_check(validator_id evaluate)
 {
-  boolean result = false;
+  bool result = false;
   vec_index_type k;
 
   for (k = vec_knight_start; k<=vec_knight_end; k += 2)
@@ -277,9 +277,9 @@ void quintessence_generate_moves(void)
   }
 }
 
-boolean quintessence_check(validator_id evaluate)
+bool quintessence_check(validator_id evaluate)
 {
-  boolean result = false;
+  bool result = false;
   vec_index_type k;
 
   for (k = vec_knight_start; k<=vec_knight_end; ++k)

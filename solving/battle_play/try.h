@@ -17,7 +17,7 @@ extern table refutations;
  * @param tok input token from which to read the number
  * @return true iff the number could be successfully read
  */
-boolean read_max_nr_refutations(char const *tok);
+bool read_max_nr_refutations(char const *tok);
 
 /* Set the maximum number of refutations that the user is interested
  * to see to some value

@@ -37,9 +37,9 @@ enum
 
 static Goal republican_goal = { no_goal, initsquare };
 
-static boolean is_mate_square(Side other_side)
+static bool is_mate_square(Side other_side)
 {
-  boolean result = false;
+  bool result = false;
 
   if (is_square_empty(being_solved.king_square[other_side]))
   {
@@ -113,9 +113,9 @@ static void advance_mate_square(Side side)
  * @param si identifies root slice of stipulation
  * @return true iff verification passed
  */
-boolean republican_verifie_position(slice_index si)
+bool republican_verifie_position(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

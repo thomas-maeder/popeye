@@ -2,7 +2,7 @@
 #include "utilities/boolean.h"
 #include <limits.h>
 
-boolean platform_set_maxtime_timer(maxtime_type seconds)
+bool platform_set_maxtime_timer(maxtime_type seconds)
 {
   if (seconds==no_time_set)
   {

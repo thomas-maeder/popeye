@@ -48,12 +48,12 @@ square next_latent_pawn(square s, Side c);
 /* Does the current position contain an illegal latent white pawn?
  * @return true iff it does
  */
-boolean singlebox_illegal_latent_white_pawn(void);
+bool singlebox_illegal_latent_white_pawn(void);
 
 /* Does the current position contain an illegal latent black pawn?
  * @return true iff it does
  */
-boolean singlebox_illegal_latent_black_pawn(void);
+bool singlebox_illegal_latent_black_pawn(void);
 
 /* Instrument a stipulation
  * @param si identifies root slice of stipulation

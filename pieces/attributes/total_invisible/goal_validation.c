@@ -14,9 +14,9 @@
 mate_validation_type mate_validation_result;
 mate_validation_type combined_validation_result;
 
-static boolean make_flight(Side side_in_check, square s)
+static bool make_flight(Side side_in_check, square s)
 {
-  boolean result = false;
+  bool result = false;
   ply const save_nbply = nbply;
 
   TraceFunctionEntry(__func__);
@@ -39,9 +39,9 @@ static boolean make_flight(Side side_in_check, square s)
   return result;
 }
 
-static boolean make_a_flight(void)
+static bool make_a_flight(void)
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();

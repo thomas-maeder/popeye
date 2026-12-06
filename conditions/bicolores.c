@@ -10,9 +10,9 @@
  * @param side_in_check which side?
  * @return true iff side_in_check is in check according to slice si
  */
-boolean bicolores_check_tester_is_in_check(slice_index si, Side side_in_check)
+bool bicolores_check_tester_is_in_check(slice_index si, Side side_in_check)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

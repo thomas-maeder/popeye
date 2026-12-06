@@ -57,10 +57,10 @@ void circe_assassin_assassinate_solve(slice_index si)
  * @param side_in_check which side?
  * @return true iff side_in_check is in check according to slice si
  */
-boolean circe_assassin_all_piece_observation_tester_is_in_check(slice_index si,
+bool circe_assassin_all_piece_observation_tester_is_in_check(slice_index si,
                                                                 Side side_attacked)
 {
-  boolean result = false;
+  bool result = false;
   square const *bnp;
 
   TraceFunctionEntry(__func__);

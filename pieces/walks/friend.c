@@ -69,11 +69,11 @@ void restore_observees(piece_walk_type walk, square const pos_observees[])
   TraceFunctionResultEnd();
 }
 
-static boolean find_next_friend_in_chain(square sq_target,
+static bool find_next_friend_in_chain(square sq_target,
                                          square sq_friend_target,
                                          piece_walk_type friend_observer)
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceSquare(sq_target);
@@ -99,7 +99,7 @@ static boolean find_next_friend_in_chain(square sq_target,
 
       for (k = 0; k<being_solved.number_of_pieces[trait[nbply]][Friend]; k++)
       {
-        boolean is_friend_observed;
+        bool is_friend_observed;
 
         isolate_observee(Friend,pos_remaining_friends,k);
         move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture = sq_target;
@@ -139,7 +139,7 @@ void friend_generate_moves(void)
   for (friend_observer = orphanpieces; *friend_observer!=Empty; ++friend_observer)
     if (being_solved.number_of_pieces[camp][*friend_observer]>0)
     {
-      boolean found_chain;
+      bool found_chain;
 
       siblingply(trait[nbply]);
       push_observation_target(initsquare);
@@ -158,11 +158,11 @@ void friend_generate_moves(void)
   move_generation_current_walk = Friend;
 }
 
-boolean friend_check(validator_id evaluate)
+bool friend_check(validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
   piece_walk_type const *pfr;
-  boolean result = false;
+  bool result = false;
   square pos_friends[63];
 
   TraceFunctionEntry(__func__);
@@ -182,7 +182,7 @@ boolean friend_check(validator_id evaluate)
       TraceWalk(*pfr);TraceEOL();
       for (k = 0; k<being_solved.number_of_pieces[trait[nbply]][Friend]; ++k)
       {
-        boolean does_friend_observe;
+        bool does_friend_observe;
 
         isolate_observee(Friend,pos_friends,k);
         observing_walk[nbply] = Friend;

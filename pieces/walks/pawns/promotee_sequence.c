@@ -8,12 +8,12 @@
 
 #include "debugging/assert.h"
 
-boolean promonly[nr_piece_walks];
+bool promonly[nr_piece_walks];
 
 piece_walk_type pieces_pawns_promotee_sequence[pieces_pawns_nr_promotee_chains][nr_piece_walks];
 
 static void build_promotee_sequence(pieces_pawns_promotee_sequence_selector_type selector,
-                                    boolean (* const is_promotee)[nr_piece_walks])
+                                    bool (* const is_promotee)[nr_piece_walks])
 {
   piece_walk_type p;
   piece_walk_type prev_prom_piece = Empty;
@@ -37,7 +37,7 @@ static void init_promotee_sequence(pieces_pawns_promotee_sequence_selector_type 
     build_promotee_sequence(selector,&promonly);
   else
   {
-    boolean is_promotee[nr_piece_walks] = { false };
+    bool is_promotee[nr_piece_walks] = { false };
     piece_walk_type p;
 
     for (p = Queen; p<=Bishop; ++p)
@@ -140,10 +140,10 @@ void pieces_pawns_continue_promotee_sequence(pieces_pawns_promotion_sequence_typ
  * @param as_side side for which the pawn may occupy the square
  * @return true iff the pawn occupies a prmotion square
  */
-boolean is_square_occupied_by_promotable_pawn(square square_reached,
+bool is_square_occupied_by_promotable_pawn(square square_reached,
                                               Side as_side)
 {
-  boolean result = false;
+  bool result = false;
   piece_walk_type const walk_moving = get_walk_of_piece_on_square(square_reached);
 
   TraceFunctionEntry(__func__);
@@ -155,7 +155,7 @@ boolean is_square_occupied_by_promotable_pawn(square square_reached,
 
   if (is_pawn(walk_moving))
   {
-    boolean const forward = is_forwardpawn(walk_moving);
+    bool const forward = is_forwardpawn(walk_moving);
     if ((forward ? ForwardPromSq(as_side,square_reached) : ReversePromSq(as_side,square_reached))
         && TSTFLAG(being_solved.spec[square_reached],as_side))
       result = true;

@@ -47,7 +47,7 @@ piece_walk_type observing_walk[maxply+1];
 
 piece_walk_type checkpieces[nr_piece_walks-Leo+1]; /* only fairies ! */
 
-static boolean never_check(validator_id evaluate)
+static bool never_check(validator_id evaluate)
 {
   return false;
 }

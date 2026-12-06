@@ -21,9 +21,9 @@ void generate_locust_capture(square sq_capture,
  */
 void locust_generate_moves(vec_index_type kbeg, vec_index_type kend);
 
-boolean locust_check(validator_id evaluate);
-boolean nightlocust_check(validator_id evaluate);
-boolean rooklocust_check(validator_id evaluate);
-boolean bishoplocust_check(validator_id evaluate);
+bool locust_check(validator_id evaluate);
+bool nightlocust_check(validator_id evaluate);
+bool rooklocust_check(validator_id evaluate);
+bool bishoplocust_check(validator_id evaluate);
 
 #endif

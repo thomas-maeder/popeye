@@ -50,7 +50,7 @@ void charybdis_generate_moves(void)
   generate_one_move(dir_right, dir_down+dir_right);
 }
 
-static boolean skycharcheck(square chp,
+static bool skycharcheck(square chp,
                             square sq_arrival1,
                             square sq_arrival2,
                             validator_id evaluate)
@@ -64,7 +64,7 @@ static boolean skycharcheck(square chp,
   return  false;
 }
 
-boolean skylla_check(validator_id evaluate)
+bool skylla_check(validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
   return  skycharcheck(sq_target+dir_right, sq_target+dir_up+dir_left, sq_target+dir_down+dir_left, evaluate)
@@ -73,7 +73,7 @@ boolean skylla_check(validator_id evaluate)
        || skycharcheck(sq_target+dir_down, sq_target+dir_up+dir_left, sq_target+dir_up+dir_right, evaluate);
 }
 
-boolean charybdis_check(validator_id evaluate)
+bool charybdis_check(validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
   return  skycharcheck(sq_target+dir_up+dir_right, sq_target+dir_left, sq_target - 24, evaluate)

@@ -147,7 +147,7 @@ slice_index alloc_move_generator_slice(void);
  * @param side_in_check which side?
  * @return true iff side_in_check is in check according to slice si
  */
-boolean observing_move_generator_is_in_check(slice_index si,
+bool observing_move_generator_is_in_check(slice_index si,
                                              Side side_observed);
 
 /* Try to solve in solve_nr_remaining half-moves.
@@ -219,7 +219,7 @@ void solving_insert_next_ply(slice_index si);
 void move_generator_initialize_instrumentation_for_alternative_paths(stip_structure_traversal *st,
                                                      Side side);
 
-typedef boolean (*move_filter_criterion_type)(numecoup n);
+typedef bool (*move_filter_criterion_type)(numecoup n);
 
 /* Only keep generated moves that fulfill some criterion
  * @param start identifies last move on stack that the criterion will not be applied to
@@ -268,7 +268,7 @@ void push_move_capture_extra(square sq_capture);
  */
 void push_special_move(square sq_special);
 
-boolean is_null_move(numecoup curr);
+bool is_null_move(numecoup curr);
 
 void push_null_move(void);
 

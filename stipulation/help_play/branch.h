@@ -57,7 +57,7 @@ void help_branch_set_end_forced(slice_index si,
  * @return true iff the constraint could be inserted
  * @note deallocates the constraint if couldn't be inserted
  */
-boolean help_branch_insert_constraint(slice_index si,
+bool help_branch_insert_constraint(slice_index si,
                                       slice_index constraint,
                                       unsigned int parity);
 

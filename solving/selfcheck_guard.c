@@ -67,7 +67,7 @@ void selfcheck_guard_solve(slice_index si)
 typedef struct
 {
   goal_type in_goal_tester;
-  boolean is_branch_instrumented;
+  bool is_branch_instrumented;
   Side last_checked;
 } in_branch_insertion_state_type;
 
@@ -96,7 +96,7 @@ static void insert_selfcheck_guard_branch(slice_index si,
 static void remember_goal_not_move_oriented(slice_index si,
                                             stip_structure_traversal *st)
 {
-  boolean * const result = st->param;
+  bool * const result = st->param;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -121,10 +121,10 @@ enum
                                    / sizeof goal_move_oriented_testers[0])
 };
 
-static boolean is_goal_move_oriented(slice_index goal_reached_tester,
+static bool is_goal_move_oriented(slice_index goal_reached_tester,
                                      stip_structure_traversal *st)
 {
-  boolean result = true;
+  bool result = true;
   stip_structure_traversal st_nested;
 
   TraceFunctionEntry(__func__);
@@ -156,7 +156,7 @@ static void insert_selfcheck_guard_goal(slice_index si,
   if (state->last_checked!=SLICE_STARTER(si)
       && get_stip_structure_traversal_state(tester,st)==slice_not_traversed)
   {
-    boolean const save_is_instrumented = state->is_branch_instrumented;
+    bool const save_is_instrumented = state->is_branch_instrumented;
 
     state->in_goal_tester = SLICE_U(si).goal_handler.goal.type;
     state->is_branch_instrumented = false;
@@ -257,7 +257,7 @@ static void dont_instrument_selfcheck_ignoring_goals(slice_index si,
 static void suspend_insertion(slice_index si, stip_structure_traversal *st)
 {
   in_branch_insertion_state_type * const state = st->param;
-  boolean const save_is_instrumented = state->is_branch_instrumented;
+  bool const save_is_instrumented = state->is_branch_instrumented;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -390,7 +390,7 @@ static void instrument_immobile_reached_tester(slice_index si,
 static void insert_guards_in_immobility_testers(slice_index si)
 {
   stip_structure_traversal st;
-  boolean in_constraint = false;
+  bool in_constraint = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -409,7 +409,7 @@ static void insert_guards_in_immobility_testers(slice_index si)
 typedef struct
 {
   Side last_guarded_side;
-  boolean guard_needed;
+  bool guard_needed;
 } move_inverter_instrumentation_state_type;
 
 static void instrument_move_inverter(slice_index si,

@@ -10,7 +10,7 @@
 /* Validate the geometry of observation according to Monochrome Chess
  * @return true iff the observation is valid
  */
-boolean monochrome_validate_observation_geometry(slice_index si);
+bool monochrome_validate_observation_geometry(slice_index si);
 
 /* Try to solve in solve_nr_remaining half-moves.
  * @param si slice index

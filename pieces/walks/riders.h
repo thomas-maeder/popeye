@@ -20,16 +20,16 @@ square generate_moves_on_line_segment(square sq_base, vec_index_type k);
  */
 void rider_generate_moves(vec_index_type kbeg, vec_index_type kend);
 
-boolean riders_check(vec_index_type b, vec_index_type c, validator_id evaluate);
+bool riders_check(vec_index_type b, vec_index_type c, validator_id evaluate);
 
-boolean rook_check(validator_id evaluate);
-boolean queen_check(validator_id evaluate);
-boolean bishop_check(validator_id evaluate);
-boolean nightrider_check(validator_id evaluate);
-boolean elephant_check(validator_id evaluate);
-boolean waran_check(validator_id evaluate);
-boolean camel_rider_check(validator_id evaluate);
-boolean zebra_rider_check(validator_id evaluate);
-boolean gnu_rider_check(validator_id evaluate);
+bool rook_check(validator_id evaluate);
+bool queen_check(validator_id evaluate);
+bool bishop_check(validator_id evaluate);
+bool nightrider_check(validator_id evaluate);
+bool elephant_check(validator_id evaluate);
+bool waran_check(validator_id evaluate);
+bool camel_rider_check(validator_id evaluate);
+bool zebra_rider_check(validator_id evaluate);
+bool gnu_rider_check(validator_id evaluate);
 
 #endif

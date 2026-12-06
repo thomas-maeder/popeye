@@ -15,7 +15,7 @@ static Cond const last_verified_condition = mate_C;
 static piece_walk_type const last_verified_piece_walk_type = Scarabeus;
 
 /* for which Side(s) is the optimisation currently enabled? */
-static boolean enabled[nr_sides] = { false };
+static bool enabled[nr_sides] = { false };
 
 /* Reset the enabled state of the optimisation of final defense moves
  */
@@ -56,9 +56,9 @@ void disable_orthodox_mating_move_optimisation(Side side)
  * @param goal type of goal
  * @return true iff the goal is eligible
  */
-static boolean is_goal_eligible(goal_type goal)
+static bool is_goal_eligible(goal_type goal)
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",goal);
@@ -86,7 +86,7 @@ typedef struct
 {
     Goal goal_to_be_reached;
     unsigned int nr_goals_to_be_reached;
-    boolean notNecessarilyFinalMove;
+    bool notNecessarilyFinalMove;
 } final_move_optimisation_state;
 
 static final_move_optimisation_state const init_state = { { no_goal, initsquare }, 0, false };
@@ -253,9 +253,9 @@ enum
   = (sizeof final_move_optimisers / sizeof final_move_optimisers[0])
 };
 
-static boolean unverified_fairy_element(void)
+static bool unverified_fairy_element(void)
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();

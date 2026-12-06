@@ -45,7 +45,7 @@ typedef square edge_square_index;
 
 /* remember edge traversals by reflecting pieces
  */
-static boolean edgestraversed[nr_edge_squares];
+static bool edgestraversed[nr_edge_squares];
 
 /* clear edge traversal memory
  */
@@ -91,7 +91,7 @@ static edge_square_index square_2_edge_square_index(square edge_square)
  * @param edge_square square on board edge
  * @return has edge_square been traversed?
  */
-boolean traversed(square edge_square)
+bool traversed(square edge_square)
 {
   return edgestraversed[square_2_edge_square_index(edge_square)];
 }
@@ -140,7 +140,7 @@ void bouncy_nightrider_generate_moves(void)
   bouncy_nightrider_generate_moves_recursive(curr_generation->departure);
 }
 
-static boolean rrefcech(square i1, int x, validator_id evaluate)
+static bool rrefcech(square i1, int x, validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
   vec_index_type k;
@@ -176,13 +176,13 @@ static boolean rrefcech(square i1, int x, validator_id evaluate)
   return false;
 }
 
-boolean bouncy_knight_check(validator_id evaluate)
+bool bouncy_knight_check(validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
   return rrefcech(sq_target, 2, evaluate);
 }
 
-static boolean rrefnech(square i1, validator_id evaluate)
+static bool rrefnech(square i1, validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
   vec_index_type k;
@@ -210,7 +210,7 @@ static boolean rrefnech(square i1, validator_id evaluate)
   return false;
 }
 
-boolean bouncy_nightrider_check(validator_id evaluate)
+bool bouncy_nightrider_check(validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
   clearedgestraversed();

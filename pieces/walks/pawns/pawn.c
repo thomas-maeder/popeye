@@ -75,11 +75,11 @@ void pawn_generate_moves(void)
  * @param sq_arrival arrival square of king capaturing move
  * @return if any pawn delivers check
  */
-boolean pawn_test_check(square sq_departure,
+bool pawn_test_check(square sq_departure,
                         square sq_arrival,
                         validator_id evaluate)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceSquare(sq_departure);
@@ -94,11 +94,11 @@ boolean pawn_test_check(square sq_departure,
   return result;
 }
 
-boolean pawn_check(validator_id evaluate)
+bool pawn_check(validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
   SquareFlags const capturable = trait[nbply]==White ? CapturableByWhPawnSq : CapturableByBlPawnSq;
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();

@@ -13,13 +13,13 @@
 
 #include <string.h>
 
-boolean take_and_make_absolute;
+bool take_and_make_absolute;
 
-static boolean is_not_pawn_make_to_base_line(numecoup n)
+static bool is_not_pawn_make_to_base_line(numecoup n)
 {
   square const sq_departure = move_generation_stack[n].departure;
   square const sq_arrival = move_generation_stack[n].arrival;
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -61,7 +61,7 @@ void take_and_make_avoid_pawn_make_to_base_line_solve(slice_index si)
   TraceFunctionResultEnd();
 }
 
-static boolean always_reject(numecoup n)
+static bool always_reject(numecoup n)
 {
   return false;
 }
@@ -208,7 +208,7 @@ static void insert_make_generator(slice_index si, stip_structure_traversal *st)
 void solving_insert_take_and_make(slice_index si)
 {
   stip_structure_traversal st;
-  boolean collecting_rebirth_squares = false;
+  bool collecting_rebirth_squares = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

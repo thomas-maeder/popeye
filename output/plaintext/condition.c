@@ -168,7 +168,7 @@ static unsigned int append_to_CondLine_chameleon_sequence(char (*line)[256],
                                                           unsigned int pos,
                                                           chameleon_sequence_type const sequence)
 {
-  boolean already_written[nr_piece_walks] = { false };
+  bool already_written[nr_piece_walks] = { false };
   piece_walk_type p;
   unsigned int result = 0;
 
@@ -321,7 +321,7 @@ static unsigned int append_mummer_strictness(mummer_strictness_type strictness,
   return written;
 }
 
-static boolean anything_to_write(Cond cond)
+static bool anything_to_write(Cond cond)
 {
   switch (cond)
   {

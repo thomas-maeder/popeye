@@ -59,7 +59,7 @@
 #include "debugging/trace.h"
 
 /* Sequence number of the current twin (and its duplex if any).
- * Mainly used for boolean twin-related flags: flag==twin_id means true,
+ * Mainly used for bool twin-related flags: flag==twin_id means true,
  * and everything else means false. This allows us to not reset the flag at the
  * beginning (or end) of a twin.
  * We start at 1 so that all these flags (initialised with 0) are initially
@@ -167,7 +167,7 @@ static void countPieces(void)
   TraceFunctionResultEnd();
 }
 
-static boolean locate_unique_royal(Side side, square *location)
+static bool locate_unique_royal(Side side, square *location)
 {
   unsigned int nr_royals = 0;
 
@@ -202,9 +202,9 @@ static boolean locate_unique_royal(Side side, square *location)
   return nr_royals<=1;
 }
 
-static boolean locate_royals(void)
+static bool locate_royals(void)
 {
-  boolean result = true;
+  bool result = true;
   square new_king_square[nr_sides] = { initsquare, initsquare };
 
   TraceFunctionEntry(__func__);
@@ -509,7 +509,7 @@ static stip_length_type get_max_nr_moves(slice_index si)
   return result;
 }
 
-typedef boolean is_restricted_type[nr_sides];
+typedef bool is_restricted_type[nr_sides];
 
 static void find_restricted_side_attack(slice_index si,
                                         stip_structure_traversal *st)
@@ -616,7 +616,7 @@ static Side findRestrictedSide(slice_index si)
   return result;
 }
 
-static boolean does_condition_allow_intelligent(Cond cond)
+static bool does_condition_allow_intelligent(Cond cond)
 {
   static Cond const conditions_allowing_intelligent[] = {
       bichro,
@@ -672,8 +672,8 @@ static boolean does_condition_allow_intelligent(Cond cond)
  */
 void verify_position(slice_index si)
 {
-  boolean flagveryfairy = false;
-  boolean flagsymmetricfairy = false;
+  bool flagveryfairy = false;
+  bool flagsymmetricfairy = false;
 
   reset_killer_move_optimisation();
   reset_orthodox_mating_move_optimisation();
@@ -1014,7 +1014,7 @@ void verify_position(slice_index si)
       else
       {
 #if !defined(NDEBUG)
-        boolean const length_measurer_set =
+        bool const length_measurer_set =
 #endif
             mummer_set_length_measurer(restricted_side,&maximummer_measure_length);
         assert(length_measurer_set);
@@ -1619,7 +1619,7 @@ void verify_position(slice_index si)
     piece_walk_type p;
     piece_walk_type firstprompiece;
     unsigned int check_piece_index = 0;
-    boolean is_check_piece[nr_piece_walks] = { false };
+    bool is_check_piece[nr_piece_walks] = { false };
 
     if (CondFlag[losingchess] || CondFlag[dynasty] || CondFlag[extinction])
       firstprompiece = King;
@@ -2160,7 +2160,7 @@ void create_builder_setup_ply_solve(slice_index si)
 /* Validate whether shifting the entire position would move >=1 piece off board
  * @return true iff it doesn't
  */
-boolean twin_twinning_shift_validate(square from, square to)
+bool twin_twinning_shift_validate(square from, square to)
 {
   int const vector = to-from;
 

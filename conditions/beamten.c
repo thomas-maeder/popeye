@@ -6,10 +6,10 @@
 #include "pieces/pieces.h"
 #include "position/position.h"
 
-static boolean is_unobserved_beamter(numecoup n)
+static bool is_unobserved_beamter(numecoup n)
 {
   square const sq_departure = move_generation_stack[n].departure;
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceSquare(sq_departure);
@@ -29,9 +29,9 @@ static boolean is_unobserved_beamter(numecoup n)
 /* Validate an observation according to Beamten Chess
  * @return true iff the observation is valid
  */
-boolean beamten_validate_observation(slice_index si)
+bool beamten_validate_observation(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

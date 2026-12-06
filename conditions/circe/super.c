@@ -47,9 +47,9 @@ void circe_solving_instrument_super(slice_index si,
  * @return true iff there are more rebirth squares to be tried (or the same
  *              again)
  */
-static boolean try_rebirth_square(slice_index si)
+static bool try_rebirth_square(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -95,7 +95,7 @@ static void try_no_rebirth(slice_index si)
  */
 void supercirce_no_rebirth_fork_solve(slice_index si)
 {
-  static boolean iterating_over_rebirth_squares[maxply+1];
+  static bool iterating_over_rebirth_squares[maxply+1];
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -110,9 +110,9 @@ void supercirce_no_rebirth_fork_solve(slice_index si)
   TraceFunctionResultEnd();
 }
 
-static boolean advance_rebirth_square(void)
+static bool advance_rebirth_square(void)
 {
-  boolean result = true;
+  bool result = true;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();

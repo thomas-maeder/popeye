@@ -32,10 +32,10 @@ void bouncer_generate_moves(vec_index_type kbeg, vec_index_type kend)
   }
 }
 
-static boolean bouncerfamilycheck(vec_index_type kbeg, vec_index_type kend,
+static bool bouncerfamilycheck(vec_index_type kbeg, vec_index_type kend,
                                   validator_id evaluate)
 {
-  boolean result = false;
+  bool result = false;
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
 
   ++observation_context;
@@ -60,17 +60,17 @@ static boolean bouncerfamilycheck(vec_index_type kbeg, vec_index_type kend,
   return result;
 }
 
-boolean bouncer_check(validator_id evaluate)
+bool bouncer_check(validator_id evaluate)
 {
   return bouncerfamilycheck(vec_queen_start,vec_queen_end, evaluate);
 }
 
-boolean rookbouncer_check(validator_id evaluate)
+bool rookbouncer_check(validator_id evaluate)
 {
   return bouncerfamilycheck(vec_rook_start,vec_rook_end, evaluate);
 }
 
-boolean bishopbouncer_check(validator_id evaluate)
+bool bishopbouncer_check(validator_id evaluate)
 {
   return bouncerfamilycheck(vec_bishop_start,vec_bishop_end, evaluate);
 }

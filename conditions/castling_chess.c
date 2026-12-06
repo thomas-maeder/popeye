@@ -91,7 +91,7 @@ void castlingchess_generate_moves_for_piece(slice_index si)
   }
 }
 
-static boolean castling_only_orthogonal_with_rook(numecoup n)
+static bool castling_only_orthogonal_with_rook(numecoup n)
 {
   square const special_capture = move_generation_stack[n].capture;
 
@@ -131,7 +131,7 @@ void rokagogo_filter_moves_for_piece(slice_index si)
 /* Instrument slices with Castling Chess slices
  * @param is_rokagogo true iff we are instrumenting for Rokagogo
  */
-void solving_insert_castling_chess(slice_index si, boolean is_rokagogo)
+void solving_insert_castling_chess(slice_index si, bool is_rokagogo)
 {
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();

@@ -11,13 +11,13 @@
 typedef struct
 {
   slice_index to_goal;
-  boolean has_attack_ended;
+  bool has_attack_ended;
 } quodlibet_transformation_state;
 
 static void remember_end_of_attack(slice_index si, stip_structure_traversal *st)
 {
   quodlibet_transformation_state * const state = st->param;
-  boolean const save_has_attack_ended = state->has_attack_ended;
+  bool const save_has_attack_ended = state->has_attack_ended;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -80,11 +80,11 @@ enum { nr_transformers = sizeof transformers / sizeof transformers[0] };
  * @param si identifies slice where to start
  * @return true iff the stipulation could be transformed
  */
-static boolean transform(slice_index si)
+static bool transform(slice_index si)
 {
   stip_structure_traversal st;
   quodlibet_transformation_state state = { no_slice, false };
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

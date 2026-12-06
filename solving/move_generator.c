@@ -42,9 +42,9 @@ void move_generator_write_history(void)
 {
   if (nbply>ply_retro_move)
   {
-//    putchar('\n');
+/*    putchar('\n');*/
     write_history_recursive(nbply);
-//    putchar('\n');
+/*    putchar('\n');*/
   }
 }
 
@@ -312,7 +312,7 @@ void move_generator_initialize_instrumentation_for_alternative_paths(stip_struct
                                            &insert_separator);
 }
 
-static boolean always_reject(numecoup n)
+static bool always_reject(numecoup n)
 {
   return false;
 }
@@ -439,10 +439,10 @@ void generate_all_moves_for_moving_side(void)
  * @param side_in_check which side?
  * @return true iff side_in_check is in check according to slice si
  */
-boolean observing_move_generator_is_in_check(slice_index si,
+bool observing_move_generator_is_in_check(slice_index si,
                                              Side side_observed)
 {
-  boolean result;
+  bool result;
   square const save_generation_departure = curr_generation->departure;
 
   TraceFunctionEntry(__func__);
@@ -556,7 +556,7 @@ void solving_insert_move_generators(slice_index si)
 static void remember_generator(slice_index si,
                                stip_structure_traversal *st)
 {
-  boolean * const generator_found = st->param;
+  bool * const generator_found = st->param;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -573,7 +573,7 @@ static void insert_next_ply(slice_index si,
                             void *param)
 {
   stip_structure_traversal st_nested;
-  boolean generator_found = false;
+  bool generator_found = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -617,7 +617,7 @@ void solving_insert_next_ply(slice_index si)
 
 typedef struct
 {
-  boolean is_insertion_skipped;
+  bool is_insertion_skipped;
   move_generation_instrumentation_callback *callback;
   void *param;
 } move_generator_insertion_status;
@@ -913,9 +913,9 @@ void push_special_move(square sq_special)
   TraceFunctionResultEnd();
 }
 
-boolean is_null_move(numecoup curr)
+bool is_null_move(numecoup curr)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",curr);
@@ -1002,7 +1002,7 @@ typedef unsigned int mark_type;
 static mark_type square_marks[square_h8+1] = { 0 };
 static mark_type current_mark = 0;
 
-static boolean is_not_duplicate(numecoup n)
+static bool is_not_duplicate(numecoup n)
 {
   square const sq_arrival = move_generation_stack[n].arrival;
   if (square_marks[sq_arrival]==current_mark)

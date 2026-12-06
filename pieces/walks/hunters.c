@@ -13,7 +13,7 @@
 HunterType huntertypes[max_nr_hunter_walks];
 static unsigned int nrhuntertypes;
 
-typedef boolean (*direction_validator_type)(numecoup n);
+typedef bool (*direction_validator_type)(numecoup n);
 
 static direction_validator_type direction_validator[maxply+1];
 
@@ -72,7 +72,7 @@ static void move_effect_journal_undo_hunter_type_definition(move_effect_journal_
   TraceFunctionResultEnd();
 }
 
-static boolean goes_up(numecoup n)
+static bool goes_up(numecoup n)
 {
   square const sq_departure = move_generation_stack[n].departure;
   square const sq_arrival = move_generation_stack[n].arrival;
@@ -81,7 +81,7 @@ static boolean goes_up(numecoup n)
   return diff>nr_files_on_board;
 }
 
-static boolean goes_down(numecoup n)
+static bool goes_down(numecoup n)
 {
   square const sq_departure = move_generation_stack[n].departure;
   square const sq_arrival = move_generation_stack[n].arrival;
@@ -98,10 +98,10 @@ static void generate_one_dir(piece_walk_type part, move_filter_criterion_type cr
   move_generator_filter_moves(savenbcou,criterion);
 }
 
-boolean hunter_check(validator_id evaluate)
+bool hunter_check(validator_id evaluate)
 {
   /* detect check by a hunter */
-  boolean result;
+  bool result;
   direction_validator_type const goes_away = trait[nbply]==Black ? &goes_down : &goes_up;
   direction_validator_type const goes_home = trait[nbply]==Black ? &goes_up : &goes_down;
   unsigned int const typeofhunter = observing_walk[nbply]-Hunter0;
@@ -174,9 +174,9 @@ void bishop_hunter_generate_moves(void)
   move_generation_current_walk = BishopHunter;
 }
 
-boolean rookhunter_check(validator_id evaluate)
+bool rookhunter_check(validator_id evaluate)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -199,9 +199,9 @@ boolean rookhunter_check(validator_id evaluate)
   return result;
 }
 
-boolean bishophunter_check(validator_id evaluate)
+bool bishophunter_check(validator_id evaluate)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -227,9 +227,9 @@ boolean bishophunter_check(validator_id evaluate)
 /* Make sure that the observer has the expected direction
  * @return true iff the observation is valid
  */
-boolean hunter_enforce_observer_direction(slice_index si)
+bool hunter_enforce_observer_direction(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

@@ -17,7 +17,7 @@ static void place_dummy_on_line(Side side_in_check,
                                 square king_in_check_pos,
                                 vec_index_type const check_vectors[vec_queen_end-vec_queen_start+1],
                                 unsigned int nr_check_vectors,
-                                boolean inserted_fleshed_out,
+                                bool inserted_fleshed_out,
                                 done_protecting_king_type *done_protecting_king);
 
 static void placed_dummy_of_side_on_square(Side side_in_check,
@@ -47,7 +47,7 @@ static void place_dummy_of_side_on_square(Side side_in_check,
                                           unsigned int nr_check_vectors,
                                           square s,
                                           Side side,
-                                          boolean inserted_fleshed_out,
+                                          bool inserted_fleshed_out,
                                           done_protecting_king_type *done_protecting_king)
 {
   TraceFunctionEntry(__func__);
@@ -134,7 +134,7 @@ static void place_dummy_on_square(Side side_in_check,
                                   vec_index_type const check_vectors[vec_queen_end-vec_queen_start+1],
                                   unsigned int nr_check_vectors,
                                   square s, numvec dir,
-                                  boolean inserted_fleshed_out,
+                                  bool inserted_fleshed_out,
                                   done_protecting_king_type *done_protecting_king)
 {
   TraceFunctionEntry(__func__);
@@ -186,7 +186,7 @@ static void place_dummy_on_line(Side side_in_check,
                                 square king_in_check_pos,
                                 vec_index_type const check_vectors[vec_queen_end-vec_queen_start+1],
                                 unsigned int nr_check_vectors,
-                                boolean inserted_fleshed_out,
+                                bool inserted_fleshed_out,
                                 done_protecting_king_type *done_protecting_king)
 {
   vec_index_type kcurr;
@@ -530,7 +530,7 @@ static void place_piece_of_side_on_square(Side side_in_check,
         if (can_decision_level_be_continued())
         {
           vec_index_type const k = check_vectors[nr_check_vectors-1];
-          boolean const is_check_orthogonal = k<=vec_rook_end;
+          bool const is_check_orthogonal = k<=vec_rook_end;
 
           if (is_check_orthogonal)
             place_piece_of_any_walk_of_side_on_square(side_in_check,king_in_check_pos,check_vectors,nr_check_vectors,side,pos,id_placed,Bishop,done_protecting_king);

@@ -27,7 +27,7 @@ void stoponshortsolutions_instrument_twin(slice_index si);
 
 /* Has a short solution been found in the current phase?
  */
-boolean has_short_solution_been_found_in_phase(slice_index si);
+bool has_short_solution_been_found_in_phase(slice_index si);
 
 /* Instrument help play
  * @param si identifies the slice where to start instrumenting

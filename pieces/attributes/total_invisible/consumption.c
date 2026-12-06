@@ -116,9 +116,9 @@ unsigned int nr_placeable_invisibles_for_side(Side side)
  * @note modifies bookkeeping even on failure
  *       so restore bookkeeping after both success and failure
  */
-boolean allocate_flesh_out_unplaced(Side side)
+bool allocate_flesh_out_unplaced(Side side)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceEnumerator(Side,side);
@@ -141,9 +141,9 @@ boolean allocate_flesh_out_unplaced(Side side)
  * @note modifies bookkeeping even on failure
  *       so restore bookkeeping after both success and failure
  */
-boolean allocate_placed(Side side)
+bool allocate_placed(Side side)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceEnumerator(Side,side);
@@ -165,9 +165,9 @@ boolean allocate_placed(Side side)
  * @note modifies bookkeeping even on failure
  *       so restore bookkeeping after both success and failure
  */
-boolean allocate_flesh_out_unclaimed(Side side)
+bool allocate_flesh_out_unclaimed(Side side)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceEnumerator(Side,side);

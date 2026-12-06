@@ -8,7 +8,7 @@
 #include "stipulation/move.h"
 #include "debugging/trace.h"
 
-static boolean contact_before_move[maxply+1];
+static bool contact_before_move[maxply+1];
 
 /* Try to solve in solve_nr_remaining half-moves.
  * @param si slice index

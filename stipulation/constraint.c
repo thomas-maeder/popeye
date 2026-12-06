@@ -125,9 +125,9 @@ void goal_constraint_tester_make_root(slice_index si, stip_structure_traversal *
   TraceFunctionResultEnd();
 }
 
-static boolean is_constraint_irrelevant(slice_index si)
+static bool is_constraint_irrelevant(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

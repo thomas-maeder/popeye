@@ -153,11 +153,11 @@ static void next_insertion(slice_index si,
   TraceFunctionResultEnd();
 }
 
-static boolean insert_before(slice_index si,
+static bool insert_before(slice_index si,
                              unsigned int rank,
                              stip_structure_traversal *st)
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -199,7 +199,7 @@ static boolean insert_before(slice_index si,
 /* Try insertion before a slice
  * @param st structure representing the insertion traversal
  */
-boolean slice_insertion_insert_before(slice_index si,
+bool slice_insertion_insert_before(slice_index si,
                                       stip_structure_traversal *st)
 {
   branch_slice_insertion_state_type const * const state = st->param;

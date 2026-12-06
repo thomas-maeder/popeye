@@ -24,9 +24,9 @@ slice_index alloc_castling_remove_non_reachers_slice(void)
   return result;
 }
 
-static boolean is_castling(numecoup n)
+static bool is_castling(numecoup n)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();

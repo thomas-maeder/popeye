@@ -1,3 +1,3 @@
 #include "options/options.h"
 
-boolean OptFlag[OptCount];
+bool OptFlag[OptCount];

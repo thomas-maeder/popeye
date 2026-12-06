@@ -62,7 +62,7 @@ void moa_generate_moves(void)
   }
 }
 
-boolean maooacheck_onedir(square sq_pass,
+bool maooacheck_onedir(square sq_pass,
                           vec_index_type vec_index_angle_departure_pass,
                           validator_id evaluate)
 {
@@ -73,12 +73,12 @@ boolean maooacheck_onedir(square sq_pass,
   return (EVALUATE_OBSERVATION(evaluate,sq_departure,sq_target));
 }
 
-static boolean maooacheck(vec_index_type vec_index_pass_target_begin,
+static bool maooacheck(vec_index_type vec_index_pass_target_begin,
                           vec_index_type vec_index_pass_target_end,
                           validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
-  boolean result = false;
+  bool result = false;
 
   ++observation_context;
 
@@ -103,12 +103,12 @@ static boolean maooacheck(vec_index_type vec_index_pass_target_begin,
   return result;
 }
 
-boolean mao_check(validator_id evaluate)
+bool mao_check(validator_id evaluate)
 {
   return maooacheck(vec_bishop_start,vec_bishop_end,evaluate);
 }
 
-boolean moa_check(validator_id evaluate)
+bool moa_check(validator_id evaluate)
 {
   return maooacheck(vec_rook_start,vec_rook_end,evaluate);
 }
@@ -158,7 +158,7 @@ void moarider_generate_moves(void)
   }
 }
 
-static boolean maooarider_check(numvec to_passed,
+static bool maooarider_check(numvec to_passed,
                                 numvec to_departure,
                                 validator_id evaluate)
 {
@@ -176,9 +176,9 @@ static boolean maooarider_check(numvec to_passed,
           && EVALUATE_OBSERVATION(evaluate,sq_departure,sq_target));
 }
 
-boolean maorider_check(validator_id evaluate)
+bool maorider_check(validator_id evaluate)
 {
-  boolean result = false;
+  bool result = false;
 
   ++observation_context;
 
@@ -201,9 +201,9 @@ boolean maorider_check(validator_id evaluate)
   return result;
 }
 
-boolean moarider_check(validator_id evaluate)
+bool moarider_check(validator_id evaluate)
 {
-  boolean result = false;
+  bool result = false;
 
   ++observation_context;
 
@@ -292,7 +292,7 @@ void moariderlion_generate_moves(void)
   }
 }
 
-static boolean maooariderlion_check(numvec to_passed,
+static bool maooariderlion_check(numvec to_passed,
                                     numvec to_departure,
                                     validator_id evaluate)
 {
@@ -330,9 +330,9 @@ static boolean maooariderlion_check(numvec to_passed,
   return false;
 }
 
-boolean maoriderlion_check(validator_id evaluate)
+bool maoriderlion_check(validator_id evaluate)
 {
-  boolean result = false;
+  bool result = false;
 
   ++observation_context;
 
@@ -355,9 +355,9 @@ boolean maoriderlion_check(validator_id evaluate)
   return result;
 }
 
-boolean moariderlion_check(validator_id evaluate)
+bool moariderlion_check(validator_id evaluate)
 {
-  boolean result = false;
+  bool result = false;
 
   ++observation_context;
 
@@ -413,12 +413,12 @@ void maohopper_generate_moves(void)
     maooahopper_generate_moves(k,mao_intermediate_vector(vec[k]));
 }
 
-static boolean maooahopper_check(vec_index_type vec_index_pass_target_begin,
+static bool maooahopper_check(vec_index_type vec_index_pass_target_begin,
                                  vec_index_type vec_index_pass_target_end,
                                  validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
-  boolean result = false;
+  bool result = false;
 
   ++observation_context;
 
@@ -443,12 +443,12 @@ static boolean maooahopper_check(vec_index_type vec_index_pass_target_begin,
   return result;
 }
 
-boolean maohopper_check(validator_id evaluate)
+bool maohopper_check(validator_id evaluate)
 {
   return maooahopper_check(vec_bishop_start,vec_bishop_end,evaluate);
 }
 
-boolean moahopper_check(validator_id evaluate)
+bool moahopper_check(validator_id evaluate)
 {
   return maooahopper_check(vec_rook_start,vec_rook_end,evaluate);
 }

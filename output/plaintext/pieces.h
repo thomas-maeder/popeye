@@ -8,8 +8,8 @@
 
 #include <stdio.h>
 
-boolean WriteSpec(output_engine_type const * engine, FILE *file,
-                  Flags pspec, piece_walk_type p, boolean printcolours);
+bool WriteSpec(output_engine_type const * engine, FILE *file,
+                  Flags pspec, piece_walk_type p, bool printcolours);
 void WriteWalk(output_engine_type const * engine, FILE *file,
                 piece_walk_type p);
 void WriteSquare(output_engine_type const * engine, FILE *file,

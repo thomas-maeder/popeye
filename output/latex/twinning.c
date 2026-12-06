@@ -99,7 +99,7 @@ static void EndTwinning(void)
   twinning_pos += (unsigned int)fprintf(twinning,"%s","{\\newline}");
 }
 
-static boolean find_removal(move_effect_journal_index_type base,
+static bool find_removal(move_effect_journal_index_type base,
                             move_effect_journal_index_type top,
                             square on)
 {
@@ -112,7 +112,7 @@ static boolean find_removal(move_effect_journal_index_type base,
   return false;
 }
 
-static boolean find_creation(move_effect_journal_index_type curr,
+static bool find_creation(move_effect_journal_index_type curr,
                              square on)
 {
   move_effect_journal_index_type const top = move_effect_journal_base[ply_twinning+1];
@@ -172,7 +172,7 @@ static void WritePieceCreation(move_effect_journal_index_type base,
           (int)getBoardRowLabel((entry->u.piece_addition.added.on/onerow)-nr_of_slack_rows_below_board));
 }
 
-static boolean WritePieceRemoval(move_effect_journal_index_type curr)
+static bool WritePieceRemoval(move_effect_journal_index_type curr)
 {
   move_effect_journal_entry_type const *entry = &move_effect_journal[curr];
 
@@ -330,14 +330,14 @@ static void WriteTwinLetterToSolution(unsigned int twin_number, FILE *file)
     fprintf(file, "z%u)", (unsigned int)((twin_number-twin_a)-(nr_twin_labels-1)));
 }
 
-static void WriteTwinning(unsigned int twin_number, boolean continued)
+static void WriteTwinning(unsigned int twin_number, bool continued)
 {
   if (twinning!=0)
   {
     move_effect_journal_index_type const top = move_effect_journal_base[ply_twinning+1];
     move_effect_journal_index_type const base = continued ? last_horizon : move_effect_journal_base[ply_twinning];
     move_effect_journal_index_type curr;
-    boolean written_on_last_entry = false;
+    bool written_on_last_entry = false;
 
     assert(base<=top);
 
@@ -452,7 +452,7 @@ void output_latex_write_twinning(slice_index si)
   slice_index const file_owner = SLICE_NEXT2(si);
   FILE * const file = SLICE_U(file_owner).writer.file;
   unsigned int const twin_number = SLICE_U(si).twinning_handler.twin_number;
-  boolean const continued = SLICE_U(si).twinning_handler.continued;
+  bool const continued = SLICE_U(si).twinning_handler.continued;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -472,7 +472,7 @@ void output_latex_write_twinning(slice_index si)
 
 static void handle_twinning_event(slice_index si,
                                   twinning_event_type event,
-                                  boolean continued)
+                                  bool continued)
 {
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

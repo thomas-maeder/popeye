@@ -74,7 +74,7 @@ static void PushMagicView(square pos_viewed, square pos_magic, square start, squ
  * @param p type of piece
  * @return true iff pieces of type p can be magic
  */
-boolean magic_is_piece_supported(piece_walk_type p)
+bool magic_is_piece_supported(piece_walk_type p)
 {
   if (p>=Hunter0)
     return false;
@@ -97,7 +97,7 @@ boolean magic_is_piece_supported(piece_walk_type p)
     }
 }
 
-static boolean are_we_finding_magic_views[maxply+1];
+static bool are_we_finding_magic_views[maxply+1];
 static unsigned int prev_observation_context[maxply+1];
 
 static void identify_straight_line(void)
@@ -149,7 +149,7 @@ static void identify_circular_line(void)
   do
   {
     sq_curr += vec[idx];
-    // TODO does this overflow work on all implementations?
+    /* TODO does this overflow work on all implementations?*/
     assert(abs(sense)==1);
     assert(idx>0 || sense>0);
     idx += (unsigned int)sense;
@@ -429,9 +429,9 @@ static void identify_line(void)
   TraceFunctionResultEnd();
 }
 
-boolean magic_enforce_observer(slice_index si)
+bool magic_enforce_observer(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -559,13 +559,13 @@ static void PushMagicViews(void)
   TraceFunctionResultEnd();
 }
 
-static boolean find_view(ply ply_id, unsigned int j)
+static bool find_view(ply ply_id, unsigned int j)
 {
   PieceIdType const currid = magicviews[j].viewedid;
   PieceIdType const magicpieceid = magicviews[j].magicpieceid;
   square const start = magicviews[j].line_start;
   square const end = magicviews[j].line_end;
-  boolean result = false;
+  bool result = false;
   unsigned int k;
 
   TraceFunctionEntry(__func__);

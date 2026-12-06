@@ -72,7 +72,7 @@ static void white_piece(slice_index si,
  */
 static void black_piece_on(slice_index si,
                            square intercept_on,
-                           boolean is_diagonal,
+                           bool is_diagonal,
                            void (*go_on)(slice_index si))
 {
   unsigned int intercepter_index;
@@ -109,7 +109,7 @@ static void black_piece(slice_index si,
   int const diff = to-from;
   int const dir = CheckDir(Queen)[diff];
   square const start = from+dir;
-  boolean const is_diagonal = SquareCol(from)==SquareCol(start);
+  bool const is_diagonal = SquareCol(from)==SquareCol(start);
   square intercept_on;
 
   TraceFunctionEntry(__func__);

@@ -18,13 +18,13 @@
 #include "debugging/trace.h"
 #include "debugging/assert.h"
 
-boolean StrictSAT[nr_sides];
+bool StrictSAT[nr_sides];
 unsigned int SAT_max_nr_allowed_flights[nr_sides];
 
 /* set to a side while we are updating its strict SAT status */
 static Side strictsat_updating = nr_sides;
 
-static boolean find_flights(slice_index si,
+static bool find_flights(slice_index si,
                             Side side_in_check,
                             unsigned int nr_flights_to_find)
 {
@@ -76,9 +76,9 @@ static boolean find_flights(slice_index si,
  * @param side_in_check which side?
  * @return true iff side_in_check is in check according to slice si
  */
-boolean sat_check_tester_is_in_check(slice_index si, Side side_in_check)
+bool sat_check_tester_is_in_check(slice_index si, Side side_in_check)
 {
-  boolean result;
+  bool result;
 
   if (SAT_max_nr_allowed_flights[side_in_check]==0)
     result = true;
@@ -93,9 +93,9 @@ boolean sat_check_tester_is_in_check(slice_index si, Side side_in_check)
  * @param side_in_check which side?
  * @return true iff side_in_check is in check according to slice si
  */
-boolean strictsat_check_tester_is_in_check(slice_index si, Side side_in_check)
+bool strictsat_check_tester_is_in_check(slice_index si, Side side_in_check)
 {
-  boolean result;
+  bool result;
 
   if (strictsat_updating==side_in_check)
     result = pipe_is_in_check_recursive_delegate(si,side_in_check);
@@ -123,9 +123,9 @@ boolean strictsat_check_tester_is_in_check(slice_index si, Side side_in_check)
  * @param side_in_check which side?
  * @return true iff side_in_check is in check according to slice si
  */
-boolean satxy_check_tester_is_in_check(slice_index si, Side side_in_check)
+bool satxy_check_tester_is_in_check(slice_index si, Side side_in_check)
 {
-  boolean result;
+  bool result;
   unsigned int max_nr_allowed_flights = SAT_max_nr_allowed_flights[side_in_check];
 
   if (!pipe_is_in_check_recursive_delegate(si,side_in_check))

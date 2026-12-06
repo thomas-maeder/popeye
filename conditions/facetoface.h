@@ -13,7 +13,7 @@
 /* Make sure that the observer has the expected walk - confronted or originally
  * @return true iff the observation is valid
  */
-boolean facetoface_enforce_observer_walk(slice_index si);
+bool facetoface_enforce_observer_walk(slice_index si);
 
 /* Generate moves for a single piece
  * @param identifies generator slice
@@ -34,7 +34,7 @@ void backtoback_generate_moves_for_piece(slice_index si);
 /* Make sure that the observer has the expected walk - confronted or originally
  * @return true iff the observation is valid
  */
-boolean backtoback_enforce_observer_walk(slice_index si);
+bool backtoback_enforce_observer_walk(slice_index si);
 
 
 /* Inialise the solving machinery with Back-to-back Chess
@@ -45,7 +45,7 @@ void backtoback_initialise_solving(slice_index si);
 /* Make sure that the observer has the expected walk - confronted or originally
  * @return true iff the observation is valid
  */
-boolean cheektocheek_enforce_observer_walk(slice_index si);
+bool cheektocheek_enforce_observer_walk(slice_index si);
 
 /* Generate moves for a single piece
  * @param identifies generator slice

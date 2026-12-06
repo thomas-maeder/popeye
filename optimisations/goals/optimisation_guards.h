@@ -24,7 +24,7 @@ init_goal_prerequisite_traversal_with_optimisations(stip_moves_traversal *st);
  * @param goal goal to be reached
  * @return true iff moves supposed to reach goal are optimisable
  */
-boolean is_goal_reaching_move_optimisable(goal_type goal);
+bool is_goal_reaching_move_optimisable(goal_type goal);
 
 /* Insert a goal optimisation filter slice into a battle branch
  * @param si identifies entry slice into battle branch

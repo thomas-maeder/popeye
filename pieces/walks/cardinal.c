@@ -54,7 +54,7 @@ void cardinal_generate_moves(void)
     cardinal_generate_moves_recursive(curr_generation->departure,vec[k],1);
 }
 
-static boolean cardinal_check_recursive(square intermediate_square,
+static bool cardinal_check_recursive(square intermediate_square,
                                         numvec k,
                                         int    x,
                                         validator_id evaluate)
@@ -96,7 +96,7 @@ static boolean cardinal_check_recursive(square intermediate_square,
   return false;
 }
 
-boolean cardinal_check(validator_id evaluate)
+bool cardinal_check(validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
   vec_index_type  k;

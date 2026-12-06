@@ -17,7 +17,7 @@
 
 #include <string.h>
 
-static boolean is_false(numecoup n)
+static bool is_false(numecoup n)
 {
   return false;
 }
@@ -83,10 +83,10 @@ static void remember_move_ids_of_castlings_as_makes(square sq_capture,
  * @param side_in_check which side?
  * @return true iff side_in_check is in check according to slice si
  */
-boolean make_and_take_limit_move_generation_make_walk_is_in_check(slice_index si,
+bool make_and_take_limit_move_generation_make_walk_is_in_check(slice_index si,
                                                                   Side side_observed)
 {
-  boolean result;
+  bool result;
 
   piece_walk_type const save_max_victim = max_victim;
   square const sq_king = being_solved.king_square[side_observed];
@@ -290,10 +290,10 @@ static void add_take(slice_index si,
  * @param side_in_check which side?
  * @return true iff side_in_check is in check according to slice si
  */
-boolean make_and_take_reset_move_ids_castling_as_make_in_check_test(slice_index si,
+bool make_and_take_reset_move_ids_castling_as_make_in_check_test(slice_index si,
                                                                     Side side_observed)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

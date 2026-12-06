@@ -130,7 +130,7 @@ typedef struct
 
         struct
         {
-            boolean value;
+            bool value;
         } flag_handler;
 
         struct
@@ -141,14 +141,14 @@ typedef struct
         struct
         {
             unsigned int twin_number; /* 0==a), 1==b) ... */
-            boolean continued;
+            bool continued;
         } twinning_handler;
 
         struct
         {
             void (*handler)(slice_index si,
                             twinning_event_type event,
-                            boolean continued);
+                            bool continued);
         } twinning_event_handler;
     } u;
 } Slice;
@@ -211,7 +211,7 @@ void slice_set_predecessor(slice_index slice, slice_index pred);
  * @param goal identifies the goal
  * @return true iff one of the goals of the stipulation is goal
  */
-boolean stip_ends_in(slice_index si, goal_type goal);
+bool stip_ends_in(slice_index si, goal_type goal);
 
 /* Determine whether the current stipulation has a unique goal, and
  * return it.
@@ -293,11 +293,11 @@ void solving_insert_root_slices(slice_index si);
  * @param si identifies the root from which to apply set play
  * @return true iff set play could be added
  */
-boolean solving_apply_setplay(slice_index si);
+bool solving_apply_setplay(slice_index si);
 
 /* Are piece ids required for solving the current stipulation?
  */
-boolean stipulation_are_pieceids_required(void);
+bool stipulation_are_pieceids_required(void);
 
 /* Remember that piece ids are required for solving the current stipulation
  */

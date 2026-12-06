@@ -29,10 +29,10 @@ void kangaroo_generate_moves(void)
   }
 }
 
-boolean kangaroo_check(validator_id evaluate)
+bool kangaroo_check(validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
-  boolean result = false;
+  bool result = false;
 
   ++observation_context;
 
@@ -88,10 +88,10 @@ void kangaroo_lion_generate_moves(void)
   }
 }
 
-boolean kangaroolion_check(validator_id evaluate)
+bool kangaroolion_check(validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
-  boolean result = false;
+  bool result = false;
 
   ++observation_context;
 

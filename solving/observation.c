@@ -62,9 +62,9 @@
 interceptable_observation_type interceptable_observation[maxply+1];
 unsigned int observation_context = 0;
 
-static boolean enforce_observer_walk(slice_index si)
+static bool enforce_observer_walk(slice_index si)
 {
-  boolean result = false;
+  bool result = false;
   square const sq_departure = move_generation_stack[CURRMOVE_OF_PLY(nbply)].departure;
   piece_walk_type const walk = get_walk_of_piece_on_square(sq_departure);
 
@@ -86,9 +86,9 @@ static boolean enforce_observer_walk(slice_index si)
  * @param si identifies the slice with which to continue
  * @return true iff the observation is valid
  */
-boolean validate_observation_recursive(slice_index si)
+bool validate_observation_recursive(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -508,9 +508,9 @@ static void instrument_observation_validation(slice_index si,
 /* Validate an observation
  * @return true iff the observation is valid
  */
-boolean validate_observation_geometry(void)
+bool validate_observation_geometry(void)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -555,9 +555,9 @@ void stip_instrument_observation_geometry_validation(slice_index si,
 /* Validate an observation
  * @return true iff the observation is valid
  */
-boolean validate_observer(void)
+bool validate_observer(void)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -602,9 +602,9 @@ void stip_instrument_observer_validation(slice_index si,
 /* Validate a check
  * @return true iff the observation is valid
  */
-boolean validate_check(void)
+bool validate_check(void)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -620,9 +620,9 @@ boolean validate_check(void)
 /* Validate an observation
  * @return true iff the observation is valid
  */
-boolean validate_observation(void)
+bool validate_observation(void)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -707,12 +707,12 @@ void observation_play_move_to_validate(slice_index si, Side side)
 }
 
 validator_id observation_validator;
-boolean observation_result;
+bool observation_result;
 
 /* Determine whether the current target square is observed be the side at the move
  * @return true iff the target square is observed
  */
-boolean is_square_observed(validator_id evaluate)
+bool is_square_observed(validator_id evaluate)
 {
   return fork_is_square_observed_nested_delegate(temporary_hack_is_square_observed[trait[nbply]],
                                                  evaluate);
@@ -724,9 +724,9 @@ boolean is_square_observed(validator_id evaluate)
  * @param evaluate identifies the set of restrictions imposed on the observation
  * @return true iff the square is observed
  */
-boolean is_square_observed_general(Side side, square s, validator_id evaluate)
+bool is_square_observed_general(Side side, square s, validator_id evaluate)
 {
-  boolean result;
+  bool result;
 
 
   TraceFunctionEntry(__func__);
@@ -751,10 +751,10 @@ boolean is_square_observed_general(Side side, square s, validator_id evaluate)
  * values before returning.
  * @return true iff the target square is observed
  */
-boolean is_square_observed_nested(slice_index si, validator_id evaluate)
+bool is_square_observed_nested(slice_index si, validator_id evaluate)
 {
-  boolean result;
-  boolean const save_observation_validation_result = observation_result;
+  bool result;
+  bool const save_observation_validation_result = observation_result;
   validator_id const save_observation_validator = observation_validator;
 
   TraceFunctionEntry(__func__);

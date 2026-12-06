@@ -134,8 +134,8 @@ void report_deadend(char const *s, unsigned int lineno);
 
 void forward_conclude_move_just_played(void);
 
-//#define REPORT_DEADEND report_deadend("DEADEND",__LINE__)
-//#define REPORT_EXIT report_deadend("EXIT",__LINE__)
+/*#define REPORT_DEADEND report_deadend("DEADEND",__LINE__)
+#define REPORT_EXIT report_deadend("EXIT",__LINE__)*/
 
 #define REPORT_DEADEND
 #define REPORT_EXIT

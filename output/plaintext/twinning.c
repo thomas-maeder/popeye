@@ -22,7 +22,7 @@
  */
 static move_effect_journal_index_type water_line;
 
-static boolean find_removal(move_effect_journal_index_type base,
+static bool find_removal(move_effect_journal_index_type base,
                             move_effect_journal_index_type top,
                             square on)
 {
@@ -35,7 +35,7 @@ static boolean find_removal(move_effect_journal_index_type base,
   return false;
 }
 
-static boolean find_creation(move_effect_journal_index_type curr,
+static bool find_creation(move_effect_journal_index_type curr,
                              square on)
 {
   move_effect_journal_index_type const top = move_effect_journal_base[ply_twinning+1];
@@ -217,7 +217,7 @@ static void WriteSubstitute(move_effect_journal_index_type curr)
   protocol_fprintf(stdout,"%s","  ");
 }
 
-static void WriteTwinLetter(unsigned int twin_number, boolean continued)
+static void WriteTwinLetter(unsigned int twin_number, bool continued)
 {
   if (continued)
     protocol_fputc('+',stdout);
@@ -228,7 +228,7 @@ static void WriteTwinLetter(unsigned int twin_number, boolean continued)
     protocol_fprintf(stdout,"z%u) ", (unsigned int)((twin_number-twin_a)-(nr_twin_labels-1)));
 }
 
-static void WriteTwinning(boolean continued)
+static void WriteTwinning(bool continued)
 {
   move_effect_journal_index_type const top = move_effect_journal_base[ply_twinning+1];
   move_effect_journal_index_type const base = continued ? water_line : move_effect_journal_base[ply_twinning];
@@ -369,7 +369,7 @@ void output_plaintext_write_zeroposition_intro(slice_index si)
 void output_plaintext_write_twin_intro(slice_index si)
 {
   unsigned int const twin_number = SLICE_U(si).twinning_handler.twin_number;
-  boolean const continued = SLICE_U(si).twinning_handler.continued;
+  bool const continued = SLICE_U(si).twinning_handler.continued;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -393,7 +393,7 @@ void output_plaintext_write_twin_intro(slice_index si)
 
 static void handle_twinning_event(slice_index si,
                                   twinning_event_type event,
-                                  boolean continued)
+                                  bool continued)
 {
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

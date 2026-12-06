@@ -36,12 +36,12 @@ static void skip_wormhole(void)
   TraceFunctionResultEnd();
 }
 
-static boolean find_promotion_in_wormhole(square sq_arrival)
+static bool find_promotion_in_wormhole(square sq_arrival)
 {
   move_effect_journal_index_type const base = move_effect_journal_base[nbply];
   move_effect_journal_index_type const top = move_effect_journal_base[nbply+1];
   move_effect_journal_index_type curr;
-  boolean result = false;
+  bool result = false;
 
   for (curr = base+move_effect_journal_index_offset_other_effects; curr<top; ++curr)
     if (move_effect_journal[curr].type==move_effect_walk_change
@@ -173,12 +173,12 @@ void wormhole_transferer_solve(slice_index si)
   TraceFunctionResultEnd();
 }
 
-static boolean is_move_allowed(numecoup n)
+static bool is_move_allowed(numecoup n)
 {
   square const sq_departure = move_generation_stack[n].departure;
   square const sq_arrival = move_generation_stack[n].arrival;
 
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",n);
@@ -216,9 +216,9 @@ static boolean is_move_allowed(numecoup n)
 /* Validate an observation according to Worm holes
  * @return true iff the observation is valid
  */
-boolean wormhole_validate_observation(slice_index si)
+bool wormhole_validate_observation(slice_index si)
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

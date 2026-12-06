@@ -17,10 +17,10 @@ static void (*go_on_after)(slice_index si);
  * @param dir direction
  * @return true iff the placed white king is in check from dir
  */
-static boolean check_from_direction(int dir)
+static bool check_from_direction(int dir)
 {
   square curr = being_solved.king_square[White]-dir;
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%d",dir);
@@ -28,7 +28,7 @@ static boolean check_from_direction(int dir)
 
   if (is_on_board(curr))
   {
-    boolean const is_diagonal = SquareCol(curr)==SquareCol(being_solved.king_square[White]);
+    bool const is_diagonal = SquareCol(curr)==SquareCol(being_solved.king_square[White]);
 
     while (is_square_empty(curr))
       curr -= dir;
@@ -73,9 +73,9 @@ static void continue_intercepting_checks(slice_index si)
   TraceFunctionResultEnd();
 }
 
-static boolean guards_from(square white_king_square)
+static bool guards_from(square white_king_square)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();

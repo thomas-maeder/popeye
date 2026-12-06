@@ -36,9 +36,9 @@ void platform_request_memory(maxmem_kilos_type requested)
  * @return false iff the user requested for an amount of hash table
  *         memory, but we can't allocated that much
  */
-static boolean dimensionHashtable(void)
+static bool dimensionHashtable(void)
 {
-  boolean result = true;
+  bool result = true;
 
   if (amountMemoryRequested==nothing_requested)
   {

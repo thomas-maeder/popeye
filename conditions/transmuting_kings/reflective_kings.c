@@ -41,9 +41,9 @@ void reflective_kings_generate_moves_for_piece(slice_index si)
  * @param si identifies next slice
  * @return true iff observation is valid
  */
-boolean reflective_kings_enforce_observer_walk(slice_index si)
+bool reflective_kings_enforce_observer_walk(slice_index si)
 {
-  boolean result;
+  bool result;
   square const sq_king = being_solved.king_square[trait[nbply]];
 
   TraceFunctionEntry(__func__);

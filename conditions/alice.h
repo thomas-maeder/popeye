@@ -35,7 +35,7 @@ void alice_change_board_solve(slice_index si);
  */
 void alice_move_generator_solve(slice_index si);
 
-boolean alice_check_test_initialiser_is_in_check(slice_index si,
+bool alice_check_test_initialiser_is_in_check(slice_index si,
                                                  Side side_in_check);
 
 /* Try to solve in solve_nr_remaining half-moves.

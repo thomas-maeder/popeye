@@ -32,7 +32,7 @@ void find_attack_solve(slice_index si);
  * @param side_in_check which side?
  * @return true iff side_in_check is in check according to slice si
  */
-boolean find_attack_is_in_check(slice_index si, Side side_observed);
+bool find_attack_is_in_check(slice_index si, Side side_observed);
 
 /* Allocate a STFindDefense slice.
  * @return index of allocated slice

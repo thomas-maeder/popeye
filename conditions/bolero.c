@@ -10,11 +10,11 @@
 #include "debugging/assert.h"
 #include "debugging/trace.h"
 
-boolean bolero_is_rex_inclusive;
+bool bolero_is_rex_inclusive;
 
-static boolean is_walk_excluded(square s)
+static bool is_walk_excluded(square s)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceSquare(s);
@@ -35,10 +35,10 @@ static boolean is_walk_excluded(square s)
 /* Make sure that the observer has the expected walk - annanised or originally
  * @return true iff the observation is valid
  */
-boolean bolero_inverse_enforce_observer_walk(slice_index si)
+bool bolero_inverse_enforce_observer_walk(slice_index si)
 {
   square const sq_departure = move_generation_stack[CURRMOVE_OF_PLY(nbply)].departure;
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

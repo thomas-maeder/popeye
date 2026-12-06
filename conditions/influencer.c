@@ -36,7 +36,7 @@ static void apply_influence(PieceIdType id_influencer, square sq_to)
       if (TSTFLAG(being_solved.spec[sq_candidate],side_influenced)
           && !TSTFLAG(being_solved.spec[sq_candidate],Royal))
       {
-        boolean const prom_or_base = (TSTFLAG(sq_spec(sq_candidate),sq_prom)
+        bool const prom_or_base = (TSTFLAG(sq_spec(sq_candidate),sq_prom)
                                       || TSTFLAG(sq_spec(sq_candidate),sq_base));
         piece_walk_type const walk_substitute = (prom_or_base
                                                  ? walk_influencer

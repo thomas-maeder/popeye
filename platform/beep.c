@@ -11,9 +11,9 @@ unsigned int nr_beeps = 1;
 /* Interpret beep command line parameter value
  * @param optionValue value of option beep
  */
-boolean read_nr_beeps(char const *optionValue)
+bool read_nr_beeps(char const *optionValue)
 {
-  boolean result = false;
+  bool result = false;
 
   char *end;
   unsigned long const nr_beepsRequested = strtoul(optionValue,&end,10);

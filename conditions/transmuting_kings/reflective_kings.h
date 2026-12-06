@@ -22,6 +22,6 @@ void reflective_kings_initialise_solving(slice_index si, Side side);
  * @param si identifies next slice
  * @return true iff observation is valid
  */
-boolean reflective_kings_enforce_observer_walk(slice_index si);
+bool reflective_kings_enforce_observer_walk(slice_index si);
 
 #endif

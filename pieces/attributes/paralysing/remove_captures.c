@@ -4,9 +4,9 @@
 #include "solving/pipe.h"
 #include "debugging/trace.h"
 
-static boolean mover_is_not_paralysing(numecoup n)
+static bool mover_is_not_paralysing(numecoup n)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();

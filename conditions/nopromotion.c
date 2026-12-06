@@ -44,7 +44,7 @@ void nopromotion_avoid_promotion_moving_solve(slice_index si)
 static void substitute_avoid_promotion_moving(slice_index si,
                                               stip_structure_traversal *st)
 {
-  boolean const (* const enabled)[nr_sides] = st->param;
+  bool const (* const enabled)[nr_sides] = st->param;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -65,7 +65,7 @@ static void substitute_avoid_promotion_moving(slice_index si,
 void solving_insert_nopromotions(slice_index si)
 {
   stip_structure_traversal st;
-  boolean enabled[nr_sides] =
+  bool enabled[nr_sides] =
   {
       CondFlag[nowhiteprom],
       CondFlag[noblackprom]

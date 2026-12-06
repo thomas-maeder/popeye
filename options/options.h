@@ -50,6 +50,6 @@ typedef enum
   OptCount         /* 38 */
 } Opt;
 
-extern boolean OptFlag[OptCount];
+extern bool OptFlag[OptCount];
 
 #endif

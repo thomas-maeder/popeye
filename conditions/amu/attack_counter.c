@@ -14,15 +14,15 @@
 #include "debugging/assert.h"
 #include "solving/post_move_iteration.h"
 
-boolean amu_attacked_exactly_once[maxply+1];
+bool amu_attacked_exactly_once[maxply+1];
 
 static square single_attacker_departure;
 static unsigned int amu_attack_count;
-static boolean are_we_counting = false;
+static bool are_we_counting = false;
 
-boolean amu_count_observation(slice_index si)
+bool amu_count_observation(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -56,7 +56,7 @@ boolean amu_count_observation(slice_index si)
   return result;
 }
 
-static boolean is_attacked_exactly_once(square sq_departure, Side trait_ply)
+static bool is_attacked_exactly_once(square sq_departure, Side trait_ply)
 {
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();

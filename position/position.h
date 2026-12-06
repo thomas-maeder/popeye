@@ -21,8 +21,8 @@ typedef piece_walk_type echiquier[1 + (int) no_capture];
 /* Some useful symbols for dealing with these flags
  */
 
-extern boolean areColorsSwapped;
-extern boolean isBoardReflected;
+extern bool areColorsSwapped;
+extern bool isBoardReflected;
 
 enum
 {

@@ -13,7 +13,7 @@
 move_generation_elmt killer_moves[maxply+1];
 
 /* for which Side(s) is the optimisation currently enabled? */
-static boolean enabled[nr_sides] = { false };
+static bool enabled[nr_sides] = { false };
 
 /* Reset the enabled state of the optimisation of final defense moves
  */
@@ -60,8 +60,8 @@ static void remember_goal(slice_index si, stip_structure_traversal *st)
 
 typedef struct
 {
-    boolean are_we_at_root_level;
-    boolean are_we_generating;
+    bool are_we_at_root_level;
+    bool are_we_generating;
     stip_length_type lower_limit;
 } final_defense_moves_iteration_state;
 
@@ -106,7 +106,7 @@ void optimise_final_defense_moves_move_generator(slice_index si,
 static void remember_end_of_root(slice_index si, stip_structure_traversal *st)
 {
   final_defense_moves_iteration_state * const state = st->param;
-  boolean const save_root = state->are_we_at_root_level;
+  bool const save_root = state->are_we_at_root_level;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

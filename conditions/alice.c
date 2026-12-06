@@ -129,9 +129,9 @@ static void generate_all_moves_on_board(Flags boardMoving)
   TraceFunctionResultEnd();
 }
 
-static boolean not_illegal_for_piece_moving_from_board_B(numecoup n)
+static bool not_illegal_for_piece_moving_from_board_B(numecoup n)
 {
-  boolean result = true;
+  bool result = true;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",n);
@@ -162,9 +162,9 @@ static boolean not_illegal_for_piece_moving_from_board_B(numecoup n)
   return result;
 }
 
-static boolean not_illegal_for_piece_moving_from_board_A(numecoup n)
+static bool not_illegal_for_piece_moving_from_board_A(numecoup n)
 {
-  boolean result = true;
+  bool result = true;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",n);
@@ -269,7 +269,7 @@ void alice_self_check_guard_solve(slice_index si)
 
   if (king_square==initsquare)
     pipe_solve_delegate(si);
-  // TODO can we eliminate this check with better instrumentation (no alice_self_check_guard_solve at root level)?
+  /* TODO can we eliminate this check with better instrumentation (no alice_self_check_guard_solve at root level)? */
   else if (nbply>ply_retro_move)
   {
     move_effect_journal_index_type const top = move_effect_journal_base[nbply];
@@ -285,7 +285,7 @@ void alice_self_check_guard_solve(slice_index si)
 
     if (TSTFLAG(move_effect_journal[movement].u.piece_movement.movingspec,Royal))
     {
-      boolean self_check_detected;
+      bool self_check_detected;
       Flags const board = TSTFLAG(being_solved.spec[king_square],AliceBoardA) ? AliceBoardA : AliceBoardB;
       Flags const other_board = board==AliceBoardA ? AliceBoardB : AliceBoardA;
 
@@ -352,12 +352,12 @@ static void insert_alice_selfcheckguard_goal(slice_index si,
   TraceFunctionResultEnd();
 }
 
-static boolean check_by_piece_on_board_recursive(slice_index si,
+static bool check_by_piece_on_board_recursive(slice_index si,
                                                  Flags board,
                                                  Side side_in_check,
                                                  square const *curr)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -388,11 +388,11 @@ static boolean check_by_piece_on_board_recursive(slice_index si,
   return result;
 }
 
-static boolean check_by_piece_on_board(slice_index si,
+static bool check_by_piece_on_board(slice_index si,
                                        Flags board,
                                        Side side_in_check)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -408,10 +408,10 @@ static boolean check_by_piece_on_board(slice_index si,
   return result;
 }
 
-boolean alice_check_test_initialiser_is_in_check(slice_index si,
+bool alice_check_test_initialiser_is_in_check(slice_index si,
                                                  Side side_in_check)
 {
-  boolean result;
+  bool result;
   square const king_square = being_solved.king_square[side_in_check];
 
   TraceFunctionEntry(__func__);

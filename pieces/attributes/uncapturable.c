@@ -7,9 +7,9 @@
 #include "solving/pipe.h"
 #include "debugging/trace.h"
 
-static boolean is_not_capture_of_uncapturable(numecoup n)
+static bool is_not_capture_of_uncapturable(numecoup n)
 {
-  boolean result;
+  bool result;
   square sq_capture = move_generation_stack[n].capture;
 
   TraceFunctionEntry(__func__);

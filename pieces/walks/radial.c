@@ -114,7 +114,7 @@ void radialknight_generate_moves(void)
     radialknight_generate(radial_ranges[i].start,radial_ranges[i].end);
 }
 
-static boolean test_radialknight_check(vec_index_type kanf, vec_index_type kend,
+static bool test_radialknight_check(vec_index_type kanf, vec_index_type kend,
                                        validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
@@ -140,7 +140,7 @@ static boolean test_radialknight_check(vec_index_type kanf, vec_index_type kend,
   return false;
 }
 
-boolean radialknight_check(validator_id evaluate)
+bool radialknight_check(validator_id evaluate)
 {
   unsigned int i;
 
@@ -151,7 +151,7 @@ boolean radialknight_check(validator_id evaluate)
   return false;
 }
 
-static boolean test_treehopper_check(vec_index_type kanf, vec_index_type kend,
+static bool test_treehopper_check(vec_index_type kanf, vec_index_type kend,
                                      validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
@@ -212,7 +212,7 @@ void greater_treehopper_generate_moves(void)
     treehopper_generate(radial_ranges[i].start,radial_ranges[i].end);
 }
 
-boolean treehopper_check(validator_id evaluate)
+bool treehopper_check(validator_id evaluate)
 {
   unsigned int i;
 
@@ -223,7 +223,7 @@ boolean treehopper_check(validator_id evaluate)
   return false;
 }
 
-boolean greatertreehopper_check(validator_id evaluate)
+bool greatertreehopper_check(validator_id evaluate)
 {
   unsigned int i;
 
@@ -271,7 +271,7 @@ void greater_leafhopper_generate_moves(void)
     leafhopper_generate(radial_ranges[i].start,radial_ranges[i].end);
 }
 
-static boolean test_leafhopper_check(vec_index_type kanf, vec_index_type kend,
+static bool test_leafhopper_check(vec_index_type kanf, vec_index_type kend,
                                      validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
@@ -310,7 +310,7 @@ static boolean test_leafhopper_check(vec_index_type kanf, vec_index_type kend,
   return false;
 }
 
-boolean leafhopper_check(validator_id evaluate)
+bool leafhopper_check(validator_id evaluate)
 {
   unsigned int i;
 
@@ -321,7 +321,7 @@ boolean leafhopper_check(validator_id evaluate)
   return false;
 }
 
-boolean greaterleafhopper_check(validator_id evaluate)
+bool greaterleafhopper_check(validator_id evaluate)
 {
   unsigned int i;
 

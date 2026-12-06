@@ -10,7 +10,7 @@
  */
 
 void post_move_iteration_init_ply(void);
-boolean post_move_iteration_ply_was_ended(void);
+bool post_move_iteration_ply_was_ended(void);
 
 void post_move_iteration_end(void);
 
@@ -34,17 +34,17 @@ void post_move_iteration_cancel(void);
  * @param *lock our lock
  * @return true iff is post move iteration is locked
  */
-boolean post_move_iteration_is_locked(void);
+bool post_move_iteration_is_locked(void);
 
 /* Is the post move iterator holding an specific id iterating in the current ply?
  * @return true iff he is
  */
-boolean post_move_am_i_iterating(void);
+bool post_move_am_i_iterating(void);
 
 /* Determine whether the current post move iteration participant has the lock
  * @param true iff it has
  */
-boolean post_move_have_i_lock(void);
+bool post_move_have_i_lock(void);
 
 /* Try to solve in solve_nr_remaining half-moves.
  * @param si slice index
@@ -79,7 +79,7 @@ void square_observation_post_move_iterator_solve(slice_index si);
  * @param evaluate identifies the set of restrictions imposed on the observation
  * @return true iff the square is observed
  */
-boolean is_square_observed_general_post_move_iterator_solve(Side side,
+bool is_square_observed_general_post_move_iterator_solve(Side side,
                                                             square s,
                                                             validator_id evaluate);
 

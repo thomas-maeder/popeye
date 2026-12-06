@@ -24,7 +24,7 @@ void superguards_remove_illegal_captures_solve(slice_index si);
 /* Validate an observation according to Superguards
  * @return true iff the observation is valid
  */
-boolean superguards_validate_observation(slice_index si);
+bool superguards_validate_observation(slice_index si);
 
 /* Initialise solving in Superguards
  * @param si identifies the root slice of the stipulation

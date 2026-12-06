@@ -8,12 +8,12 @@
 /* Validate an observation geometry according to Paralysing pieces
  * @return true iff the observation is valid
  */
-boolean paralysing_validate_observation_geometry(slice_index si);
+bool paralysing_validate_observation_geometry(slice_index si);
 
 /* Validate an observer according to Paralysing pieces
  * @return true iff the observation is valid
  */
-boolean paralysing_validate_observer(slice_index si);
+bool paralysing_validate_observer(slice_index si);
 
 /* Generate moves for a single piece
  * @param identifies generator slice
@@ -41,7 +41,7 @@ void paralysing_suffocation_finder_solve(slice_index si);
  * @param side side for which to determine whether it is suffocated
  * @return true iff side is suffocated by paralysis
  */
-boolean suffocated_by_paralysis(Side side);
+bool suffocated_by_paralysis(Side side);
 
 /* Initialise solving with paralysing pieces
  * @param si root of branch to be instrumented

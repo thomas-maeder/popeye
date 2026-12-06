@@ -3,8 +3,8 @@
 #include "debugging/trace.h"
 #include "debugging/assert.h"
 
-boolean areColorsSwapped;
-boolean isBoardReflected;
+bool areColorsSwapped;
+bool isBoardReflected;
 
 position being_solved;
 
@@ -179,9 +179,9 @@ void occupy_square(square s, piece_walk_type walk, Flags flags)
 {
   assert(walk!=Empty);
   assert(walk!=Invalid);
-  // TODO why don't these hold?
-//  assert(get_walk_of_piece_on_square(s)==Empty);
-//  assert(being_solved.spec[s]==EmptySpec);
+  /* TODO why don't these hold?
+  assert(get_walk_of_piece_on_square(s)==Empty);
+  assert(being_solved.spec[s]==EmptySpec);*/
   set_walk_of_piece_on_square(s, walk);
   being_solved.spec[s] = flags;
 }

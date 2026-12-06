@@ -16,9 +16,9 @@
 
 piece_walk_type transmuting_kings_potential_transmutations[nr_piece_walks];
 
-boolean transmuting_kings_testing_transmutation[nr_sides];
+bool transmuting_kings_testing_transmutation[nr_sides];
 
-static boolean testing_with_non_transmuting_king[maxply+1];
+static bool testing_with_non_transmuting_king[maxply+1];
 
 static enum
 {
@@ -27,7 +27,7 @@ static enum
   does_not_transmute
 } is_king_transmuting_as_observing_walk[maxply+1];
 
-static boolean is_king_transmuting_as_any_walk[maxply+1];
+static bool is_king_transmuting_as_any_walk[maxply+1];
 
 /* Initialise the sequence of king transmuters
  */
@@ -50,9 +50,9 @@ void transmuting_kings_init_transmuters_sequence(void)
 /* Determine whether the moving side's king is transmuting as a specific walk
  * @param p the piece
  */
-boolean transmuting_kings_is_king_transmuting_as(piece_walk_type walk)
+bool transmuting_kings_is_king_transmuting_as(piece_walk_type walk)
 {
-  boolean result;
+  bool result;
   Side const side_attacking = trait[nbply];
   square const sq_king = being_solved.king_square[side_attacking];
 
@@ -89,9 +89,9 @@ boolean transmuting_kings_is_king_transmuting_as(piece_walk_type walk)
  * @return true iff the king is transmuting (which doesn't necessarily mean that
  *              any moves were generated!)
  */
-boolean generate_moves_of_transmuting_king(slice_index si)
+bool generate_moves_of_transmuting_king(slice_index si)
 {
-  boolean result = false;
+  bool result = false;
   piece_walk_type const *ptrans;
   Side const side_moving = trait[nbply];
   square const sq_king = being_solved.king_square[side_moving];
@@ -319,9 +319,9 @@ void transmuting_king_detect_non_transmutation(slice_index si)
 
 /* Make sure to behave correctly while detecting observations by vaulting kings
  */
-boolean transmuting_kings_enforce_observer_walk(slice_index si)
+bool transmuting_kings_enforce_observer_walk(slice_index si)
 {
-  boolean result;
+  bool result;
   square const sq_king = being_solved.king_square[trait[nbply]];
 
   TraceFunctionEntry(__func__);

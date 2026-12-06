@@ -33,8 +33,8 @@
 
 typedef struct
 {
-    boolean attack_played;
-    boolean solving_constraint;
+    bool attack_played;
+    bool solving_constraint;
 } insert_regular_writer_slices_state_type;
 
 static void insert_zugzwang_writer(slice_index si, stip_structure_traversal *st)
@@ -237,7 +237,7 @@ static void insert_writer_remember_attack(slice_index si,
                                           stip_structure_traversal *st)
 {
   insert_regular_writer_slices_state_type * const insert_regular_writer_slices_state = st->param;
-  boolean const save_attack_played = insert_regular_writer_slices_state->attack_played;
+  bool const save_attack_played = insert_regular_writer_slices_state->attack_played;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -255,7 +255,7 @@ static void insert_writer_remember_constraint(slice_index si,
                                               stip_structure_traversal *st)
 {
   insert_regular_writer_slices_state_type * const insert_regular_writer_slices_state = st->param;
-  boolean const save_solving_constraint = insert_regular_writer_slices_state->solving_constraint;
+  bool const save_solving_constraint = insert_regular_writer_slices_state->solving_constraint;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -336,7 +336,7 @@ enum
 void solving_insert_move_inversion_counter_slices(slice_index si)
 {
   stip_structure_traversal st;
-  boolean attack_played = false;
+  bool attack_played = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -467,8 +467,8 @@ static void insert_end_of_solution_writer(slice_index si,
 
 static void remember_postkey_play(slice_index si, stip_structure_traversal *st)
 {
-  boolean * const is_postkey_play = st->param;
-  boolean const save_is_postkey_play = *is_postkey_play;
+  bool * const is_postkey_play = st->param;
+  bool const save_is_postkey_play = *is_postkey_play;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -484,7 +484,7 @@ static void remember_postkey_play(slice_index si, stip_structure_traversal *st)
 
 static void insert_key_writer(slice_index si, stip_structure_traversal *st)
 {
-  boolean const * const is_postkey_play = st->param;
+  bool const * const is_postkey_play = st->param;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -504,7 +504,7 @@ static void insert_key_writer(slice_index si, stip_structure_traversal *st)
 
 static void insert_postkey_writers(slice_index si, stip_structure_traversal *st)
 {
-  boolean const * const is_postkey_play = st->param;
+  bool const * const is_postkey_play = st->param;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -529,7 +529,7 @@ static void insert_postkey_writers(slice_index si, stip_structure_traversal *st)
 static void insert_refuting_variation_writer(slice_index si,
                                              stip_structure_traversal *st)
 {
-  boolean const * const is_postkey_play = st->param;
+  bool const * const is_postkey_play = st->param;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -622,7 +622,7 @@ enum
 static void insert_root_writer_slices(slice_index si)
 {
   stip_structure_traversal st;
-  boolean is_postkey_play = false;
+  bool is_postkey_play = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -653,9 +653,9 @@ static void insert_root_writer_slices(slice_index si)
 typedef struct
 {
   Goal goal;
-  boolean branch_has_key_writer;
-  boolean branch_towards_goal;
-  boolean and_goal;
+  bool branch_has_key_writer;
+  bool branch_towards_goal;
+  bool and_goal;
 } leaf_optimisation_state_structure;
 
 /* Remember that we are about to deal with a goal (and which one)
@@ -777,7 +777,7 @@ static void remember_and_goal(slice_index si, stip_structure_traversal *st)
 
   if (state->branch_towards_goal)
   {
-    boolean const save_and_goal = state->and_goal;
+    bool const save_and_goal = state->and_goal;
     state->and_goal = true;
     stip_traverse_structure_children_pipe(si,st);
     state->and_goal = save_and_goal;

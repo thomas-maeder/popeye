@@ -42,7 +42,7 @@ char InputLine[LINESIZE];    /* This array contains the input as is */
 
 static char LineSpaceChar[] = " \t;.,";
 
-static boolean OpenInput(char const *s)
+static bool OpenInput(char const *s)
 {
   if (strlen(s)==0)
   {
@@ -207,7 +207,7 @@ char *ReadNextTokStr(void)
  * @return true iff the entire start is found at the start of token
  * @note the comparison is done character-wise case-insensitively
  */
-boolean token_starts_with(char const *start, char const *token)
+bool token_starts_with(char const *start, char const *token)
 {
   while (*start)
     if (tolower((unsigned char)*start++)!=tolower((unsigned char)*token++))
@@ -222,7 +222,7 @@ boolean token_starts_with(char const *start, char const *token)
  * - sometimes, the token can be an abbreviation (provided it's unique)
  * - sometimes, the token consists of different elements (e.g. h#2)
  */
-static boolean token_matches_start_of_keyword(char const *keyword,
+static bool token_matches_start_of_keyword(char const *keyword,
                                               char const *token)
 {
   while (*token)
@@ -264,7 +264,7 @@ unsigned int GetUniqIndex(unsigned int limit, char const * const *list, char con
  * @return true iff something has actually been read, i.e. we have not already
  *         been at the end of line
  */
-boolean ReadToEndOfLine(void)
+bool ReadToEndOfLine(void)
 {
   if (LastChar=='\r' || LastChar=='\n')
     return false;

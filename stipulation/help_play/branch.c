@@ -384,7 +384,7 @@ void help_branch_shorten(slice_index adapter)
  */
 static void and_immobility(slice_index si, stip_structure_traversal *st)
 {
-  boolean * const goal_implies_immobility = st->param;
+  bool * const goal_implies_immobility = st->param;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -407,7 +407,7 @@ static void and_immobility(slice_index si, stip_structure_traversal *st)
  */
 static void or_immobility(slice_index si, stip_structure_traversal *st)
 {
-  boolean * const goal_implies_immobility = st->param;
+  bool * const goal_implies_immobility = st->param;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -427,7 +427,7 @@ static void or_immobility(slice_index si, stip_structure_traversal *st)
  */
 static void remember_immobility(slice_index si, stip_structure_traversal *st)
 {
-  boolean * const goal_implies_immobility = st->param;
+  bool * const goal_implies_immobility = st->param;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -448,7 +448,7 @@ static void remember_immobility(slice_index si, stip_structure_traversal *st)
  */
 static void forget_immobility(slice_index si, stip_structure_traversal *st)
 {
-  boolean * const goal_implies_immobility = st->param;
+  bool * const goal_implies_immobility = st->param;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -481,9 +481,9 @@ enum
  * @param si identifies entry slice to the goal testing machinery
  * @return true iff the goal implies immobility
  */
-static boolean does_goal_imply_immobility(slice_index si)
+static bool does_goal_imply_immobility(slice_index si)
 {
-  boolean result = false;
+  bool result = false;
   stip_structure_traversal st;
 
   TraceFunctionEntry(__func__);
@@ -542,11 +542,11 @@ static slice_index help_branch_locate_played(slice_index si, unsigned int parity
  * @param parity indicates after which help move of the branch to insert
  * @return true iff the end could be inserted
  */
-static boolean help_branch_insert_end_of_branch(slice_index si,
+static bool help_branch_insert_end_of_branch(slice_index si,
                                                 slice_index end_proto,
                                                 unsigned int parity)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -622,7 +622,7 @@ void help_branch_set_end_goal(slice_index si,
 
   {
 #if !defined(NDEBUG)
-    boolean const inserted =
+    bool const inserted =
 #endif
     help_branch_insert_end_of_branch(si,branch,parity);
     assert(inserted);
@@ -655,7 +655,7 @@ void help_branch_set_end_forced(slice_index si,
     slice_index const proxy = alloc_proxy_slice();
     slice_index const fork = alloc_fork_slice(STEndOfBranchForced,proxy);
 #if !defined(NDEBUG)
-    boolean const inserted =
+    bool const inserted =
 #endif
     help_branch_insert_end_of_branch(si,fork,parity);
     assert(inserted);
@@ -674,11 +674,11 @@ void help_branch_set_end_forced(slice_index si,
  * @return true iff the constraint could be inserted
  * @note deallocates the constraint if couldn't be inserted
  */
-boolean help_branch_insert_constraint(slice_index si,
+bool help_branch_insert_constraint(slice_index si,
                                       slice_index constraint,
                                       unsigned int parity)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

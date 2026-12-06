@@ -9,7 +9,7 @@
 /* Validate an observation according to Lortap
  * @return true iff the observation is valid
  */
-boolean lortap_validate_observation(slice_index si);
+bool lortap_validate_observation(slice_index si);
 
 /* Try to solve in solve_nr_remaining half-moves.
  * @param si slice index

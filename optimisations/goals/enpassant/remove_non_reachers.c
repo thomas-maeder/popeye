@@ -27,9 +27,9 @@ slice_index alloc_enpassant_remove_non_reachers_slice(void)
   return result;
 }
 
-static boolean is_enpassant_capture(numecoup n)
+static bool is_enpassant_capture(numecoup n)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();

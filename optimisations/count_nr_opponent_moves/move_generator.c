@@ -11,7 +11,7 @@
 #include "debugging/assert.h"
 
 /* for which Side(s) is the optimisation currently enabled? */
-static boolean enabled[nr_sides] =  { false };
+static bool enabled[nr_sides] =  { false };
 
 /* Reset the enabled state
  */
@@ -46,7 +46,7 @@ void disable_countnropponentmoves_defense_move_optimisation(Side side)
  * @param side
  * @return true iff the optimisation is enabled for side
  */
-boolean is_countnropponentmoves_defense_move_optimisation_enabled(Side side)
+bool is_countnropponentmoves_defense_move_optimisation_enabled(Side side)
 {
   return enabled[side];
 }

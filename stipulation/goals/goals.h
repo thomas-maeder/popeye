@@ -55,6 +55,6 @@ extern char const *goal_end_marker[nr_goals];
  * @param goal2 second goal
  * @return true iff goal1 and goal2 are equal
  */
-boolean are_goals_equal(Goal goal1, Goal goal2);
+bool are_goals_equal(Goal goal1, Goal goal2);
 
 #endif

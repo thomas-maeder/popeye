@@ -11,12 +11,12 @@
 
 #include "debugging/trace.h"
 
-boolean immobilio_is_restricted_to_walks;
-boolean immobilio_is_walk_affected[nr_piece_walks];
+bool immobilio_is_restricted_to_walks;
+bool immobilio_is_walk_affected[nr_piece_walks];
 
-static boolean is_paralysed(numecoup n)
+static bool is_paralysed(numecoup n)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceValue("%u",n);
@@ -52,9 +52,9 @@ static boolean is_paralysed(numecoup n)
 /* Validate an observater according to Immobilio
  * @return true iff the observation is valid
  */
-boolean immobilio_validate_observer(slice_index si)
+bool immobilio_validate_observer(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

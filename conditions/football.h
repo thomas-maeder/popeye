@@ -10,9 +10,9 @@
 /* This module implements Football Chess */
 
 extern piece_walk_type current_football_substitution[maxply+1];
-extern boolean is_football_substitute[nr_piece_walks];
+extern bool is_football_substitute[nr_piece_walks];
 extern piece_walk_type next_football_substitute[nr_piece_walks];
-extern boolean football_are_substitutes_limited;
+extern bool football_are_substitutes_limited;
 
 /* Initialise the substitutes' bench for the current twin
  */

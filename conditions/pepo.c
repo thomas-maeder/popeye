@@ -80,10 +80,10 @@ void pepo_is_square_observed(slice_index si)
   TraceFunctionResultEnd();
 }
 
-boolean pepo_check_test_initialiser_is_in_check(slice_index si,
+bool pepo_check_test_initialiser_is_in_check(slice_index si,
                                                 Side side_in_check)
 {
-  boolean result;
+  bool result;
   Side const side_checking = advers(side_in_check);
   square const save_king_square = being_solved.king_square[side_checking];
 
@@ -121,10 +121,10 @@ boolean pepo_check_test_initialiser_is_in_check(slice_index si,
   return result;
 }
 
-static boolean is_paralysed(numecoup n)
+static bool is_paralysed(numecoup n)
 {
   square const sq_departure = move_generation_stack[n].departure;
-  boolean result;
+  bool result;
   Side const paralysed_side = trait[nbply];
   Side const paralysing_side = advers(paralysed_side);
 
@@ -156,9 +156,9 @@ static boolean is_paralysed(numecoup n)
 /* Validate an observater according to Pepo
  * @return true iff the observation is valid
  */
-boolean pepo_validate_observer(slice_index si)
+bool pepo_validate_observer(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

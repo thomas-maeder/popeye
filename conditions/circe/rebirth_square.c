@@ -159,10 +159,10 @@ void circe_solving_instrument_rebirth_square(slice_index si,
  * @param adapter the overrider
  * @return true if it hasn't been overridden yet
  */
-boolean circe_override_determine_rebirth_square(circe_variant_type *variant,
+bool circe_override_determine_rebirth_square(circe_variant_type *variant,
                                                 circe_determine_rebirth_square_type determine)
 {
-  boolean result;
+  bool result;
 
   if (variant->determine_rebirth_square==circe_determine_rebirth_square_from_pas)
   {
@@ -179,10 +179,10 @@ boolean circe_override_determine_rebirth_square(circe_variant_type *variant,
  * @param adapter the overrider
  * @return true if the adapter hasn't been overridden yet
  */
-boolean circe_override_rebirth_square_adapter(circe_variant_type *variant,
+bool circe_override_rebirth_square_adapter(circe_variant_type *variant,
                                               circe_rebirth_square_adapter_type adapter)
 {
-  boolean result;
+  bool result;
 
   if (variant->rebirth_square_adapter==circe_rebirth_square_adapter_none)
   {

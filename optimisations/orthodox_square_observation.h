@@ -10,7 +10,7 @@
  * observations
  */
 
-boolean is_square_observed_ortho(Side side_checking,
+bool is_square_observed_ortho(Side side_checking,
                                  square sq_target);
 
 vec_index_type is_square_uninterceptably_observed_ortho(Side side_checking,

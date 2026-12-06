@@ -10,6 +10,6 @@
  */
 void saltador_generate_moves(void);
 
-boolean saltador_check(validator_id evaluate);
+bool saltador_check(validator_id evaluate);
 
 #endif

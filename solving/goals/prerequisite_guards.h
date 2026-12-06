@@ -18,8 +18,8 @@ void goal_prerequisite_guards_initialse_solving(slice_index si);
 
 typedef struct
 {
-  boolean imminent_goals[nr_goals];
-  boolean are_there_other_forks;
+  bool imminent_goals[nr_goals];
+  bool are_there_other_forks;
 } prerequisite_guards_insertion_state;
 
 #endif

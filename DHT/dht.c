@@ -53,7 +53,7 @@ void set_dhtDebug(int const d) {dhtDebug = d;}
 #  define New(type)    DHTVALUE_ALLOC(sizeof(type), type)
 #  define nNew(n,type) ((type *)nNewImpl(n,sizeof(type),ALIGNMENT_OF_TYPE(type)))
 #  define Nil(type)    ((type *)0)
-static inline void * nNewImpl(size_t const nmemb, size_t const size, size_t desired_alignment) {
+static void * nNewImpl(size_t const nmemb, size_t const size, size_t desired_alignment) {
   return ((size && (nmemb > (((size_t)-1)/size))) ? Nil(void) : DHTVALUE_ALLOC_RAW(nmemb*size, desired_alignment));
 }
 #endif /*New*/
@@ -188,11 +188,11 @@ static void **accessAdr(dirTable *dt, uLong x)
  *                                            appending
  * @return true iff insertion was successful
  */
-static boolean appendDirTable_recursive(dirTable *dt,
+static bool appendDirTable_recursive(dirTable *dt,
                                         void *elmt_to_append,
                                         unsigned int elmt_depth)
 {
-  boolean result = true;
+  bool result = true;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%p",(void *)dt);
@@ -274,7 +274,7 @@ static boolean appendDirTable_recursive(dirTable *dt,
  * @param elmt_to_append address of element to append
  * @return true iff insertion was successful
  */
-static boolean appendDirTable(dirTable *dt, void *elmt_to_append)
+static bool appendDirTable(dirTable *dt, void *elmt_to_append)
 {
   if (appendDirTable_recursive(dt,elmt_to_append,0))
   {
@@ -813,7 +813,7 @@ LOCAL InternHsElement **LookupInternHsElement(HashTable *ht, dhtKey key)
   }
   else
   {
-    TraceFunctionParam("%p",(void const *)key.value.object_pointer); // TODO: something more generic here?
+    TraceFunctionParam("%p",(void const *)key.value.object_pointer); /* TODO: something more generic here? */
   }
   TraceFunctionParamListEnd();
 
@@ -855,7 +855,7 @@ void dhtRemoveElement(HashTable *ht, dhtKey key)
   }
   else
   {
-    TraceFunctionParam("%p",(void const *)key.value.object_pointer); // TODO: something more generic here?
+    TraceFunctionParam("%p",(void const *)key.value.object_pointer); /* TODO: something more generic here? */
   }
   TraceFunctionParamListEnd();
 
@@ -927,7 +927,7 @@ dhtElement *dhtEnterElement(HashTable *ht, dhtKey key, dhtValue data)
   }
   else
   {
-    TraceFunctionParam("%p",(void const *)key.value.object_pointer); // TODO: something more generic here?
+    TraceFunctionParam("%p",(void const *)key.value.object_pointer); /* TODO: something more generic here? */
   }
   if (ht->DtaPolicy==dhtNoCopy)
   {
@@ -939,7 +939,7 @@ dhtElement *dhtEnterElement(HashTable *ht, dhtKey key, dhtValue data)
   }
   else
   {
-    TraceFunctionParam("%p",(void const *)data.object_pointer); // TODO: something more generic here?
+    TraceFunctionParam("%p",(void const *)data.object_pointer); /* TODO: something more generic here? */
   }
 
   assert(key.value.object_pointer!=0); /* TODO: This assert assumes that object_pointer is the active member.

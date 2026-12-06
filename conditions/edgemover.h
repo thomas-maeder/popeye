@@ -9,7 +9,7 @@
 /* Validate the geometry of observation according to Edgemover
  * @return true iff the observation is valid
  */
-boolean edgemover_validate_observation_geometry(slice_index si);
+bool edgemover_validate_observation_geometry(slice_index si);
 
 /* Try to solve in solve_nr_remaining half-moves.
  * @param si slice index

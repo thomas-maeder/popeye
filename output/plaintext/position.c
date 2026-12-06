@@ -38,9 +38,9 @@ enum
   board_width = fileWidth*nr_files_on_board + border_width
 };
 
-static boolean is_square_occupied_by_imitator(position const *pos, square s)
+static bool is_square_occupied_by_imitator(position const *pos, square s)
 {
-  boolean result = false;
+  bool result = false;
   unsigned int imi_idx;
 
   for (imi_idx = 0; imi_idx<pos->number_of_imitators; ++imi_idx)
@@ -573,7 +573,7 @@ void output_plaintext_write_stipulation(slice_index si)
   TraceFunctionParam("%u",si);
   TraceFunctionParamListEnd();
 
-  // TODO these printf functions may fail
+  /* TODO these printf functions may fail */
 
   indentation += (unsigned int)protocol_fprintf(stdout,"%s","  ");
   {
@@ -976,9 +976,9 @@ void output_plaintext_build_atob_start_position_writers(slice_index si)
   TraceFunctionResultEnd();
 }
 
-boolean output_plaintext_are_there_position_writers(slice_index si)
+bool output_plaintext_are_there_position_writers(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

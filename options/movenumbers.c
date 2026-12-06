@@ -28,7 +28,7 @@ static unsigned int MoveNbr[maxply+1];
  */
 static unsigned int RestartNbr[nr_movenumbers_boundaries][maxply+1];
 
-static boolean restart_deep;
+static bool restart_deep;
 
 static ply recursion_level;
 
@@ -95,10 +95,10 @@ unsigned int get_restart_number(movenumbers_boundary_type mb)
 /* Interpret maxmem command line parameter value
  * @param commandLineValue value of -maxmem command line parameter
  */
-boolean read_restart_number(movenumbers_boundary_type mb,
+bool read_restart_number(movenumbers_boundary_type mb,
                             char const *optionValue)
 {
-  boolean result = false;
+  bool result = false;
 
   ply level = 0;
   char *end;
@@ -146,9 +146,9 @@ static void WriteMoveNbr(slice_index si)
   protocol_fflush(stdout);
 }
 
-static boolean skip_this_move(void)
+static bool skip_this_move(void)
 {
-  boolean result = (MoveNbr[recursion_level]<RestartNbr[movenumbers_start][recursion_level]
+  bool result = (MoveNbr[recursion_level]<RestartNbr[movenumbers_start][recursion_level]
                     || MoveNbr[recursion_level]>RestartNbr[movenumbers_end][recursion_level]);
 
   ply level;
@@ -217,7 +217,7 @@ typedef enum
 typedef struct
 {
     insert_guard_mode_help_play mode;
-    boolean instrumented;
+    bool instrumented;
 } insertion_status_type;
 
 static void insert_guard_battle(slice_index si, stip_structure_traversal *st)
@@ -384,7 +384,7 @@ enum
  * @param si identifies slice where to start
  * @return true iff instrumentation according to requested restart numbers was successful
  **/
-boolean solving_insert_restart_guards(slice_index si)
+bool solving_insert_restart_guards(slice_index si)
 {
   insertion_status_type status = { insert_guard_mode_unknown, false };
   stip_structure_traversal st;

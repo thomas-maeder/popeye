@@ -13,9 +13,9 @@
 #include "debugging/assert.h"
 #include <stdlib.h>
 
-static boolean stalemate_are_there_sufficient_moves_left_for_required_captures(void)
+static bool stalemate_are_there_sufficient_moves_left_for_required_captures(void)
 {
-  boolean result;
+  bool result;
   move_effect_journal_index_type const top = move_effect_journal_base[nbply];
   move_effect_journal_index_type const capture = top+move_effect_journal_index_offset_capture;
 
@@ -36,9 +36,9 @@ static boolean stalemate_are_there_sufficient_moves_left_for_required_captures(v
   return result;
 }
 
-static boolean stalemate_isGoalReachable(void)
+static bool stalemate_isGoalReachable(void)
 {
-  boolean result;
+  bool result;
   move_effect_journal_index_type const base = move_effect_journal_base[nbply];
   move_effect_journal_index_type const capture = base+move_effect_journal_index_offset_capture;
 

@@ -19,7 +19,7 @@ extern cast_mode_type cast_mode;
 /* Validate an observation according to CAST
  * @return true iff the observation is valid
  */
-boolean cast_validate_observation(slice_index si);
+bool cast_validate_observation(slice_index si);
 
 /* Try to solve in solve_nr_remaining half-moves.
  * @param si slice index
@@ -44,7 +44,7 @@ void cast_initialise_solving(slice_index si);
 /* Validate an observation according to CASTInverse
  * @return true iff the observation is valid
  */
-boolean cast_inverse_validate_observation(slice_index si);
+bool cast_inverse_validate_observation(slice_index si);
 
 /* Try to solve in solve_nr_remaining half-moves.
  * @param si slice index

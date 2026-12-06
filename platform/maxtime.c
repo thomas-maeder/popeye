@@ -100,7 +100,7 @@ void platform_set_option_maxtime(maxtime_type m)
   maxTimeOption = m;
 }
 
-boolean platform_is_maxtime_set(void)
+bool platform_is_maxtime_set(void)
 {
   return maxTimeOption!=no_time_set || maxTimeCommandLine!=no_time_set;
 }
@@ -109,9 +109,9 @@ boolean platform_is_maxtime_set(void)
  * paramter and option maxtime value.
  * @return true iff a maximum solving time has been set
  */
-boolean platform_deal_with_maxtime(void)
+bool platform_deal_with_maxtime(void)
 {
-  boolean result;
+  bool result;
 
   /* If a maximal time is indicated both on the command line and as
    * an option, use the smaller value.
@@ -131,7 +131,7 @@ boolean platform_deal_with_maxtime(void)
 /* Has the set maximum time elapsed
  * @return truee iff the set maximum time has elapsed
  */
-boolean platform_has_maxtime_elapsed(void)
+bool platform_has_maxtime_elapsed(void)
 {
   return periods_counter>=nr_periods;
 }

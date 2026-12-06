@@ -13,7 +13,7 @@
  */
 char *ParseSquare(char *tok, square *s);
 
-typedef boolean (*parsed_square_handler)(square s, void *param);
+typedef bool (*parsed_square_handler)(square s, void *param);
 
 /* Parse a list of squares from an input token
  * @param tok the input token

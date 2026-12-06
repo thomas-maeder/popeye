@@ -6,7 +6,7 @@
 
 /* This module implements the condition Woozles */
 
-extern boolean woozles_rex_inclusive;
+extern bool woozles_rex_inclusive;
 
 /* Try to solve in solve_nr_remaining half-moves.
  * @param si slice index
@@ -26,22 +26,22 @@ void woozles_remove_illegal_captures_solve(slice_index si);
 /* Validate an observer according to Woozles
  * @return true iff the observer can observe
  */
-boolean woozles_validate_observer(slice_index si);
+bool woozles_validate_observer(slice_index si);
 
 /* Validate an observer according to BiWoozles
  * @return true iff the observer can observe
  */
-boolean biwoozles_validate_observer(slice_index si);
+bool biwoozles_validate_observer(slice_index si);
 
 /* Validate an observer according to Heffalumps
  * @return true iff the observer can observe
  */
-boolean heffalumps_validate_observer(slice_index si);
+bool heffalumps_validate_observer(slice_index si);
 
 /* Validate an observer according to BiHeffalumps
  * @return true iff the observer can observe
  */
-boolean biheffalumps_validate_observer(slice_index si);
+bool biheffalumps_validate_observer(slice_index si);
 
 /* Instrument solving in Woozles
  * @param si identifies the root slice of the stipulation

@@ -43,7 +43,7 @@ output_symbol_table_type const output_plaintext_symbol_table =
     "0-0"
 };
 
-boolean output_plaintext_check_indication_disabled = false;
+bool output_plaintext_check_indication_disabled = false;
 
 /* Context are used to visually group the output related to one or more effects,
  * i.e. the flags, walk and rebirth square of a Circe rebirth ("[Sb8]").

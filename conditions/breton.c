@@ -18,13 +18,13 @@ breton_implementation_quirks breton_implementation_quirk;
 
 static square const *breton_state[maxply+1];
 
-static boolean advance_breton_victim_position(slice_index si,
+static bool advance_breton_victim_position(slice_index si,
                                               move_effect_journal_index_type const capture,
                                               Side side_bretonnee)
 {
   piece_walk_type const walk_capturee = move_effect_journal[capture].u.piece_removal.walk;
 
-  boolean result = true;
+  bool result = true;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

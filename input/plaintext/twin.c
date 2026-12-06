@@ -299,7 +299,7 @@ static char *ParseTwinningShift(void)
   }
 }
 
-static boolean HandleRemovalSquare(square s, void *dummy)
+static bool HandleRemovalSquare(square s, void *dummy)
 {
   if (get_walk_of_piece_on_square(s)>=King)
   {
@@ -477,7 +477,7 @@ static char *ParseTwinning(char *tok,
                            unsigned int twin_number)
 {
   TwinningType initial_twinning = GetUniqIndex(TwinningCount,TwinningTab,tok);
-  boolean continued = false;
+  bool continued = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%s",tok);
@@ -682,7 +682,7 @@ static char *ParseForsythPieceAndColor(char *tok, square *pos)
   return tok;
 }
 
-static boolean ParseForsyth(void)
+static bool ParseForsyth(void)
 {
   char *tok = ReadNextTokStr();
 
@@ -726,7 +726,7 @@ static void protocol_close_wrapper(void)
 
 static char *ReadTrace(void)
 {
-  static boolean need_to_schedule_protocol_close = true;
+  static bool need_to_schedule_protocol_close = true;
   if (ReadToEndOfLine())
   {
     {
@@ -820,7 +820,7 @@ static void ReadInitialTwin(slice_index start)
 {
   char *tok;
   InitialTwinToken token;
-  boolean more_input = true;
+  bool more_input = true;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",start);
@@ -1135,9 +1135,9 @@ void slices_deallocator_solve(slice_index si)
   TraceFunctionResultEnd();
 }
 
-static boolean detect_and_impose(slice_index stipulation_root_hook)
+static bool detect_and_impose(slice_index stipulation_root_hook)
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",stipulation_root_hook);

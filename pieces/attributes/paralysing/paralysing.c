@@ -17,16 +17,16 @@
 
 /* Allow paralysis by paralysing pieces to be temporarily suspended
  */
-static boolean paralysis_suspended = false;
+static bool paralysis_suspended = false;
 
-static boolean validating_paralysis_observation_geometry = false;
+static bool validating_paralysis_observation_geometry = false;
 
 /* Validate an observation geometry according to Paralysing pieces
  * @return true iff the observation is valid
  */
-boolean paralysing_validate_observation_geometry(slice_index si)
+bool paralysing_validate_observation_geometry(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -42,9 +42,9 @@ boolean paralysing_validate_observation_geometry(slice_index si)
   return result;
 }
 
-static boolean is_paralysed(numecoup n)
+static bool is_paralysed(numecoup n)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -84,8 +84,8 @@ void paralysing_suffocation_finder_solve(slice_index si)
 {
   numecoup curr;
   square sq_departure = initsquare;
-  boolean found_move_from_unparalysed = false;
-  boolean found_move_from_paralysed = false;
+  bool found_move_from_unparalysed = false;
+  bool found_move_from_paralysed = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -125,9 +125,9 @@ void paralysing_suffocation_finder_solve(slice_index si)
  * @param side side for which to determine whether it is suffocated
  * @return true iff side is suffocated by paralysis
  */
-boolean suffocated_by_paralysis(Side side)
+bool suffocated_by_paralysis(Side side)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceEnumerator(Side,side);
@@ -149,9 +149,9 @@ boolean suffocated_by_paralysis(Side side)
 /* Validate an observer according to Paralysing pieces
  * @return true iff the observation is valid
  */
-boolean paralysing_validate_observer(slice_index si)
+bool paralysing_validate_observer(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

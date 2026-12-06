@@ -11,7 +11,7 @@
 #include "debugging/trace.h"
 #include "debugging/assert.h"
 
-static boolean reflected = false;
+static bool reflected = false;
 
 static castling_rights_type save_castling_rights;
 
@@ -127,9 +127,9 @@ void point_reflection_restore_walks(slice_index si)
 /* Make sure that the observer has the expected walk - point_reflectionised or originally
  * @return true iff the observation is valid
  */
-boolean point_reflection_enforce_observer_walk(slice_index si)
+bool point_reflection_enforce_observer_walk(slice_index si)
 {
-  boolean result;
+  bool result;
   piece_walk_type const walk_original = get_walk_of_piece_on_square(move_generation_stack[CURRMOVE_OF_PLY(nbply)].departure);
   square const reflected = transformSquare(move_generation_stack[CURRMOVE_OF_PLY(nbply)].departure,rot180);
   piece_walk_type const walk_reflected = get_walk_of_piece_on_square(reflected);

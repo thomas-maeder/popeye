@@ -7,7 +7,7 @@
 #include "solving/machinery/solve.h"
 #include "solving/ply.h"
 
-extern boolean ohneschach_undecidable_goal_detected[maxply+1];
+extern bool ohneschach_undecidable_goal_detected[maxply+1];
 
 /* Try to solve in solve_nr_remaining half-moves.
  * @param si slice index

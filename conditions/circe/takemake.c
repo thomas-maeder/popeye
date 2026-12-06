@@ -21,9 +21,9 @@ static square rebirth_square[toppile+1];
 static numecoup take_make_circe_current_rebirth_square_index[maxply+1];
 static unsigned int stack_pointer = 1;
 
-static boolean init_rebirth_squares(circe_rebirth_context_elmt_type const *context)
+static bool init_rebirth_squares(circe_rebirth_context_elmt_type const *context)
 {
-  boolean result = false;
+  bool result = false;
   square const sq_capture = context->relevant_square;
   piece_walk_type const pi_capturing = get_walk_of_piece_on_square(sq_capture);
   Flags const flags_capturing = being_solved.spec[sq_capture];

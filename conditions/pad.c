@@ -11,12 +11,12 @@
 
 #include "debugging/assert.h"
 
-boolean pad_is_rex_inclusive;
-boolean pad_is_strict;
+bool pad_is_rex_inclusive;
+bool pad_is_strict;
 
-boolean pad_has_piece_captured[MaxPieceId+1];
+bool pad_has_piece_captured[MaxPieceId+1];
 
-void do_pad(move_effect_reason_type reason, PieceIdType who, boolean state)
+void do_pad(move_effect_reason_type reason, PieceIdType who, bool state)
 {
   move_effect_journal_entry_type * const entry = move_effect_journal_allocate_entry(move_effect_pad,reason);
 
@@ -38,7 +38,7 @@ void do_pad(move_effect_reason_type reason, PieceIdType who, boolean state)
 static void undo_pad(move_effect_journal_entry_type const *entry)
 {
   PieceIdType const who = entry->u.pad.id;
-  boolean const state = entry->u.pad.state;
+  bool const state = entry->u.pad.state;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -52,7 +52,7 @@ static void undo_pad(move_effect_journal_entry_type const *entry)
 static void redo_pad(move_effect_journal_entry_type const *entry)
 {
   PieceIdType const who = entry->u.pad.id;
-  boolean const state = entry->u.pad.state;
+  bool const state = entry->u.pad.state;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -158,7 +158,7 @@ void pad_strict_solve(slice_index si)
   {
     Flags const capturee_spec = move_effect_journal[capture].u.piece_removal.flags;
     PieceIdType const capturee_id = GetPieceId(capturee_spec);
-    boolean const save_capturee_pad_state = pad_has_piece_captured[capturee_id];
+    bool const save_capturee_pad_state = pad_has_piece_captured[capturee_id];
 
     move_effect_journal_index_type const movement = base+move_effect_journal_index_offset_movement;
     Flags const moving_spec = move_effect_journal[movement].u.piece_movement.movingspec;

@@ -21,7 +21,7 @@ void fork_is_square_observed_delegate(slice_index si);
  * @param si identifies the fork
  * @return true iff the target square is observed
  */
-boolean fork_is_square_observed_nested_delegate(slice_index si,
+bool fork_is_square_observed_nested_delegate(slice_index si,
                                                 validator_id evaluate);
 
 /* Delegate generating to next2
@@ -34,13 +34,13 @@ void fork_move_generation_delegate(slice_index si);
  * @param si identifies the fork
  * @return true iff the observation is valid
  */
-boolean fork_validate_observation_recursive_delegate(slice_index si);
+bool fork_validate_observation_recursive_delegate(slice_index si);
 
 /* Delegate testing to next2
  * @param si identifies the check tester
  * @param side_in_check which side?
  * @return true iff side_in_check is in check according to slice si
  */
-boolean fork_is_in_check_recursive_delegate(slice_index si, Side side_in_check);
+bool fork_is_in_check_recursive_delegate(slice_index si, Side side_in_check);
 
 #endif

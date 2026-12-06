@@ -534,7 +534,7 @@ static unsigned int capture_by_invisible_pawn_inserted_one_dir(PieceIdType id_in
   TraceValue("%d",dir_horiz);
   TraceFunctionParamListEnd();
 
-  // TODO en passant capture
+  /* TODO en passant capture */
 
   TraceSquare(sq_departure);TraceEOL();
 
@@ -732,12 +732,12 @@ static void flesh_out_dummy_for_capture_non_king(square sq_departure,
     if (!TSTFLAG(sq_spec(sq_departure),basesq) && !TSTFLAG(sq_spec(sq_departure),promsq))
       flesh_out_dummy_for_capture_as(Pawn,sq_departure);
 
-    // TODO en passant capture
+    /* TODO en passant capture */
   }
 
   if (can_decision_level_be_continued())
   {
-    boolean try_queen = false;
+    bool try_queen = false;
 
     if (CheckDir(Knight)[move_square_diff]==move_square_diff)
       flesh_out_dummy_for_capture_as(Knight,sq_departure);
@@ -858,9 +858,9 @@ static void capture_by_invisible_king(square sq_departure)
 /*
  * @return true iff the existing invisible can geometrically reach the capture square
  */
-static boolean capture_by_existing_invisible_on(square sq_departure)
+static bool capture_by_existing_invisible_on(square sq_departure)
 {
-  boolean result = false;
+  bool result = false;
   move_effect_journal_index_type const effects_base = move_effect_journal_base[nbply];
 
   move_effect_journal_index_type const precapture = effects_base;
@@ -999,7 +999,7 @@ static boolean capture_by_existing_invisible_on(square sq_departure)
             }
             else
               capture_by_invisible_with_defined_walk(Pawn,sq_departure);
-            // TODO en passant capture
+            /* TODO en passant capture */
             result = true;
           }
         }
@@ -1178,9 +1178,9 @@ HERE
   return result;
 }
 
-static boolean is_viable_capturer(PieceIdType id)
+static bool is_viable_capturer(PieceIdType id)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",id);
@@ -1260,9 +1260,9 @@ static unsigned int capture_by_existing_invisible(void)
   return result;
 }
 
-static boolean insert_capturing_king(Side side)
+static bool insert_capturing_king(Side side)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceEnumerator(Side,side);

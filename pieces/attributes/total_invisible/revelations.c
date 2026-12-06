@@ -6,7 +6,7 @@
 #include "debugging/assert.h"
 #include "debugging/trace.h"
 
-boolean revelation_status_is_uninitialised;
+bool revelation_status_is_uninitialised;
 unsigned int nr_potential_revelations;
 revelation_status_type revelation_status[nr_squares_on_board];
 move_effect_journal_index_type top_before_revelations[maxply+1];
@@ -1026,7 +1026,7 @@ void update_revelations(void)
             revelation_status[i].last = motivation[id].last;
           if (motivation[id].first.acts_when<revelation_status[i].first.acts_when)
           {
-            // TODO leaving .first.on == initsquare
+            /* TODO leaving .first.on == initsquare*/
             revelation_status[i].first.acts_when = motivation[id].first.acts_when;
             revelation_status[i].first.purpose = motivation[id].first.purpose;
           }

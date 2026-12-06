@@ -14,8 +14,8 @@
  */
 void argentinian_rider_generate_moves(vec_index_type kbeg, vec_index_type kend);
 
-boolean senora_check(validator_id evaluate);
-boolean faro_check(validator_id evaluate);
-boolean loco_check(validator_id evaluate);
+bool senora_check(validator_id evaluate);
+bool faro_check(validator_id evaluate);
+bool loco_check(validator_id evaluate);
 
 #endif

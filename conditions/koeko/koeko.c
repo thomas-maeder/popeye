@@ -30,7 +30,7 @@ void koeko_legality_tester_solve(slice_index si)
 
   move_effect_journal_index_type curr;
 
-  boolean nocontact_found = false;
+  bool nocontact_found = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -106,9 +106,9 @@ void koeko_initialise_solving(slice_index si)
   TraceFunctionResultEnd();
 }
 
-static boolean noleapcontact(square sq_arrival, vec_index_type kanf, vec_index_type kend)
+static bool noleapcontact(square sq_arrival, vec_index_type kanf, vec_index_type kend)
 {
-  boolean result = true;
+  bool result = true;
   vec_index_type k;
 
   TraceFunctionEntry(__func__);
@@ -131,52 +131,52 @@ static boolean noleapcontact(square sq_arrival, vec_index_type kanf, vec_index_t
   return result;
 }
 
-boolean nokingcontact(square ia)
+bool nokingcontact(square ia)
 {
   return noleapcontact(ia, vec_queen_start, vec_queen_end);
 }
 
-boolean nowazircontact(square ia)
+bool nowazircontact(square ia)
 {
   return noleapcontact(ia, vec_rook_start, vec_rook_end);
 }
 
-boolean noferscontact(square ia)
+bool noferscontact(square ia)
 {
   return noleapcontact(ia, vec_bishop_start, vec_bishop_end);
 }
 
-boolean noknightcontact(square ia)
+bool noknightcontact(square ia)
 {
   return noleapcontact(ia, vec_knight_start, vec_knight_end);
 }
 
-boolean nocamelcontact(square ia)
+bool nocamelcontact(square ia)
 {
   return noleapcontact(ia, vec_chameau_start, vec_chameau_end);
 }
 
-boolean noalfilcontact(square ia)
+bool noalfilcontact(square ia)
 {
   return noleapcontact(ia, vec_alfil_start, vec_alfil_end);
 }
 
-boolean nodabbabacontact(square ia)
+bool nodabbabacontact(square ia)
 {
   return noleapcontact(ia, vec_dabbaba_start, vec_dabbaba_end);
 }
 
-boolean nozebracontact(square ia)
+bool nozebracontact(square ia)
 {
   return noleapcontact(ia, vec_zebre_start, vec_zebre_end);
 }
 
-boolean nogiraffecontact(square ia)
+bool nogiraffecontact(square ia)
 {
   return noleapcontact(ia, vec_girafe_start, vec_girafe_end);
 }
 
-boolean noantelopecontact(square ia)
+bool noantelopecontact(square ia)
 {
   return noleapcontact(ia, vec_antilope_start, vec_antilope_end);
 }

@@ -31,11 +31,11 @@ void lions_generate_moves(vec_index_type kbeg, vec_index_type kend)
   }
 }
 
-boolean lions_check(vec_index_type kanf, vec_index_type kend,
+bool lions_check(vec_index_type kanf, vec_index_type kend,
                     validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
-  boolean result = false;
+  bool result = false;
 
   ++observation_context;
 
@@ -65,22 +65,22 @@ boolean lions_check(vec_index_type kanf, vec_index_type kend,
   return result;
 }
 
-boolean lion_check(validator_id evaluate)
+bool lion_check(validator_id evaluate)
 {
   return lions_check(vec_queen_start,vec_queen_end, evaluate);
 }
 
-boolean rooklion_check(validator_id evaluate)
+bool rooklion_check(validator_id evaluate)
 {
   return lions_check(vec_rook_start,vec_rook_end, evaluate);
 }
 
-boolean bishoplion_check(validator_id evaluate)
+bool bishoplion_check(validator_id evaluate)
 {
   return lions_check(vec_bishop_start,vec_bishop_end, evaluate);
 }
 
-boolean nightriderlion_check(validator_id evaluate)
+bool nightriderlion_check(validator_id evaluate)
 {
   return lions_check(vec_knight_start, vec_knight_end, evaluate);
 }
