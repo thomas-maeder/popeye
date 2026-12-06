@@ -1,4 +1,4 @@
-## Popeye
+# Popeye
 
 Popeye is a free open-source cross-platform program for testing chess problems.
 
@@ -23,16 +23,17 @@ Popeye uses GNU Autotools. From the top level of the source tree, run:
 ```
 ./configure
 make
+```
+to build the Popeye executable, and optionally
+```
 make install
 ```
+to install it. By default it is installed in `/usr/local/bin`; use `./configure --prefix=...` to choose a different location.
 
-This builds and installs the `py` executable. By default it is installed in
-`/usr/local/bin`; use `./configure --prefix=...` to choose another location.
-`make -j$(nproc)` is a faster way to build.
+`make --jobs=$(nproc)` accelerates the build by distributing it over the CPU cores.
 
 The platform implementation defaults to `unix`. Other implementations can be
-selected with `./configure --with-platform=PLATFORM`, where `PLATFORM` is one of
-`unix`, `other`, `dos`, `windows32` or `windows64`.
+selected with `./configure --with-platform=PLATFORM`, where `PLATFORM` is one of `unix`, `windows64`, `dos`, `windows32`, or `other`.
 
 If you change `configure.ac` or any `Makefile.am`, regenerate the build system
 with `./autogen.sh` (this requires Autoconf, Automake and a recent GNU make).
@@ -48,6 +49,57 @@ availability of cross-compilers, executables for Windows and MacOS are provided
 for released versions.
 
 Popeye is known to have been compiled for other platforms, e.g. Android or WebAssembly.
+
+### Configuration examples
+
+#### Compiler selection
+
+```
+./configure CC=gcc
+```
+
+```
+./configure CC=clang
+```
+
+#### Cross compilation
+
+With a cross-compiler targetting Windows installed locally:
+```
+./configure --with-platform=windows64 --host=x86_64-w64-mingw32 LIBS="-lwinmm"
+```
+- `--host` indicates cross-compilation and selects the tool set (x86_64-w64-mingw32-gcc etc.)
+- `LIBS` indicates additional libraries to be linked (`winmm` is required for the Windows implementation of `option maxtime`)
+
+With a cross-compiler from a docker image:
+```
+docker run --rm --tty --interactive --user $(id -u):$(id -g) --volume "$PWD":/workspace --workdir /workspace wischner/gcc-x86_64-windows-mingw-w64:latest
+./configure --with-platform=windows64 --host=x86_64-w64-mingw32 LIBS="-lwinmm"
+```
+
+Cross-compilation for MacOS can be done using the following docker image; make sure to install `make`, which for some reason is missing from the image:
+```
+docker run --rm --interactive --tty --volume $PWD:/workspace ghcr.io/shepherdjerred/macos-cross-compiler:latest bash
+apt install make
+```
+and then:
+```
+./configure --with-platform=unix --host=x86_64-apple-darwin24
+```
+or
+```
+./configure --with-platform=unix --host=aarch64-apple-darwin24
+```
+depending on the target architecture.
+
+Compiling Popeye into WebAssembly can be done using something like:
+```
+docker run --rm --interactive --tty --volume $PWD:/src --user $(id -u):$(id -g)  emscripten/emsdk:latest bash
+./configure CC=emcc
+make
+emcc ... -o index.html ... -s EXPORTED_FUNCTIONS="['_main']" --memory-init-file 0 -s ALLOW_MEMORY_GROWTH=1 -s TOTAL_MEMORY=33554432 -s ABORTING_MALLOC=0
+```
+The last line repeats the linker command executed by the make machinery, with a different setting for option`-o`; `-o index.html` causes a simple HTML page to be created, which can be loaded into the browser.
 
 
 ## Companions
