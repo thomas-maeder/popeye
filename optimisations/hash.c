@@ -1871,7 +1871,7 @@ unsigned long allochash(unsigned long nr_kilos)
   }
   ifTESTHASH(fxfInfo(stdout));
 #else /*FXF*/
-  set_max_kilos(nr_kilos);
+  nr_kilos = set_max_kilos(nr_kilos);
 #endif /*!FXF*/
 
   hashtable_kilos = nr_kilos;

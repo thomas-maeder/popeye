@@ -34,7 +34,7 @@
 #define DHTVALUE_FREE(ptr, size)	fxfFree(ptr, size)
 #else
 #include <stdlib.h>
-void set_max_kilos(unsigned long int);
+unsigned long int set_max_kilos(unsigned long int);
 void * tracked_malloc(size_t);
 void tracked_free(void *, size_t);
 #define	DHTVALUE_ALLOC(size, type)	((type *) tracked_malloc(size))
