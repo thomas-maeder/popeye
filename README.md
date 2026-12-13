@@ -117,12 +117,16 @@ depending on the target architecture.
 Compiling Popeye into WebAssembly can be done using something like:
 ```
 docker run --rm --interactive --tty --volume $PWD:/src --user $(id -u):$(id -g)  emscripten/emsdk:latest bash
-./configure CC=emcc
+./autogen.sh
+./configure CC=emcc LDFLAGS="-s INVOKE_RUN=0 -s EXPORTED_RUNTIME_METHODS=callMain -s ALLOW_MEMORY_GROWTH=1 -s STACK_SIZE=2MB -s STACK_OVERFLOW_CHECK=2 -s ASSERTIONS"
 make
-emcc ... -o index.html ... -s EXPORTED_FUNCTIONS="['_main']" --memory-init-file 0 -s ALLOW_MEMORY_GROWTH=1 -s TOTAL_MEMORY=33554432 -s ABORTING_MALLOC=0
 ```
-The last line repeats the linker command executed by the make machinery, with a different setting for option`-o`; `-o index.html` causes a simple HTML page to be created, which can be loaded into the browser.
+Testing a chess problem is a very recursive matter; make sure to allow for a big stack and to notice if it still overflows.
 
+The result can be tested through an ad-hoc HTTP browser serving the current directory, e.g.
+```
+npx http-server -o -a 127.0.0.1 --port 0  -c-1
+```
 
 ## Companions
 
