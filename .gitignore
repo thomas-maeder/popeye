@@ -20,3 +20,6 @@ pymacos
 gengmarr
 pygmarr.c
 .settings
+a.wasm
+gengmarr.wasm
+py.wasm
