@@ -47,7 +47,7 @@ dhtValueProcedures *dhtProcedures[dhtValueTypeCnt]
 	  }
 ;
 
-unsigned long int set_max_kilos(const unsigned long int n) {
+unsigned long int dhtvalue_set_max_kilos(const unsigned long int n) {
     if (n > (((size_t) -1) >> 10)) {
         max_num_bytes = ((((size_t) -1) >> 10) << 10);
     } else {
@@ -59,7 +59,7 @@ unsigned long int set_max_kilos(const unsigned long int n) {
     return (max_num_bytes >> 10);
 }
 
-void * tracked_malloc(const size_t n) {
+void * dhtvalue_tracked_malloc(const size_t n) {
     if (n > (max_num_bytes - num_bytes_allocated)) {
         return NULL;
     }
@@ -70,7 +70,7 @@ void * tracked_malloc(const size_t n) {
     return ptr;
 }
 
-void tracked_free(void *const ptr, const size_t n) {
+void dhtvalue_tracked_free(void *const ptr, const size_t n) {
     if (ptr) {
         free(ptr);
         num_bytes_allocated -= n;
