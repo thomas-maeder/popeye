@@ -12,6 +12,12 @@
     color: #222;
   }
   label { display: block; margin-top: 1rem; font-weight: 600; }
+  .label-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
   textarea {
     width: 100%;
     box-sizing: border-box;
@@ -21,120 +27,229 @@
   }
   #input  { height: 120px; }
   #output { height: 240px; background: #f5f5f7; }
-  #run {
-    margin: 0.75rem 0;
-    padding: 0.5rem 2.5rem;
+  .btnrow { margin: 0.75rem 0; display: flex; align-items: center; gap: 0.5rem; }
+  button {
+    padding: 0.5rem 1.5rem;
     font-size: 1rem;
     cursor: pointer;
   }
-  #run:disabled { opacity: 0.5; cursor: not-allowed; }
-  #status { margin-left: 0.75rem; color: #666; }
+  #run, #stop { min-width: 6rem; }
+  #run:disabled, #save:disabled { opacity: 0.5; cursor: not-allowed; }
+  #stop { display: none; }
+  #stop.visible { display: inline-block; }
+  .small {
+    font-size: 0.85rem;
+    padding: 0.35rem 0.9rem;
+    background: #eee;
+    border: 1px solid #ccc;
+  }
+  #status { margin-left: 0.5rem; color: #666; }
 </style>
 </head>
 <body>
 
 <h1>Popeye WebAssembly Runner</h1>
 
-<label for="input">Eingabe (stdin)</label>
+<div class="label-row">
+  <label for="input">Input (stdin)</label>
+  <button id="saveInput" class="small">Save …</button>
+</div>
 <textarea id="input" spellcheck="false"></textarea>
 
-<div>
+<div class="btnrow">
   <button id="run">Run</button>
+  <button id="stop">Stop</button>
   <span id="status"></span>
 </div>
 
-<label for="output">Ausgabe (stdout / stderr)</label>
+<div class="label-row">
+  <label for="output">Output (stdout / stderr)</label>
+  <button id="saveOutput" class="small">Save …</button>
+</div>
 <textarea id="output" readonly spellcheck="false"></textarea>
 
 <script>
 (function () {
   'use strict';
 
-  var runBtn   = document.getElementById('run');
-  var inputEl  = document.getElementById('input');
-  var outputEl = document.getElementById('output');
-  var statusEl = document.getElementById('status');
+  var runBtn       = document.getElementById('run');
+  var stopBtn      = document.getElementById('stop');
+  var inputEl      = document.getElementById('input');
+  var outputEl     = document.getElementById('output');
+  var statusEl     = document.getElementById('status');
+  var saveInputBtn = document.getElementById('saveInput');
+  var saveOutBtn   = document.getElementById('saveOutput');
 
-  // Der Glue-Code wird nur EINMAL per fetch geladen (der Browser-Cache
-  // hilft) und danach bei jedem Run in einem eigenen Scope ausgeführt.
-  var gluePromise = null;
-  function getGlueCode() {
-    if (!gluePromise) {
-      gluePromise = fetch('py.js').then(function (r) {
-        if (!r.ok) throw new Error('py.js konnte nicht geladen werden (HTTP ' + r.status + ')');
-        return r.text();
-      }).then(function (code) {
-        // Eine führende Shebang-Zeile ("#!/usr/bin/env node") ist in
-        // klassischen Script-Dateien erlaubt, innerhalb von
-        // new Function(...) aber ein Syntaxfehler -> entfernen.
-        if (code.charAt(0) === '#' && code.charAt(1) === '!') {
-          var nl = code.indexOf('\n');
-          code = nl === -1 ? '' : code.slice(nl + 1);
-        }
-        return code;
-      });
+  async function saveAsFile(content, suggestedName) {
+    // 1) File System Access API: real "Save as..." dialog
+    if (window.showSaveFilePicker) {
+      try {
+        var handle = await window.showSaveFilePicker({
+          suggestedName: suggestedName,
+          types: [{
+            description: 'Textdatei',
+            accept: { 'text/plain': ['.txt'] }
+          }]
+        });
+        var writable = await handle.createWritable();
+        await writable.write(new Blob([content], { type: 'text/plain' }));
+        await writable.close();
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return; // Dialog aborted
+        // different error - use fallback
+      }
     }
-    return gluePromise;
+
+    // 2) Fallback: use prompt with default filename
+    var blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = suggestedName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    // revoke Object URL with a delay (Download is asynchronous)
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   }
+
+  saveInputBtn.addEventListener('click', function () {
+    saveAsFile(inputEl.value, 'input.txt');
+  });
+
+  saveOutBtn.addEventListener('click', function () {
+    saveAsFile(outputEl.value, 'output.txt');
+  });
+
+  function workerBody() {
+    self.onmessage = function (e) {
+      var d = e.data;
+
+      var encoder = new TextEncoder();
+      var inputBytes = encoder.encode(d.input);
+      var pos = 0;
+      var finished = false;
+
+      function done() {
+        if (!finished) { finished = true; postMessage({ type: 'done' }); }
+      }
+
+      var cfg = {
+        // output appears line by line
+        print:    function (t) { postMessage({ type: 'out', text: t }); },
+        printErr: function (t) { postMessage({ type: 'err', text: t }); },
+        // input is transfered byte by byte
+        stdin: function () {
+          return pos < inputBytes.length ? inputBytes[pos++] : null;
+        },
+        // Absolute URL, to make sure that the Worker finds py.js/py.wasm
+        locateFile: function (path) {
+          return /\.wasm$/.test(path) ? d.pyWasm : d.pyJs;
+        },
+
+        // IMPORTANT - termination signals:
+        // Worker loads/compiles py.wasm asynchronously;
+        // importScripts returns before main() is invoked. A timeout
+        // as termination signal would therefore trigger (and kill the
+        // Worker) before the program has even started.
+        // We therefore us the official callbacks:
+        //   postRun: when main() returns
+        //   onExit:  upon exit() (if -sEXIT_RUNTIME=1)
+        postRun: done,
+        onExit:  done
+      };
+
+      self.Module = cfg;
+
+      try {
+        importScripts(d.pyJs);
+
+        // -sMODULARIZE-Build? if yes, self.Module is the factory
+        if (typeof self.Module === 'function') {
+          var inst = self.Module(cfg);
+          if (inst && typeof inst.then === 'function') {
+            inst.then(null, function (err) {
+              postMessage({ type: 'fail',
+                            text: err && err.message ? err.message : String(err) });
+              done();
+            });
+          }
+        }
+      } catch (err) {
+        postMessage({ type: 'fail',
+                      text: err && err.message ? err.message : String(err) });
+        done();
+      }
+    };
+  }
+
+  var workerURL = URL.createObjectURL(
+    new Blob(['(' + workerBody.toString() + ')()'],
+             { type: 'application/javascript' })
+  );
+
+  function absPath(p) { return new URL(p, location.href).href; }
+
+  var worker = null;
 
   function appendOutput(text) {
     outputEl.value += text + '\n';
     outputEl.scrollTop = outputEl.scrollHeight;
   }
 
-  // Konfiguration für den Emscripten-Module:
-  // - stdout/stderr landen im Ausgabefeld
-  // - stdin wird aus dem Eingabefeld gespeist (byte-weise, danach EOF)
-  function makeConfig() {
-    var inputBytes = new TextEncoder().encode(inputEl.value);
-    var pos = 0;
-    return {
-      print:    function (t) { appendOutput(t); },
-      printErr: function (t) { appendOutput(t); },
-      stdin: function () {
-        return pos < inputBytes.length ? inputBytes[pos++] : null;
-      },
-      // py.wasm liegt im selben Verzeichnis wie diese Seite
-      locateFile: function (path) { return path; }
-    };
-  }
-
   function setStatus(text) { statusEl.textContent = text; }
 
+  function finishRun() {
+    setStatus('');
+    if (worker) { worker.terminate(); worker = null; }
+    runBtn.disabled = false;
+    stopBtn.classList.remove('visible');
+  }
+
   function runProgram() {
+    // just to err on the safe side...
+    if (worker) { worker.terminate(); worker = null; }
+
     runBtn.disabled = true;
+    stopBtn.classList.add('visible');
     outputEl.value = '';
     setStatus('läuft …');
 
-    getGlueCode().then(function (code) {
-      var config = makeConfig();
+    worker = new Worker(workerURL);
 
-      // Ausführung in einem frischen Funktions-Scope:
-      // - Top-level `let`-Deklarationen landen NICHT im globalen Scope,
-      //   der zweite Run überschreibt sie also nicht mehr (kein
-      //   "redeclaration"-Fehler).
-      // - `Module` wird als Parameter übergeben; der klassische
-      //   Glue-Code ("var Module = typeof Module != 'undefined' ? ...")
-      //   übernimmt ihn dank gleicher Binding unverändert.
-      var result = new Function('Module', code + '\n;return Module;')(config);
-
-      // Mit -sMODULARIZE gebaut? Dann ist `result` die Factory-Funktion
-      // und wir starten damit die eigentliche Instanz.
-      if (typeof result === 'function') {
-        var instance = result(config);
-        if (instance && typeof instance.then === 'function') {
-          return instance; // neuere Builds liefern ein Promise
-        }
+    worker.onmessage = function (e) {
+      var d = e.data;
+      if (d.type === 'out' || d.type === 'err') {
+        appendOutput(d.text);
+      } else if (d.type === 'fail') {
+        appendOutput('[Fehler] ' + d.text);
+      } else if (d.type === 'done') {
+        finishRun();
       }
-    }).catch(function (err) {
-      appendOutput('[Fehler] ' + (err && err.message ? err.message : err));
-    }).then(function () {
-      runBtn.disabled = false;
-      setStatus('');
+    };
+
+    worker.onerror = function (e) {
+      appendOutput('[Fehler] ' + (e.message || 'Worker-Fehler'));
+      finishRun();
+    };
+
+    worker.postMessage({
+      input:  inputEl.value,
+      pyJs:   absPath('py.js'),
+      pyWasm: absPath('py.wasm')
     });
   }
 
+  function stopProgram() {
+    if (worker) {
+      appendOutput('[Abbruch] Programm wurde gestoppt.');
+    }
+    finishRun();
+  }
+
   runBtn.addEventListener('click', runProgram);
+  stopBtn.addEventListener('click', stopProgram);
 })();
 </script>
 
