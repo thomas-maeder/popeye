@@ -124,9 +124,7 @@
 
 STATIC_ASSERT(MAX_LENGTH_OF_ENCODING <= USHRT_MAX, "Encodings must fit in unsigned shorts.");
 
-#if defined(FXF)
 unsigned long hash_max_kilo_storable_positions = ULONG_MAX;
-#endif
 
 typedef unsigned int hash_value_type;
 
@@ -949,7 +947,9 @@ static void compresshash (void)
 #if defined(TESTHASH)
   puts("\n before compression:");
   printf("key count: %lu\n",dhtKeyCount(pyhash));
+#  if defined(FXF)
   fxfInfo(stdout);
+#  endif
 #endif /*FXF*/
 
   while (true)
@@ -2003,10 +2003,8 @@ static void inithash(slice_index si)
   if (is_proofgame(si))
   {
     encode = ProofEncode;
-#if defined(FXF)
     if (hashtable_kilos>0 && hash_max_kilo_storable_positions==ULONG_MAX)
       hash_max_kilo_storable_positions= hashtable_kilos/(24+sizeof(char *)+1);
-#endif
   }
   else
   {
@@ -2015,19 +2013,14 @@ static void inithash(slice_index si)
     if (Small<=Large)
     {
       encode = SmallEncode;
-#if defined(FXF)
       if (hashtable_kilos>0 && hash_max_kilo_storable_positions==ULONG_MAX)
         hash_max_kilo_storable_positions= hashtable_kilos/(Small+sizeof(char *)+1);
-#endif
     }
     else
     {
       encode = LargeEncode;
-#if defined(FXF)
-
       if (hashtable_kilos>0 && hash_max_kilo_storable_positions==ULONG_MAX)
         hash_max_kilo_storable_positions= hashtable_kilos/(Large+sizeof(char *)+1);
-#endif
     }
   }
 
