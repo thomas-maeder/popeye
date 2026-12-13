@@ -10,7 +10,7 @@
 #include "dhtvalue.h"
 #include "dht.h"
 
-static size_t max_num_bytes = (((size_t) -1) & 1023);
+static size_t max_num_bytes;
 static size_t num_bytes_allocated = 0;
 
 char const *dhtValueTypeToString[dhtValueTypeCnt]
@@ -49,12 +49,14 @@ dhtValueProcedures *dhtProcedures[dhtValueTypeCnt]
 
 unsigned long int set_max_kilos(const unsigned long int n) {
     if (n > (((size_t) -1) >> 10)) {
-        max_num_bytes = (((size_t) -1) & 1023);
-        return (((size_t) -1) >> 10);
+        max_num_bytes = ((((size_t) -1) >> 10) << 10);
     } else {
         max_num_bytes = (((size_t) n) << 10);
-        return n;
     }
+    if (num_bytes_allocated > max_num_bytes) {
+        num_bytes_allocated = max_num_bytes;
+    }
+    return (max_num_bytes >> 10);
 }
 
 void * tracked_malloc(const size_t n) {
