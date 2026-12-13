@@ -1870,7 +1870,9 @@ unsigned long allochash(unsigned long nr_kilos)
       need_to_schedule_fxfTeardown = false;
   }
   ifTESTHASH(fxfInfo(stdout));
-#endif /*FXF*/
+#else /*FXF*/
+  set_max_kilos(nr_kilos);
+#endif /*!FXF*/
 
   hashtable_kilos = nr_kilos;
   return nr_kilos;

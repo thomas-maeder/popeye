@@ -1,7 +1,7 @@
 /* This is dhtvalue.c --  Version 1.5
  * This code is copyright by
  *	Elmar Bartel 1993-99
- *	Institut fuer Informatik, TU Muenchen, Germany  
+ *	Institut fuer Informatik, TU Muenchen, Germany
  *	bartel@informatik.tu-muenchen.de
  * You may use this code as you wish, as long as this
  * comment with the above copyright notice is kept intact
@@ -9,6 +9,9 @@
  */
 #include "dhtvalue.h"
 #include "dht.h"
+
+static size_t max_num_bytes = ((size_t) -1);
+static size_t num_bytes_allocated = 0;
 
 char const *dhtValueTypeToString[dhtValueTypeCnt]
 	= { "dhtSimpleValue",
@@ -43,6 +46,32 @@ dhtValueProcedures *dhtProcedures[dhtValueTypeCnt]
 #endif /*REGISTER_BCMEM*/
 	  }
 ;
+
+void set_max_kilos(unsigned long int n) {
+    if (n > (((size_t) -1) >> 10)) {
+        max_num_bytes = ((size_t) -1);
+    } else {
+        max_num_bytes = (((size_t) n) << 10);
+    }
+}
+
+void * tracked_malloc(size_t n) {
+    if (n > (max_num_bytes - num_bytes_allocated)) {
+        return NULL;
+    }
+    void *const ptr = malloc(n);
+    if (ptr) {
+        num_bytes_allocated += n;
+    }
+    return ptr;
+}
+
+void tracked_free(void *ptr, size_t n) {
+    if (ptr) {
+        free(ptr);
+        num_bytes_allocated -= n;
+    }
+}
 
 dhtStatus dhtRegisterValue(dhtValueType t, char const *ts, dhtValueProcedures *proc) {
     if (t >= dhtValueTypeCnt) {

@@ -34,9 +34,12 @@
 #define DHTVALUE_FREE(ptr, size)	fxfFree(ptr, size)
 #else
 #include <stdlib.h>
-#define	DHTVALUE_ALLOC(size, type)	((type *) malloc(size))
-#define DHTVALUE_ALLOC_RAW(size, alignment)	malloc(size)
-#define DHTVALUE_FREE(ptr, size)	free(ptr)
+void set_max_kilos(unsigned long int);
+void * tracked_malloc(size_t);
+void tracked_free(void *, size_t);
+#define	DHTVALUE_ALLOC(size, type)	((type *) tracked_malloc(size))
+#define DHTVALUE_ALLOC_RAW(size, alignment)	tracked_malloc(size)
+#define DHTVALUE_FREE(ptr, size)	tracked_free(ptr, size)
 #endif /*FXF*/
 
 #if !defined(LOCAL)

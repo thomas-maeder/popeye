@@ -81,14 +81,12 @@ static int parseCommandlineOptions(int argc, char *argv[])
       idx++;
       continue;
     }
-#if defined(FXF)
     else if (idx+1<argc && strcmp(argv[idx],"-maxmem")==0)
     {
       input_plaintext_read_requested_memory(argv[idx+1]);
       idx += 2;
       continue;
     }
-#endif
     else if (strcmp(argv[idx], "-regression")==0)
     {
       protocol_overwrite();
