@@ -23,3 +23,4 @@ pygmarr.c
 a.wasm
 gengmarr.wasm
 py.wasm
+py.js
