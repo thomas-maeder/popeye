@@ -118,12 +118,13 @@ Compiling Popeye into WebAssembly can be done using something like:
 ```
 docker run --rm --interactive --tty --volume $PWD:/src --user $(id -u):$(id -g)  emscripten/emsdk:latest bash
 ./autogen.sh
-./configure CC=emcc LDFLAGS="-s INVOKE_RUN=0 -s EXPORTED_RUNTIME_METHODS=callMain -s ALLOW_MEMORY_GROWTH=1 -s STACK_SIZE=2MB -s STACK_OVERFLOW_CHECK=2 -s ASSERTIONS"
+./configure CC=emcc LDFLAGS="-s ALLOW_MEMORY_GROWTH -s STACK_SIZE=2MB -s STACK_OVERFLOW_CHECK=2 -s ASSERTIONS"
 make
+cp py py.js
 ```
 Testing a chess problem is a very recursive matter; make sure to allow for a big stack and to notice if it still overflows.
 
-The result can be tested through an ad-hoc HTTP browser serving the current directory, e.g.
+The result can be tested through an ad-hoc HTTP browser serving the current directory's `index.html`, e.g.
 ```
 npx http-server -o -a 127.0.0.1 --port 0  -c-1
 ```

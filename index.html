@@ -1,75 +1,143 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Run py.wasm</title>
+<meta charset="utf-8">
+<title>Popeye WebAssembly Runner</title>
+<style>
+  body {
+    font-family: system-ui, sans-serif;
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    color: #222;
+  }
+  label { display: block; margin-top: 1rem; font-weight: 600; }
+  textarea {
+    width: 100%;
+    box-sizing: border-box;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 14px;
+    padding: 0.5rem;
+  }
+  #input  { height: 120px; }
+  #output { height: 240px; background: #f5f5f7; }
+  #run {
+    margin: 0.75rem 0;
+    padding: 0.5rem 2.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  #run:disabled { opacity: 0.5; cursor: not-allowed; }
+  #status { margin-left: 0.75rem; color: #666; }
+</style>
 </head>
 <body>
-  <label for="input">Input</label><br>
-  <textarea id="input" rows="6" cols="60"></textarea><br>
-  <button id="run" disabled>Loading…</button>
 
-  <p>
-    <label for="output">Output</label><br>
-    <textarea id="output" rows="12" cols="60" readonly></textarea>
-  </p>
+<h1>Popeye WebAssembly Runner</h1>
 
-  <script>
-    const input = document.querySelector("#input");
-    const output = document.querySelector("#output");
-    const button = document.querySelector("#run");
+<label for="input">Eingabe (stdin)</label>
+<textarea id="input" spellcheck="false"></textarea>
 
-    let inputBytes = new Uint8Array();
-    let inputPosition = 0;
+<div>
+  <button id="run">Run</button>
+  <span id="status"></span>
+</div>
 
-    var Module = {
-      noInitialRun: true,
+<label for="output">Ausgabe (stdout / stderr)</label>
+<textarea id="output" readonly spellcheck="false"></textarea>
 
-      // Emscripten reads these bytes when the program reads from stdin.
+<script>
+(function () {
+  'use strict';
+
+  var runBtn   = document.getElementById('run');
+  var inputEl  = document.getElementById('input');
+  var outputEl = document.getElementById('output');
+  var statusEl = document.getElementById('status');
+
+  // Der Glue-Code wird nur EINMAL per fetch geladen (der Browser-Cache
+  // hilft) und danach bei jedem Run in einem eigenen Scope ausgeführt.
+  var gluePromise = null;
+  function getGlueCode() {
+    if (!gluePromise) {
+      gluePromise = fetch('py.js').then(function (r) {
+        if (!r.ok) throw new Error('py.js konnte nicht geladen werden (HTTP ' + r.status + ')');
+        return r.text();
+      }).then(function (code) {
+        // Eine führende Shebang-Zeile ("#!/usr/bin/env node") ist in
+        // klassischen Script-Dateien erlaubt, innerhalb von
+        // new Function(...) aber ein Syntaxfehler -> entfernen.
+        if (code.charAt(0) === '#' && code.charAt(1) === '!') {
+          var nl = code.indexOf('\n');
+          code = nl === -1 ? '' : code.slice(nl + 1);
+        }
+        return code;
+      });
+    }
+    return gluePromise;
+  }
+
+  function appendOutput(text) {
+    outputEl.value += text + '\n';
+    outputEl.scrollTop = outputEl.scrollHeight;
+  }
+
+  // Konfiguration für den Emscripten-Module:
+  // - stdout/stderr landen im Ausgabefeld
+  // - stdin wird aus dem Eingabefeld gespeist (byte-weise, danach EOF)
+  function makeConfig() {
+    var inputBytes = new TextEncoder().encode(inputEl.value);
+    var pos = 0;
+    return {
+      print:    function (t) { appendOutput(t); },
+      printErr: function (t) { appendOutput(t); },
       stdin: function () {
-        result = inputPosition < inputBytes.length
-          ? inputBytes[inputPosition++]
-          : null;
-        return result;
+        return pos < inputBytes.length ? inputBytes[pos++] : null;
       },
-
-      // Emscripten sends stdout and stderr here.
-      print: function (text) {
-        output.value += text + "\n";
-      },
-      printErr: function (text) {
-        output.value += text + "\n";
-      },
-
-      onRuntimeInitialized: function () {
-        button.disabled = false;
-        button.textContent = "Run";
-      }
+      // py.wasm liegt im selben Verzeichnis wie diese Seite
+      locateFile: function (path) { return path; }
     };
+  }
 
-    button.addEventListener("click", function () {
-      button.disabled = true;
-      output.value = "";
+  function setStatus(text) { statusEl.textContent = text; }
 
-      // Prepare stdin before starting the program.
-      inputBytes = new TextEncoder().encode(input.value);
-      inputPosition = 0;
+  function runProgram() {
+    runBtn.disabled = true;
+    outputEl.value = '';
+    setStatus('läuft …');
 
-      try {
-        Module.callMain([]);
-      } catch (error) {
-        // Emscripten represents a normal exit as an ExitStatus exception.
-        if (!(error && error.name === "ExitStatus" && error.status === 0)) {
-          console.error(error);
-          output.value += "\nRuntime error: " +
-            (error.message || JSON.stringify(error));
+    getGlueCode().then(function (code) {
+      var config = makeConfig();
+
+      // Ausführung in einem frischen Funktions-Scope:
+      // - Top-level `let`-Deklarationen landen NICHT im globalen Scope,
+      //   der zweite Run überschreibt sie also nicht mehr (kein
+      //   "redeclaration"-Fehler).
+      // - `Module` wird als Parameter übergeben; der klassische
+      //   Glue-Code ("var Module = typeof Module != 'undefined' ? ...")
+      //   übernimmt ihn dank gleicher Binding unverändert.
+      var result = new Function('Module', code + '\n;return Module;')(config);
+
+      // Mit -sMODULARIZE gebaut? Dann ist `result` die Factory-Funktion
+      // und wir starten damit die eigentliche Instanz.
+      if (typeof result === 'function') {
+        var instance = result(config);
+        if (instance && typeof instance.then === 'function') {
+          return instance; // neuere Builds liefern ein Promise
         }
       }
+    }).catch(function (err) {
+      appendOutput('[Fehler] ' + (err && err.message ? err.message : err));
+    }).then(function () {
+      runBtn.disabled = false;
+      setStatus('');
     });
-  </script>
+  }
 
-  <script src="py"></script>
+  runBtn.addEventListener('click', runProgram);
+})();
+</script>
+
 </body>
 </html>
 
