@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run py.wasm</title>
+</head>
+<body>
+  <label for="input">Input</label><br>
+  <textarea id="input" rows="6" cols="60"></textarea><br>
+  <button id="run" disabled>Loading…</button>
+
+  <p>
+    <label for="output">Output</label><br>
+    <textarea id="output" rows="12" cols="60" readonly></textarea>
+  </p>
+
+  <script>
+    const input = document.querySelector("#input");
+    const output = document.querySelector("#output");
+    const button = document.querySelector("#run");
+
+    let inputBytes = new Uint8Array();
+    let inputPosition = 0;
+
+    var Module = {
+      noInitialRun: true,
+
+      // Emscripten reads these bytes when the program reads from stdin.
+      stdin: function () {
+        result = inputPosition < inputBytes.length
+          ? inputBytes[inputPosition++]
+          : null;
+        return result;
+      },
+
+      // Emscripten sends stdout and stderr here.
+      print: function (text) {
+        output.value += text + "\n";
+      },
+      printErr: function (text) {
+        output.value += text + "\n";
+      },
+
+      onRuntimeInitialized: function () {
+        button.disabled = false;
+        button.textContent = "Run";
+      }
+    };
+
+    button.addEventListener("click", function () {
+      button.disabled = true;
+      output.value = "";
+
+      // Prepare stdin before starting the program.
+      inputBytes = new TextEncoder().encode(input.value);
+      inputPosition = 0;
+
+      try {
+        Module.callMain([]);
+      } catch (error) {
+        // Emscripten represents a normal exit as an ExitStatus exception.
+        if (!(error && error.name === "ExitStatus" && error.status === 0)) {
+          console.error(error);
+          output.value += "\nRuntime error: " +
+            (error.message || JSON.stringify(error));
+        }
+      }
+    });
+  </script>
+
+  <script src="py.js"></script>
+</body>
+</html>
+
