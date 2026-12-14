@@ -60,6 +60,8 @@ produces an executable that prints a lot of diagnostic output useful during deve
 
 ### Cross compilation
 
+#### Windows
+
 With a cross-compiler targetting Windows installed locally:
 ```
 ./configure --with-platform=windows64 --host=x86_64-w64-mingw32 LIBS="-lwinmm"
@@ -69,24 +71,35 @@ With a cross-compiler targetting Windows installed locally:
 
 With a cross-compiler from a docker image:
 ```
-docker run --rm --tty --interactive --user $(id -u):$(id -g) --volume "$PWD":/workspace --workdir /workspace wischner/gcc-x86_64-windows-mingw-w64:latest
+docker run --rm --tty --interactive --user $(id -u):$(id -g) --volume "$PWD":/src --workdir /src wischner/gcc-x86_64-windows-mingw-w64:latest
 ./configure --with-platform=windows64 --host=x86_64-w64-mingw32 LIBS="-lwinmm"
 ```
 
-Cross-compilation for MacOS can be done using the following docker image; make sure to install `make`, which for some reason is missing from the image:
+#### MacOS
+
+For cross-compilation for MacOS, it is probably easiest to build a docker image based on `crazymax/osxcross` (ask your favorite AI how to do that); make sure to provide the following packages:
+
+`build-essential autoconf automake libtool pkg-config clang lld libc6-dev`
+
+If your image is `osxcross-26.1-ubuntu-26.04`, then do:
 ```
-docker run --rm --interactive --tty --volume $PWD:/workspace ghcr.io/shepherdjerred/macos-cross-compiler:latest bash
-apt install make
+docker run --rm --interactive --tty --volume $PWD:/src --workdir /src osxcross-26.1-ubuntu-26.04 bash
 ```
 and then:
 ```
-./configure --with-platform=unix --host=x86_64-apple-darwin24
+./configure --with-platform=unix --host=x86_64-apple-darwin25.1 CC=x86_64-apple-darwin25.1-cc
 ```
 or
 ```
-./configure --with-platform=unix --host=aarch64-apple-darwin24
+./configure --with-platform=unix --host=aarch64-apple-darwin25.1 CC=aarch64-apple-darwin25.1-cc
 ```
-depending on the target architecture.
+depending on the target architecture. And yes:
+
+- crazymax/osxcross:26.1 gives me executables named *25.1
+- I had to indicate both `--host` and `CC`
+
+
+#### WebAssemply
 
 Compiling Popeye into WebAssembly can be done using something like:
 ```
@@ -98,7 +111,7 @@ cp py py.js
 ```
 Testing a chess problem is a very recursive matter; make sure to allow for a sufficiently big stack and to notice if it still overflows.
 
-The result can be tested through an ad-hoc HTTP browser serving the current directory's `index.html`, e.g.
+The result can be tested using an ad-hoc HTTP server serving the current directory's `index.html`, e.g.
 ```
-npx http-server -o -a 127.0.0.1 --port 0  -c-1
+npx http-server -o -a 127.0.0.1 --port 0 -c-1
 ```
