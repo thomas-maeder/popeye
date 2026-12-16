@@ -9,6 +9,7 @@
  */
 #include "dhtvalue.h"
 #include "dht.h"
+#include "debugging/assert.h"
 
 static size_t max_num_bytes;
 static size_t num_bytes_allocated = 0;
@@ -53,13 +54,12 @@ unsigned long int dhtvalue_set_max_kilos(const unsigned long int n) {
     } else {
         max_num_bytes = (((size_t) n) << 10);
     }
-    if (num_bytes_allocated > max_num_bytes) {
-        num_bytes_allocated = max_num_bytes;
-    }
+    assert(max_num_bytes >= num_bytes_allocated);
     return (max_num_bytes >> 10);
 }
 
 void * dhtvalue_tracked_malloc(const size_t n) {
+    assert(max_num_bytes >= num_bytes_allocated);
     if (n > (max_num_bytes - num_bytes_allocated)) {
         return NULL;
     }
@@ -72,8 +72,11 @@ void * dhtvalue_tracked_malloc(const size_t n) {
 
 void dhtvalue_tracked_free(void *const ptr, const size_t n) {
     if (ptr) {
+        assert(n <= num_bytes_allocated);
         free(ptr);
         num_bytes_allocated -= n;
+    } else {
+        assert(!n);
     }
 }
 
