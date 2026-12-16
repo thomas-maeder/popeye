@@ -53,9 +53,20 @@ disables many runtime checks; these checks are used during development, but may 
 produces an executable that makes a number of measurements that are useful during development; these measurements can be seen in the output files in directory REGRESSIONSTESTS.
 
 ```
-./configure CPPFLAGS="-DTRACE"
+./configure CPPFLAGS="-DDOTRACE"
 ```
 produces an executable that prints a lot of diagnostic output useful during development, in particular debugging.
+
+
+### Development
+
+During development, it is useful to activate compile-time checks in addition to `DOMEASURE` and `DOTRACE`.
+
+`CFLAGS`(compiler flags) can be used to configure options useful during development and debugging. The following set of settings includes `-W` options recognized by both gcc and clang (including derivatives) and options to avoid optimizations that make debugging harder:
+
+```
+./configure CFLAGS="-fno-omit-frame-pointer -fno-builtin -g -O0 -Wall -Wextra -Wpedantic -pedantic-errors -Walloca -Wcast-align -Wconversion -Wbad-function-cast -Wno-cast-qual -Wfloat-equal -Wformat=2 -Wno-format-nonliteral -Winvalid-pch -Wmissing-declarations -Wredundant-decls -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Wold-style-definition -Wswitch-default -Wundef -Wno-unused-parameter -Wuninitialized -Winit-self -Wwrite-strings -Wjump-misses-init"
+```
 
 
 ### Cross compilation
