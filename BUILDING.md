@@ -126,3 +126,34 @@ The result can be tested using an ad-hoc HTTP server serving the current directo
 ```
 npx http-server -o -a 127.0.0.1 --port 0 -c-1
 ```
+
+## Managing Source Directories and Modules
+
+### Regenerate the build system
+
+**After** each of the operations given below:
+
+1. Run `./autogen.sh` to regenerate the build system
+2. Run `./configure` and `make` to rebuild
+
+### Adding a new source directory
+
+1. Create the new directory in the source tree
+2. Add the directory name to the `SUBDIRS` variable in the top-level `Makefile.am` file
+3. Copy `Makefile.am` from an existing directory (not top-level!) to the new directory and adjust `..._SOURCES`
+
+### Removing an existing source directory
+
+1. Remove the directory name from the `SUBDIRS` variable in the top-level `Makefile.am` file
+2. Remove the directory and its contents
+
+### Adding a module to an existing source directory
+
+1. Add the new .h and .c files to the appropriate directory
+2. Add the new source files to the `..._SOURCES` variable in that directory's `Makefile.am`
+
+### Removing a module from an existing source directory
+
+1. Run `make clean` to remove the object files produced from the module to be removed
+2. Remove the .h and .c files from their directory
+3. Remove the source files from the `..._SOURCES` variable in that directory's `Makefile.am`
