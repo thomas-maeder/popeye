@@ -25,6 +25,7 @@ AM_CONDITIONAL([PLATFORM_OTHER],    [test "x$popeye_platform" = xother])
 AM_CONDITIONAL([PLATFORM_DOS],      [test "x$popeye_platform" = xdos])
 AM_CONDITIONAL([PLATFORM_WINDOWS32],[test "x$popeye_platform" = xwindows32])
 AM_CONDITIONAL([PLATFORM_WINDOWS64],[test "x$popeye_platform" = xwindows64])
+AM_CONDITIONAL([BUILD_WASM],        [test "x$CC" = xemcc])
 
 if test "x$cross_compiling" = xno; then
   POPEYE_OSTYPE="`uname -s`-`uname -r`-`uname -m`"

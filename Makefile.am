@@ -112,6 +112,10 @@ endif
 if PLATFORM_WINDOWS64
 SUBDIRS += platform/windows64
 endif
+if BUILD_WASM
+install-exec-hook:
+	$(INSTALL_PROGRAM) py.wasm index.html $(DESTDIR)$(bindir)/
+endif
 
 AM_CPPFLAGS = -I$(top_srcdir) -I$(top_builddir)
 DEFAULT_INCLUDES =
