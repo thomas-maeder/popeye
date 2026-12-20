@@ -10,14 +10,18 @@ to build the Popeye executable, and optionally
 ```
 make install
 ```
-to install it. By default it is installed in `/usr/local/bin`; use `./configure --prefix=...` to choose a different location.
+or
+```
+make install-strip
+```
+to install it (with symbols included or stripped). By default it is installed in `/usr/local/bin`; use `./configure --prefix=...` to choose a different location.
 
 `make --jobs=$(nproc)` accelerates the build by distributing it over the CPU cores.
 
 The platform implementation defaults to `unix`. Other implementations can be
 selected with `./configure --with-platform=PLATFORM`, where `PLATFORM` is one of `unix`, `windows64`, `dos`, `windows32`, or `other`.
 
-If you change `configure.ac` or any `Makefile.am`, regenerate the build system
+If you have changed `configure.ac` or any `Makefile.am`, or intend to build on a system with incompatible autotools (i.e. get "interesting" error messages from `make`), regenerate the build system
 with `./autogen.sh` (this requires autoconf, automake and a recent GNU make).
 
 The example and regression suites in `BEISPIEL`, `EXAMPLES`, `TESTS` and
@@ -75,7 +79,7 @@ During development, it is useful to activate compile-time checks in addition to 
 
 With a cross-compiler targetting Windows installed locally:
 ```
-./configure --with-platform=windows64 --host=x86_64-w64-mingw32 LIBS="-lwinmm"
+./configure --with-platform=windows64 --host=x86_64-w64-mingw32 LIBS="-lwinmm" --program-suffix=win64
 ```
 - `--host` indicates cross-compilation and selects the tool set (x86_64-w64-mingw32-gcc etc.)
 - `LIBS` indicates additional libraries to be linked (`winmm` is required for the Windows implementation of `option maxtime`)
@@ -83,7 +87,7 @@ With a cross-compiler targetting Windows installed locally:
 With a cross-compiler from a docker image:
 ```
 docker run --rm --tty --interactive --user $(id -u):$(id -g) --volume "$PWD":/src --workdir /src wischner/gcc-x86_64-windows-mingw-w64:latest
-./configure --with-platform=windows64 --host=x86_64-w64-mingw32 LIBS="-lwinmm"
+./configure --with-platform=windows64 --host=x86_64-w64-mingw32 LIBS="-lwinmm" --program-suffix=win64
 ```
 
 #### MacOS
@@ -98,11 +102,11 @@ docker run --rm --interactive --tty --volume $PWD:/src --workdir /src osxcross-2
 ```
 and then:
 ```
-./configure --with-platform=unix --host=x86_64-apple-darwin25.1 CC=x86_64-apple-darwin25.1-cc
+./configure --with-platform=unix --host=x86_64-apple-darwin25.1 CC=x86_64-apple-darwin25.1-cc --program-suffix=macos-intel
 ```
 or
 ```
-./configure --with-platform=unix --host=aarch64-apple-darwin25.1 CC=aarch64-apple-darwin25.1-cc
+./configure --with-platform=unix --host=aarch64-apple-darwin25.1 CC=aarch64-apple-darwin25.1-cc --program-suffix=macos-arm
 ```
 depending on the target architecture. And yes:
 
@@ -114,15 +118,25 @@ depending on the target architecture. And yes:
 
 Compiling Popeye into WebAssembly can be done using something like:
 ```
-docker run --rm --interactive --tty --volume $PWD:/src --user $(id -u):$(id -g)  emscripten/emsdk:latest bash
+docker run --rm --interactive --tty --volume $PWD:/src --user $(id -u):$(id -g) --name emcc emscripten/emsdk:latest bash
+```
+To continue, we need autoconf, which can be only installed as `root` in a separate shell of the same container:
+```
+docker exec --interactive --tty --user=root emcc bash
+apt update
+apt install autoconf
+exit
+```
+
+and now, in the first shell:
+```
 ./autogen.sh
-./configure CC=emcc LDFLAGS="-s ALLOW_MEMORY_GROWTH -s STACK_SIZE=2MB -s STACK_OVERFLOW_CHECK=2 -s ASSERTIONS"
-make
-cp py py.js
+./configure CC=emcc LDFLAGS="-s ALLOW_MEMORY_GROWTH -s STACK_SIZE=2MB -s STACK_OVERFLOW_CHECK=2 -s ASSERTIONS" --program-suffix=.js
+make install
 ```
 Testing a chess problem is a very recursive matter; make sure to allow for a sufficiently big stack and to notice if it still overflows.
 
-The result can be tested using an ad-hoc HTTP server serving the current directory's `index.html`, e.g.
+`make install `will install `py` (as `py.js`, thanks to `--program-suffix`), `py.wasm` and `index.html` into the installation directory; the result can be tested using an ad-hoc HTTP server serving the installation directory's `index.html`, e.g.
 ```
 npx http-server -o -a 127.0.0.1 --port 0 -c-1
 ```

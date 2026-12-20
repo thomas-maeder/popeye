@@ -1181,6 +1181,7 @@ maintainer-clean-generic:
 	@echo "This command is intended for maintainers to use"
 	@echo "it deletes files that may require special tools to rebuild."
 	-$(am__rm_f) $(BUILT_SOURCES)
+@BUILD_WASM_FALSE@install-exec-hook:
 clean: clean-recursive
 
 clean-am: clean-binPROGRAMS clean-generic clean-noinstPROGRAMS \
@@ -1216,7 +1217,8 @@ install-dvi: install-dvi-recursive
 install-dvi-am:
 
 install-exec-am: install-binPROGRAMS
-
+	@$(NORMAL_INSTALL)
+	$(MAKE) $(AM_MAKEFLAGS) install-exec-hook
 install-html: install-html-recursive
 
 install-html-am:
@@ -1263,7 +1265,7 @@ ps-am:
 uninstall-am: uninstall-binPROGRAMS
 
 .MAKE: $(am__recursive_targets) all check install install-am \
-	install-exec install-strip
+	install-exec install-exec-am install-strip
 
 .PHONY: $(am__recursive_targets) CTAGS GTAGS TAGS all all-am \
 	am--depfiles am--refresh check check-am clean \
@@ -1275,16 +1277,19 @@ uninstall-am: uninstall-binPROGRAMS
 	distcleancheck distdir distuninstallcheck dvi dvi-am html \
 	html-am info info-am install install-am install-binPROGRAMS \
 	install-data install-data-am install-dvi install-dvi-am \
-	install-exec install-exec-am install-html install-html-am \
-	install-info install-info-am install-man install-pdf \
-	install-pdf-am install-ps install-ps-am install-strip \
-	installcheck installcheck-am installdirs installdirs-am \
-	maintainer-clean maintainer-clean-generic mostlyclean \
-	mostlyclean-compile mostlyclean-generic pdf pdf-am ps ps-am \
-	tags tags-am uninstall uninstall-am uninstall-binPROGRAMS
+	install-exec install-exec-am install-exec-hook install-html \
+	install-html-am install-info install-info-am install-man \
+	install-pdf install-pdf-am install-ps install-ps-am \
+	install-strip installcheck installcheck-am installdirs \
+	installdirs-am maintainer-clean maintainer-clean-generic \
+	mostlyclean mostlyclean-compile mostlyclean-generic pdf pdf-am \
+	ps ps-am tags tags-am uninstall uninstall-am \
+	uninstall-binPROGRAMS
 
 .PRECIOUS: Makefile
 
+@BUILD_WASM_TRUE@install-exec-hook:
+@BUILD_WASM_TRUE@	$(INSTALL_PROGRAM) py.wasm index.html $(DESTDIR)$(bindir)/
 gengmarr$(EXEEXT): $(gengmarr_OBJECTS) $(gengmarr_DEPENDENCIES) $(EXTRA_gengmarr_DEPENDENCIES)
 	@rm -f gengmarr$(EXEEXT)
 	$(AM_V_GEN)$(gengmarr_LINK) $(gengmarr_OBJECTS) $(gengmarr_LDADD)

@@ -615,6 +615,8 @@ CPPFLAGS_FOR_BUILD
 CFLAGS_FOR_BUILD
 CC_FOR_BUILD
 POPEYE_OSTYPE
+BUILD_WASM_FALSE
+BUILD_WASM_TRUE
 PLATFORM_WINDOWS64_FALSE
 PLATFORM_WINDOWS64_TRUE
 PLATFORM_WINDOWS32_FALSE
@@ -4919,6 +4921,14 @@ else
   PLATFORM_WINDOWS64_FALSE=
 fi
 
+ if test "x$CC" = xemcc; then
+  BUILD_WASM_TRUE=
+  BUILD_WASM_FALSE='#'
+else
+  BUILD_WASM_TRUE='#'
+  BUILD_WASM_FALSE=
+fi
+
 
 if test "x$cross_compiling" = xno; then
   POPEYE_OSTYPE="`uname -s`-`uname -r`-`uname -m`"
@@ -5226,6 +5236,10 @@ Usually this means the macro was only invoked conditionally." "$LINENO" 5
 fi
 if test -z "${PLATFORM_WINDOWS64_TRUE}" && test -z "${PLATFORM_WINDOWS64_FALSE}"; then
   as_fn_error $? "conditional \"PLATFORM_WINDOWS64\" was never defined.
+Usually this means the macro was only invoked conditionally." "$LINENO" 5
+fi
+if test -z "${BUILD_WASM_TRUE}" && test -z "${BUILD_WASM_FALSE}"; then
+  as_fn_error $? "conditional \"BUILD_WASM\" was never defined.
 Usually this means the macro was only invoked conditionally." "$LINENO" 5
 fi
 
