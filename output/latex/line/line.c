@@ -27,7 +27,7 @@
 typedef struct
 {
     FILE * const file;
-    boolean solving_constraint;
+    bool solving_constraint;
 } insert_state_type;
 
 static void instrument_suppressor(slice_index si, stip_structure_traversal *st)
@@ -261,7 +261,7 @@ static void insert_writer_remember_constraint(slice_index si,
                                               stip_structure_traversal *st)
 {
   insert_state_type * const insert_state = st->param;
-  boolean const save_solving_constraint = insert_state->solving_constraint;
+  bool const save_solving_constraint = insert_state->solving_constraint;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

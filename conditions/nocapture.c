@@ -6,7 +6,7 @@
 #include "solving/pipe.h"
 #include "debugging/trace.h"
 
-static boolean is_false(numecoup n)
+static bool is_false(numecoup n)
 {
   return false;
 }
@@ -40,7 +40,7 @@ void nocapture_remove_captures_solve(slice_index si)
 
 static void insert_remover(slice_index si, stip_structure_traversal *st)
 {
-  boolean const (* const enabled)[nr_sides] = st->param;
+  bool const (* const enabled)[nr_sides] = st->param;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -64,7 +64,7 @@ static void insert_remover(slice_index si, stip_structure_traversal *st)
 void solving_insert_nocapture(slice_index si)
 {
   stip_structure_traversal st;
-  boolean enabled[nr_sides] =
+  bool enabled[nr_sides] =
   {
       CondFlag[nocapture] || CondFlag[nowhcapture],
       CondFlag[nocapture] || CondFlag[noblcapture]

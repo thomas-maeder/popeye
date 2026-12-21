@@ -18,9 +18,9 @@ typedef struct
     Goal reci_goal;
 } state_type;
 
-static boolean is_pser(slice_index si, stip_structure_traversal *st)
+static bool is_pser(slice_index si, stip_structure_traversal *st)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -82,9 +82,9 @@ static void write_defense(slice_index si, stip_structure_traversal *st)
   state->branch_level = save_level;
 }
 
-static boolean is_series(slice_index si)
+static bool is_series(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -101,9 +101,9 @@ static boolean is_series(slice_index si)
   return result;
 }
 
-static boolean is_intro_series(slice_index si)
+static bool is_intro_series(slice_index si)
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -121,7 +121,7 @@ static boolean is_intro_series(slice_index si)
           result = true;
         else
         {
-          // TODO this is a hack to correctly deal with pser intro series
+          /* TODO this is a hack to correctly deal with pser intro series */
           result = branch_find_slice(STIfThenElse,ready2,stip_traversal_context_help)!=no_slice;
         }
       }
@@ -134,9 +134,9 @@ static boolean is_intro_series(slice_index si)
   return result;
 }
 
-static boolean is_help_play_implicit(slice_index si, stip_structure_traversal *st)
+static bool is_help_play_implicit(slice_index si, stip_structure_traversal *st)
 {
-  boolean result = false;
+  bool result = false;
   state_type const * const state = st->param;
 
   TraceFunctionEntry(__func__);
@@ -167,9 +167,9 @@ static boolean is_help_play_implicit(slice_index si, stip_structure_traversal *s
   return result;
 }
 
-static boolean is_help_reci(slice_index si)
+static bool is_help_reci(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -237,7 +237,7 @@ static void write_help(slice_index si, stip_structure_traversal *st)
     stip_traverse_structure_children(si,st);
 
     if (st->level==structure_traversal_level_top
-        || is_pser(si,st)) // TODO this is a hack to correctly deal with pser stipulations
+        || is_pser(si,st)) /* TODO this is a hack to correctly deal with pser stipulations */
     {
       state->nr_chars_written += (unsigned int)fprintf(state->file,"%u",state->length/2);
       if (state->length%2==1)
@@ -321,7 +321,7 @@ static void write_help_adapter(slice_index si, stip_structure_traversal *st)
   TraceFunctionResultEnd();
 }
 
-static boolean skip_quodlibet_direct(slice_index si, stip_structure_traversal *st)
+static bool skip_quodlibet_direct(slice_index si, stip_structure_traversal *st)
 {
   slice_index const goal = branch_find_slice(STEndOfBranchGoal,si,st->context);
   slice_index const forced = branch_find_slice(STEndOfBranchForced,si,st->context);
@@ -352,16 +352,16 @@ static void detect_constrained_attack(slice_index si, stip_structure_traversal *
 {
   if (st->context==stip_traversal_context_attack)
   {
-    boolean * const result = st->param;
+    bool * const result = st->param;
     *result = true;
   }
   else
     stip_traverse_structure_children(si,st);
 }
 
-static boolean is_attack_constrained(slice_index si, stip_structure_traversal *st)
+static bool is_attack_constrained(slice_index si, stip_structure_traversal *st)
 {
-  boolean result = false;
+  bool result = false;
 
   /* we needed a nested traversal because in semi-r#n option postkey,
    * STEndOfBranchForced precedes STConstraintsTester */
@@ -391,7 +391,7 @@ static void write_end_forced(slice_index si, stip_structure_traversal *st)
   }
   else if (st->context==stip_traversal_context_help)
   {
-    boolean const is_self = branch_find_slice(STDefenseAdapter,SLICE_NEXT2(si),stip_traversal_context_intro)!=no_slice;
+    bool const is_self = branch_find_slice(STDefenseAdapter,SLICE_NEXT2(si),stip_traversal_context_intro)!=no_slice;
     if (!is_self)
       state->nr_chars_written += (unsigned int)fprintf(state->file,"%s","r");
     ++state->length;

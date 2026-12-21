@@ -10,6 +10,6 @@
  */
 void chinese_pawn_generate_moves(void);
 
-boolean chinese_pawn_check(validator_id evaluate);
+bool chinese_pawn_check(validator_id evaluate);
 
 #endif

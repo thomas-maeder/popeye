@@ -22,7 +22,7 @@ unsigned int intelligent_count_moves_to_white_promotion(square from_square);
  * @param to_square to
  * @return true iff the move sequence is still possible
  */
-boolean intelligent_reserve_black_pawn_moves_from_to_no_promotion(square from_square,
+bool intelligent_reserve_black_pawn_moves_from_to_no_promotion(square from_square,
                                                                   square to_square);
 
 /* Tests if a specific checking white sequence of moves by the same white pawn
@@ -32,7 +32,7 @@ boolean intelligent_reserve_black_pawn_moves_from_to_no_promotion(square from_sq
  * @return true iff the move sequence is still possible
  * @note modifies reserve[curr_reserve].nr_remaining_moves[White] and reserve[curr_reserve].nr_unused_masses[Black] if the
  */
-boolean intelligent_reserve_white_pawn_moves_from_to_no_promotion(square from_square,
+bool intelligent_reserve_white_pawn_moves_from_to_no_promotion(square from_square,
                                                                   square to_square);
 
 unsigned int intelligent_count_nr_of_moves_from_to_no_check(Side side,
@@ -51,7 +51,7 @@ unsigned int intelligent_count_nr_of_moves_from_to_checking(Side side,
  * @param to_square to be reached by the promotee
  * @return true iff to_square is theoretically reachable
  */
-boolean intelligent_can_promoted_white_pawn_theoretically_move_to(unsigned int index,
+bool intelligent_can_promoted_white_pawn_theoretically_move_to(unsigned int index,
                                                                   square to_square);
 
 /* A rough check whether it is worth thinking about promotions
@@ -59,7 +59,7 @@ boolean intelligent_can_promoted_white_pawn_theoretically_move_to(unsigned int i
  * @param to_square to be reached by the promotee
  * @return true iff to_square is theoretically reachable
  */
-boolean intelligent_can_promoted_black_pawn_theoretically_move_to(unsigned int index,
+bool intelligent_can_promoted_black_pawn_theoretically_move_to(unsigned int index,
                                                                   square to_square);
 
 /* Initialise the moves and masses reservation system
@@ -91,14 +91,14 @@ unsigned int intelligent_get_nr_remaining_moves(Side side);
  * @param usage of the reserved masses
  * @return true iff nr_of_masses are available
  */
-boolean intelligent_reserve_masses(Side side,
+bool intelligent_reserve_masses(Side side,
                                    unsigned int nr_of_masses,
                                    piece_usage usage);
 
 /* Test whether a white pinner is available
  * @return true iff a white pinner is available
  */
-boolean intelligent_reserve_pinner(void);
+bool intelligent_reserve_pinner(void);
 
 /* Roughly test whether Black can possibly block all flights; if yes, reserve
  * the necessary black masses
@@ -106,7 +106,7 @@ boolean intelligent_reserve_pinner(void);
  * @param nr_flights length of flights
  * @return true if masses have been reserved
  */
-boolean intelligent_reserve_black_masses_for_blocks(square const flights[],
+bool intelligent_reserve_black_masses_for_blocks(square const flights[],
                                                     unsigned int nr_flights);
 
 /* Tests if a specific white king move sequence is still possible.
@@ -114,7 +114,7 @@ boolean intelligent_reserve_black_masses_for_blocks(square const flights[],
  * @param to_square to
  * @return true iff the move sequence is still possible
  */
-boolean intelligent_reserve_white_king_moves_from_to(square from_square,
+bool intelligent_reserve_white_king_moves_from_to(square from_square,
                                                      square to_square);
 
 /* Tests if a specific king move sequence is still possible.
@@ -122,7 +122,7 @@ boolean intelligent_reserve_white_king_moves_from_to(square from_square,
  * @param to_square to
  * @return true iff the move sequence is still possible
  */
-boolean intelligent_reserve_black_king_moves_from_to(square from_square,
+bool intelligent_reserve_black_king_moves_from_to(square from_square,
                                                      square to_square);
 
 /* Tests if a specific checking sequence of moves by the same white pawn
@@ -132,7 +132,7 @@ boolean intelligent_reserve_black_king_moves_from_to(square from_square,
  * @param to_square to
  * @return true iff the move sequence is still possible
  */
-boolean intelligent_reserve_promoting_white_pawn_moves_from_to(square from_square,
+bool intelligent_reserve_promoting_white_pawn_moves_from_to(square from_square,
                                                                piece_walk_type promotee_type,
                                                                square to_square);
 
@@ -143,7 +143,7 @@ boolean intelligent_reserve_promoting_white_pawn_moves_from_to(square from_squar
  * @param to_square to
  * @return true iff the move sequence is still possible
  */
-boolean intelligent_reserve_promoting_black_pawn_moves_from_to(square from_square,
+bool intelligent_reserve_promoting_black_pawn_moves_from_to(square from_square,
                                                                piece_walk_type promotee_type,
                                                                square to_square);
 
@@ -153,7 +153,7 @@ boolean intelligent_reserve_promoting_black_pawn_moves_from_to(square from_squar
  * @param to_square to
  * @return true iff the move sequence is still possible
  */
-boolean intelligent_reserve_white_pawn_moves_from_to_checking(square from_square,
+bool intelligent_reserve_white_pawn_moves_from_to_checking(square from_square,
                                                               square to_square);
 
 /* Tests if a specific checking white sequence of moves by the same officer is
@@ -163,7 +163,7 @@ boolean intelligent_reserve_white_pawn_moves_from_to_checking(square from_square
  * @param to_square to
  * @return true iff the move sequence is still possible
  */
-boolean intelligent_reserve_white_officer_moves_from_to_checking(square from_square,
+bool intelligent_reserve_white_officer_moves_from_to_checking(square from_square,
                                                                  piece_walk_type checker_type,
                                                                  square to_square);
 
@@ -175,7 +175,7 @@ boolean intelligent_reserve_white_officer_moves_from_to_checking(square from_squ
  * @param to_square destination square of the double checking move
  * @return true iff the move sequence is still possible
  */
-boolean intelligent_reserve_front_check_by_officer(square from_square,
+bool intelligent_reserve_front_check_by_officer(square from_square,
                                                    square via,
                                                    piece_walk_type checker_type,
                                                    square to_square);
@@ -187,7 +187,7 @@ boolean intelligent_reserve_front_check_by_officer(square from_square,
  * @param to_square destination square of the double checking move
  * @return true iff the move sequence is still possible
  */
-boolean intelligent_reserve_officer_moves_from_to(Side side,
+bool intelligent_reserve_officer_moves_from_to(Side side,
                                                   square from_square,
                                                   piece_walk_type officer_type,
                                                   square to_square);
@@ -199,7 +199,7 @@ boolean intelligent_reserve_officer_moves_from_to(Side side,
  * @param to_square destination square of the double checking move
  * @return true iff the move sequence is still possible
  */
-boolean intelligent_reserve_front_check_by_pawn_with_capture(square from_square,
+bool intelligent_reserve_front_check_by_pawn_with_capture(square from_square,
                                                              square via,
                                                              square to_square);
 
@@ -209,7 +209,7 @@ boolean intelligent_reserve_front_check_by_pawn_with_capture(square from_square,
  * @param via departure square of the double checking move
  * @return true iff the move sequence is still possible
  */
-boolean intelligent_reserve_front_check_by_pawn_without_capture(square from_square,
+bool intelligent_reserve_front_check_by_pawn_without_capture(square from_square,
                                                                 square via);
 
 /* Tests if the front check of a double check can be given by pomotee
@@ -218,7 +218,7 @@ boolean intelligent_reserve_front_check_by_pawn_without_capture(square from_squa
  * @param via departure square of mating move
  * @return true iff the move sequence is still possible
  */
-boolean intelligent_reserve_front_check_by_promotee(square from_square,
+bool intelligent_reserve_front_check_by_promotee(square from_square,
                                                     piece_walk_type promotee_type,
                                                     square via);
 
@@ -229,7 +229,7 @@ boolean intelligent_reserve_front_check_by_promotee(square from_square,
  * @param to_square destination square of the double checking move
  * @return true iff the move sequence is still possible
  */
-boolean intelligent_reserve_double_check_by_enpassant_capture(square from_square,
+bool intelligent_reserve_double_check_by_enpassant_capture(square from_square,
                                                               square via);
 
 /* Undo a reservation

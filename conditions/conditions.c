@@ -1,8 +1,8 @@
 #include "conditions/conditions.h"
 
-boolean CondFlag[CondCount];
-boolean ExtraCondFlag[ExtraCondCount];
+bool CondFlag[CondCount];
+bool ExtraCondFlag[ExtraCondCount];
 
 square royal_square[nr_sides];
 
-boolean calc_reflective_king[nr_sides];
+bool calc_reflective_king[nr_sides];

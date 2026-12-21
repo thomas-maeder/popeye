@@ -98,7 +98,7 @@ static char *ParsePieceWalkAndSquareLastCapture(char *tok)
 
 static char *ParseLastCapturedPiece(char *tok)
 {
-  boolean const is_colour_mandatory = true;
+  bool const is_colour_mandatory = true;
 
   retro_capture.walk = Empty;
   retro_capture.flags = ParseColour(tok,is_colour_mandatory);
@@ -155,7 +155,7 @@ static long int ReadBGLNumber(char* inptr, char** endptr)
             *dpp = '.';
 
         for (dpp = buf; *dpp && *dpp!='.'; dpp++)
-          ; // do nothing; the increment above is enough
+          ; /* do nothing; the increment above is enough */
 
         {
           size_t const dp = len-(size_t)(dpp-buf);
@@ -197,7 +197,7 @@ static long int ReadBGLNumber(char* inptr, char** endptr)
   }
 }
 
-static char *ParseRexIncl(char *tok, boolean *is_rexincl, CirceVariantType what)
+static char *ParseRexIncl(char *tok, bool *is_rexincl, CirceVariantType what)
 {
   if (what==GetUniqIndex(CirceVariantCount,CirceVariantTypeTab,tok))
   {
@@ -209,7 +209,7 @@ static char *ParseRexIncl(char *tok, boolean *is_rexincl, CirceVariantType what)
 }
 
 static char *ReadWalks(char *tok,
-                       boolean (*walks)[nr_piece_walks],
+                       bool (*walks)[nr_piece_walks],
                        unsigned int *nr_walks_read)
 {
   *nr_walks_read = 0;
@@ -532,7 +532,7 @@ static char *ParseCirceVariants(char *tok, circe_variant_type *variant)
   return tok;
 }
 
-static boolean HandleImitatorPosition(square pos, void *param)
+static bool HandleImitatorPosition(square pos, void *param)
 {
   unsigned int * const number_of_imitators = param;
 
@@ -546,7 +546,7 @@ static boolean HandleImitatorPosition(square pos, void *param)
     return false;
 }
 
-static boolean HandleGridCell(square cell, void *param)
+static bool HandleGridCell(square cell, void *param)
 {
   unsigned int * const currentgridnum = param;
 
@@ -556,7 +556,7 @@ static boolean HandleGridCell(square cell, void *param)
   return true;
 }
 
-static boolean HandleSquaresWithFlag(square sq, void *param)
+static bool HandleSquaresWithFlag(square sq, void *param)
 {
   SquareFlags * const flag = param;
   SETFLAG(sq_spec(sq),*flag);
@@ -585,13 +585,13 @@ static char *ParseSquaresWithFlag(char *tok, SquareFlags flag)
   return tok;
 }
 
-static boolean HandleHole(square sq, void *dummy)
+static bool HandleHole(square sq, void *dummy)
 {
   block_square(sq);
   return true;
 }
 
-static boolean HandleDisterReferenceSquare(square sq, void *v)
+static bool HandleDisterReferenceSquare(square sq, void *v)
 {
   unsigned int *nr_reference_squares_read = (unsigned int *)v;
 
@@ -822,7 +822,7 @@ static char *ParseTakeMakeVariants(char *tok)
 
 static char *ParsePADVariants(char *tok)
 {
-  boolean done = false;
+  bool done = false;
 
   pad_is_rex_inclusive = false;
   pad_is_strict = false;
@@ -867,12 +867,14 @@ static char *ParseOrthogonalGridLines(char *tok,
                                       unsigned int file_numbers[],
                                       unsigned int row_numbers[])
 {
+  unsigned int i;
+
   assert(*tok!=0); /* we are at the start of a token */
 
-  for (unsigned int i = 0; i<nr_files_on_board; i++)
+  for (i = 0; i<nr_files_on_board; i++)
     file_numbers[i] = 0;
 
-  for (unsigned int i = 0; i<nr_rows_on_board; i++)
+  for (i = 0; i<nr_rows_on_board; i++)
     row_numbers[i] = 0;
 
   do
@@ -911,9 +913,9 @@ static void InitOrthogonalGridLines(unsigned int const file_numbers[],
   }
 }
 
-static boolean pushedIrregularGridLine(char const * const tok)
+static bool pushedIrregularGridLine(char const * const tok)
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%s",tok);

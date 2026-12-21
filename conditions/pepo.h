@@ -15,19 +15,19 @@
  */
 void pepo_is_square_observed(slice_index si);
 
-boolean pepo_check_test_initialiser_is_in_check(slice_index si,
+bool pepo_check_test_initialiser_is_in_check(slice_index si,
                                                 Side side_king_attacked);
 
 /* Validate an observater according to Pepo
  * @return true iff the observation is valid
  */
-boolean pepo_validate_observer(slice_index si);
+bool pepo_validate_observer(slice_index si);
 
 /* Determine whether a particular piece of the moving side is observed
  * @param sq position of the piece
  * @return true iff the piece occupying square sq is observed by the opponent
  */
-boolean pepo_is_moving_piece_observed(square sq);
+bool pepo_is_moving_piece_observed(square sq);
 
 /* Generate moves for a single piece
  * @param identifies generator slice

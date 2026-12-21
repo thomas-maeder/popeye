@@ -28,9 +28,9 @@ slice_index alloc_killer_move_prioriser_slice(void)
   return result;
 }
 
-static boolean is_killer_move(numecoup i)
+static bool is_killer_move(numecoup i)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",i);

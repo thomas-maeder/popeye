@@ -43,17 +43,17 @@ void contrahamster_generate_moves(void)
         push_move_no_capture();
         curr_generation->arrival += vec[k];
       }
-     // printf("~ dep: %d dir: %d hur: %d arr: %d\n",sq_departure , vec[k] , sq_hurdle , curr_generation->arrival );
+     /* printf("~ dep: %d dir: %d hur: %d arr: %d\n",sq_departure , vec[k] , sq_hurdle , curr_generation->arrival );*/
       if (piece_belongs_to_opponent(curr_generation->arrival))
         push_move_regular_capture();
     }
   }
 }
 
-boolean contrahamster_check(validator_id evaluate)
+bool contrahamster_check(validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
-  boolean result = false;
+  bool result = false;
 
   ++observation_context;
 
@@ -64,7 +64,7 @@ boolean contrahamster_check(validator_id evaluate)
     numvec const dir = vec[interceptable_observation[observation_context].vector_index1];
     square const sq_departure = find_end_of_line(sq_target,dir);
     square const sq_hurdle = sq_departure+dir;
-   // printf("+ dep: %d dir: %d hur: %d arr: %d\n",sq_departure , dir , sq_hurdle , sq_target );
+   /* printf("+ dep: %d dir: %d hur: %d arr: %d\n",sq_departure , dir , sq_hurdle , sq_target );*/
     if (!is_square_empty(sq_hurdle) && !is_square_blocked(sq_hurdle))
     {
       if (EVALUATE_OBSERVATION(evaluate,sq_departure,sq_target))

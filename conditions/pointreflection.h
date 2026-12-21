@@ -10,7 +10,7 @@
 /* Make sure that the observer has the expected walk - point_reflectionised or originally
  * @return true iff the observation is valid
  */
-boolean point_reflection_enforce_observer_walk(slice_index si);
+bool point_reflection_enforce_observer_walk(slice_index si);
 
 /* Temporarily change walks of oppenent's pieces before move generation
  * @param identifies generator slice

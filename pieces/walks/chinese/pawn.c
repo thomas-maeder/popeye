@@ -10,7 +10,7 @@ void chinese_pawn_generate_moves(void)
 {
   square const sq_departure = curr_generation->departure;
   Side const opponent = advers(trait[nbply]);
-  boolean const past_river = (trait[nbply]==White
+  bool const past_river = (trait[nbply]==White
                               ? 2*sq_departure>square_h8+square_a1
                               : 2*sq_departure<square_h8+square_a1);
 
@@ -42,7 +42,7 @@ void chinese_pawn_generate_moves(void)
   }
 }
 
-boolean chinese_pawn_check(validator_id evaluate)
+bool chinese_pawn_check(validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
   square sq_departure;

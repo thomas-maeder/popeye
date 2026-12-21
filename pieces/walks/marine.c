@@ -143,7 +143,7 @@ void marine_ship_generate_moves(vec_index_type kbeg, vec_index_type kend)
   TraceFunctionResultEnd();
 }
 
-static boolean marine_leaper_check(vec_index_type kanf, vec_index_type kend,
+static bool marine_leaper_check(vec_index_type kanf, vec_index_type kend,
                                    validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
@@ -160,21 +160,21 @@ static boolean marine_leaper_check(vec_index_type kanf, vec_index_type kend,
   return false;
 }
 
-boolean marine_knight_check(validator_id evaluate)
+bool marine_knight_check(validator_id evaluate)
 {
   return marine_leaper_check(vec_knight_start,vec_knight_end,evaluate);
 }
 
-boolean poseidon_check(validator_id evaluate)
+bool poseidon_check(validator_id evaluate)
 {
   return marine_leaper_check(vec_queen_start,vec_queen_end,evaluate);
 }
 
-static boolean marine_pawn_test_check(square sq_departure,
+static bool marine_pawn_test_check(square sq_departure,
                                       square sq_hurdle,
                                       validator_id evaluate)
 {
-  boolean result;
+  bool result;
   numvec const dir_check = sq_hurdle-sq_departure;
   square const sq_arrival = sq_hurdle+dir_check;
 
@@ -191,7 +191,7 @@ static boolean marine_pawn_test_check(square sq_departure,
   return result;
 }
 
-boolean marine_pawn_check(validator_id evaluate)
+bool marine_pawn_check(validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
   numvec const dir_forward = trait[nbply]==White ? dir_up : dir_down;
@@ -210,7 +210,7 @@ boolean marine_pawn_check(validator_id evaluate)
   return false;
 }
 
-boolean marine_ship_check(validator_id evaluate)
+bool marine_ship_check(validator_id evaluate)
 {
   return marine_pawn_check(evaluate) || rooklocust_check(evaluate);
 }

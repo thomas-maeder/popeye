@@ -10,7 +10,7 @@
  * @param si identifies the pipe slice
  * @param condition if true, report this_move_is_illegal, otherwise solve next1
  */
-void pipe_this_move_illegal_if(slice_index si, boolean condition)
+void pipe_this_move_illegal_if(slice_index si, bool condition)
 {
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -30,7 +30,7 @@ void pipe_this_move_illegal_if(slice_index si, boolean condition)
  * @param si identifies the pipe slice
  * @param condition if true, report that this move solves, otherwise solve next1
  */
-void pipe_this_move_solves_if(slice_index si, boolean condition)
+void pipe_this_move_solves_if(slice_index si, bool condition)
 {
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -50,7 +50,7 @@ void pipe_this_move_solves_if(slice_index si, boolean condition)
  * @param si identifies the pipe slice
  * @param condition if true, report that this move doesn't solve, otherwise solve next1
  */
-void pipe_this_move_doesnt_solve_if(slice_index si, boolean condition)
+void pipe_this_move_doesnt_solve_if(slice_index si, bool condition)
 {
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -69,7 +69,7 @@ void pipe_this_move_doesnt_solve_if(slice_index si, boolean condition)
 /* Report success in solving under some condition and not otherwise
  * @param condition if true, report that this move solves, otherwise that it doesn't
  */
-void pipe_this_move_solves_exactly_if(boolean condition)
+void pipe_this_move_solves_exactly_if(bool condition)
 {
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",condition);
@@ -148,9 +148,9 @@ void pipe_move_generation_different_walk_delegate(slice_index si,
  * @param si identifies the pipe
  * @return true iff the observation is valid
  */
-boolean pipe_validate_observation_recursive_delegate(slice_index si)
+bool pipe_validate_observation_recursive_delegate(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -169,9 +169,9 @@ boolean pipe_validate_observation_recursive_delegate(slice_index si)
  * @param side_in_check which side?
  * @return true iff side_in_check is in check according to slice si
  */
-boolean pipe_is_in_check_recursive_delegate(slice_index si, Side side_in_check)
+bool pipe_is_in_check_recursive_delegate(slice_index si, Side side_in_check)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

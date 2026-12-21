@@ -10,7 +10,7 @@
 /* Validate an observation according to Beamten Chess
  * @return true iff the observation is valid
  */
-boolean beamten_validate_observation(slice_index si);
+bool beamten_validate_observation(slice_index si);
 
 /* Generate moves for a single piece
  * @param identifies generator slice

@@ -21,10 +21,10 @@ static unsigned int counter;
  * @param side_in_check which side?
  * @return true iff side_in_check is in check according to slice si
  */
-boolean multicaptures_initialise_check_detection(slice_index si,
+bool multicaptures_initialise_check_detection(slice_index si,
                                                  Side side_in_check)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -47,9 +47,9 @@ boolean multicaptures_initialise_check_detection(slice_index si,
  * @param si identifies the slice with which to continue
  * @return true iff the observation is valid
  */
-boolean multi_captures_count_checks(slice_index si)
+bool multi_captures_count_checks(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();

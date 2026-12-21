@@ -8,19 +8,19 @@
 #include "solving/observation.h"
 
 void clearedgestraversed(void);
-boolean traversed(square edgesq);
+bool traversed(square edgesq);
 void settraversed(square edgesq);
 
 /* Generate moves for a bouncy night
  */
 void bouncy_knight_generate_moves(void);
 
-boolean bouncy_knight_check(validator_id evaluate);
+bool bouncy_knight_check(validator_id evaluate);
 
 /* Generate moves for a bouncy nightrider
  */
 void bouncy_nightrider_generate_moves(void);
 
-boolean bouncy_nightrider_check(validator_id evaluate);
+bool bouncy_nightrider_check(validator_id evaluate);
 
 #endif

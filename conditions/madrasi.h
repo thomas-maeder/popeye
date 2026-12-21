@@ -8,7 +8,7 @@
 /* Implementation of condition Madrasi
  */
 
-extern boolean madrasi_is_rex_inclusive;
+extern bool madrasi_is_rex_inclusive;
 
 /* Determine whether a piece is observed by an opponent's piece with a certain
  * walk.
@@ -17,20 +17,20 @@ extern boolean madrasi_is_rex_inclusive;
  * @param observed_side we are interested in observations by the opponent
  * @return true iff there is >=1 matchin observation
  */
-boolean madrasi_is_piece_observed_by_walk(square sq_observee,
+bool madrasi_is_piece_observed_by_walk(square sq_observee,
                                           piece_walk_type walk,
                                           Side observed_side);
 
 /* Validate an observater according to Madrasi
  * @return true iff the observation is valid
  */
-boolean madrasi_validate_observer(slice_index si);
+bool madrasi_validate_observer(slice_index si);
 
 /* Determine whether a particular piece of the moving side is observed
  * @param sq position of the piece
  * @return true iff the piece occupying square sq is observed by the opponent
  */
-boolean madrasi_is_moving_piece_observed(square sq);
+bool madrasi_is_moving_piece_observed(square sq);
 
 /* Generate moves for a single piece
  * @param identifies generator slice

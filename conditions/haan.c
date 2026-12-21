@@ -74,7 +74,7 @@ void haan_chess_hole_inserter_solve(slice_index si)
 {
   move_effect_journal_index_type const top = move_effect_journal_base[nbply+1];
   move_effect_journal_index_type curr;
-  boolean piece_visited[MaxPieceId+1] = { false };
+  bool piece_visited[MaxPieceId+1] = { false };
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

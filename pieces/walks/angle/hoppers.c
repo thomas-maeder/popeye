@@ -59,12 +59,12 @@ static void angle_hoppers_generate_moves(vec_index_type kanf, vec_index_type ken
  * @param kend last vectors index
  * @param angle angle to take from hurdle to arrival squares
  */
-static boolean angle_hoppers_is_square_observed(vec_index_type kanf, vec_index_type kend,
+static bool angle_hoppers_is_square_observed(vec_index_type kanf, vec_index_type kend,
                                                 angle_t angle,
                                                 validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceSquare(sq_target);
@@ -142,7 +142,7 @@ void elk_generate_moves(void)
   angle_hoppers_generate_moves(vec_queen_start,vec_queen_end, angle_45);
 }
 
-boolean moose_check(validator_id evaluate)
+bool moose_check(validator_id evaluate)
 {
   return angle_hoppers_is_square_observed(vec_queen_start,vec_queen_end, angle_45, evaluate);
 }
@@ -154,7 +154,7 @@ void rook_moose_generate_moves(void)
   angle_hoppers_generate_moves(vec_rook_start,vec_rook_end, angle_45);
 }
 
-boolean rookmoose_check(validator_id evaluate)
+bool rookmoose_check(validator_id evaluate)
 {
   return angle_hoppers_is_square_observed(vec_rook_start,vec_rook_end, angle_45, evaluate);
 }
@@ -166,7 +166,7 @@ void bishop_moose_generate_moves(void)
   angle_hoppers_generate_moves(vec_bishop_start,vec_bishop_end, angle_45);
 }
 
-boolean bishopmoose_check(validator_id evaluate)
+bool bishopmoose_check(validator_id evaluate)
 {
   return angle_hoppers_is_square_observed(vec_bishop_start,vec_bishop_end, angle_45, evaluate);
 }
@@ -178,7 +178,7 @@ void eagle_generate_moves(void)
   angle_hoppers_generate_moves(vec_queen_start,vec_queen_end, angle_90);
 }
 
-boolean eagle_check(validator_id evaluate)
+bool eagle_check(validator_id evaluate)
 {
   return angle_hoppers_is_square_observed(vec_queen_start,vec_queen_end, angle_90, evaluate);
 }
@@ -190,7 +190,7 @@ void rook_eagle_generate_moves(void)
   angle_hoppers_generate_moves(vec_rook_start,vec_rook_end, angle_90);
 }
 
-boolean rookeagle_check(validator_id evaluate)
+bool rookeagle_check(validator_id evaluate)
 {
   return angle_hoppers_is_square_observed(vec_rook_start,vec_rook_end, angle_90, evaluate);
 }
@@ -202,7 +202,7 @@ void bishop_eagle_generate_moves(void)
   angle_hoppers_generate_moves(vec_bishop_start,vec_bishop_end, angle_90);
 }
 
-boolean bishopeagle_check(validator_id evaluate)
+bool bishopeagle_check(validator_id evaluate)
 {
   return angle_hoppers_is_square_observed(vec_bishop_start,vec_bishop_end, angle_90, evaluate);
 }
@@ -214,7 +214,7 @@ void sparrow_generate_moves(void)
   angle_hoppers_generate_moves(vec_queen_start,vec_queen_end, angle_135);
 }
 
-boolean sparrow_check(validator_id evaluate)
+bool sparrow_check(validator_id evaluate)
 {
   return angle_hoppers_is_square_observed(vec_queen_start,vec_queen_end, angle_135, evaluate);
 }
@@ -226,7 +226,7 @@ void rook_sparrow_generate_moves(void)
   angle_hoppers_generate_moves(vec_rook_start,vec_rook_end, angle_135);
 }
 
-boolean rooksparrow_check(validator_id evaluate)
+bool rooksparrow_check(validator_id evaluate)
 {
   return angle_hoppers_is_square_observed(vec_rook_start,vec_rook_end, angle_135, evaluate);
 }
@@ -238,7 +238,7 @@ void bishop_sparrow_generate_moves(void)
   angle_hoppers_generate_moves(vec_bishop_start,vec_bishop_end, angle_135);
 }
 
-boolean bishopsparrow_check(validator_id evaluate)
+bool bishopsparrow_check(validator_id evaluate)
 {
   return angle_hoppers_is_square_observed(vec_bishop_start,vec_bishop_end, angle_135, evaluate);
 }
@@ -250,7 +250,7 @@ void scarabeus_generate_moves(void)
   angle_hoppers_generate_moves(vec_queen_start,vec_queen_end, angle_27);
 }
 
-boolean scarabeus_check(validator_id evaluate)
+bool scarabeus_check(validator_id evaluate)
 {
   return angle_hoppers_is_square_observed(vec_queen_start,vec_queen_end, angle_27, evaluate);
 }
@@ -266,7 +266,7 @@ void marguerite_generate_moves(void)
   hamster_generate_moves();
 }
 
-boolean marguerite_check(validator_id evaluate)
+bool marguerite_check(validator_id evaluate)
 {
   return (sparrow_check(evaluate)
           || eagle_check(evaluate)
@@ -389,11 +389,11 @@ void eagle_equihopper_generate_moves(void)
   TraceFunctionResultEnd();
 }
 
-static boolean eagle_equihopper_check_queen_lines_2nd_leg(validator_id evaluate,
+static bool eagle_equihopper_check_queen_lines_2nd_leg(validator_id evaluate,
                                                           square sq_target,
                                                           square sq_hurdle)
 {
-  boolean result = false;
+  bool result = false;
   square const sq_departure = find_end_of_line(sq_hurdle,angle_vectors[angle_90][interceptable_observation[observation_context].vector_index2]);
   int const dist_hurdle_target = (sq_hurdle-sq_target)/vec[interceptable_observation[observation_context].vector_index1];
   int const dist_hurdle_dep = (sq_departure-sq_hurdle)/angle_vectors[angle_90][interceptable_observation[observation_context].vector_index2];
@@ -415,10 +415,10 @@ static boolean eagle_equihopper_check_queen_lines_2nd_leg(validator_id evaluate,
   return result;
 }
 
-static boolean eagle_equihopper_check_queen_lines(validator_id evaluate,
+static bool eagle_equihopper_check_queen_lines(validator_id evaluate,
                                                   square sq_target)
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceSquare(sq_target);
@@ -464,12 +464,12 @@ static boolean eagle_equihopper_check_queen_lines(validator_id evaluate,
   return result;
 }
 
-static boolean eagle_equihopper_check_other_lines_2nd_leg(validator_id evaluate,
+static bool eagle_equihopper_check_other_lines_2nd_leg(validator_id evaluate,
                                                           square sq_target,
                                                           square sq_hurdle,
                                                           square sq_departure)
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceSquare(sq_target);
@@ -489,10 +489,10 @@ static boolean eagle_equihopper_check_other_lines_2nd_leg(validator_id evaluate,
   return result;
 }
 
-static boolean eagle_equihopper_check_other_lines(validator_id evaluate,
+static bool eagle_equihopper_check_other_lines(validator_id evaluate,
                                                   square sq_target)
 {
-  boolean result = false;
+  bool result = false;
   vec_index_type  k;
 
   for (k = vec_equi_nonintercept_start; k<=vec_equi_nonintercept_end; k++)      /* 2,4; 2,6; 4,6; */
@@ -518,10 +518,10 @@ static boolean eagle_equihopper_check_other_lines(validator_id evaluate,
   return result;
 }
 
-boolean eagle_equihopper_check(validator_id evaluate)
+bool eagle_equihopper_check(validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -607,12 +607,12 @@ void eagle_nonstop_equihopper_generate_moves(void)
   TraceFunctionResultEnd();
 }
 
-static boolean eagle_nonstop_equihopper_check_for_vector_range(vec_index_type start,
+static bool eagle_nonstop_equihopper_check_for_vector_range(vec_index_type start,
                                                                vec_index_type end,
                                                                validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
-  boolean result = false;
+  bool result = false;
   vec_index_type k;
 
   TraceFunctionEntry(__func__);
@@ -686,9 +686,9 @@ static boolean eagle_nonstop_equihopper_check_for_vector_range(vec_index_type st
   return result;
 }
 
-boolean eagle_nonstop_equihopper_check(validator_id evaluate)
+bool eagle_nonstop_equihopper_check(validator_id evaluate)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();

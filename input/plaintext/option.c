@@ -70,7 +70,7 @@ static void ReadMutuallyExclusiveCastling(slice_index start)
     output_plaintext_error_message(MissngSquareList);
 }
 
-static boolean HandleEpSquare(square sq, void *dummy)
+static bool HandleEpSquare(square sq, void *dummy)
 {
   if (en_passant_nr_retro_squares==en_passant_retro_capacity)
   {
@@ -84,7 +84,7 @@ static boolean HandleEpSquare(square sq, void *dummy)
   }
 }
 
-static boolean HandleNoCastlingSquare(square sq, void *dummy)
+static bool HandleNoCastlingSquare(square sq, void *dummy)
 {
   switch (sq)
   {

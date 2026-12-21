@@ -10,7 +10,7 @@
 /* Validate the geometry of observation according to Bichrome Chess
  * @return true iff the observation is valid
  */
-boolean bichrome_validate_observation_geometry(slice_index si);
+bool bichrome_validate_observation_geometry(slice_index si);
 
 /* Try to solve in solve_nr_remaining half-moves.
  * @param si slice index

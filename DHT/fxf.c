@@ -103,7 +103,7 @@ STATIC_ASSERT(MAX_POINTER_DIFFERENCE > 0, "We must be able to take pointer diffe
 #  define New(type)      ((type *)malloc(sizeof(type)))
 #  define nNewUntyped(n, type)  nNewImpl(n,sizeof(type))
 #  define nNewCallocUntyped(n, type)  calloc(n,sizeof(type))
-static inline void * nNewImpl(size_t const nmemb, size_t const size) {
+static void * nNewImpl(size_t const nmemb, size_t const size) {
   return ((size && (nmemb > (((size_t)-1)/size))) ? Nil(void) : malloc(nmemb*size));
 }
 #endif /*Nil*/
@@ -363,12 +363,12 @@ void PrintFreeMap(FILE *f) {
 }
 #endif /*FREEMAP, !SEGMENTED*/
 
-static inline ptrdiff_t pointerDifference(void const *ptr1, void const *ptr2) {
+static ptrdiff_t pointerDifference(void const *ptr1, void const *ptr2) {
   assert(ptr1 && ptr2);
   return (((char const *)ptr1) - ((char const *)ptr2));
 }
 
-static inline void * stepPointer(void *ptr, ptrdiff_t step) {
+static void * stepPointer(void *ptr, ptrdiff_t step) {
   assert(!!ptr);
   return (void *)(((char *)ptr) + step);
 }
@@ -638,7 +638,7 @@ void *fxfAllocRaw(size_t size, size_t desired_alignment) {
     return Nil(void);
   }
 
-  // Round up to a multiple of min_alignment
+  /* Round up to a multiple of min_alignment */
   size= ALIGN_TO_MINIMUM(size);
 
 #if defined(NDEBUG)

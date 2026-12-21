@@ -5,7 +5,7 @@
 #include "solving/machinery/solve.h"
 #include "solving/move_effect_journal.h"
 
-extern boolean StrictSAT[nr_sides];
+extern bool StrictSAT[nr_sides];
 
 extern unsigned int SAT_max_nr_allowed_flights[nr_sides];
 
@@ -14,21 +14,21 @@ extern unsigned int SAT_max_nr_allowed_flights[nr_sides];
  * @param side_in_check which side?
  * @return true iff side_in_check is in check according to slice si
  */
-boolean sat_check_tester_is_in_check(slice_index si, Side side_in_check);
+bool sat_check_tester_is_in_check(slice_index si, Side side_in_check);
 
 /* Determine whether a side is in check
  * @param si identifies the check tester
  * @param side_in_check which side?
  * @return true iff side_in_check is in check according to slice si
  */
-boolean strictsat_check_tester_is_in_check(slice_index si, Side side_in_check);
+bool strictsat_check_tester_is_in_check(slice_index si, Side side_in_check);
 
 /* Determine whether a side is in check
  * @param si identifies the check tester
  * @param side_in_check which side?
  * @return true iff side_in_check is in check according to slice si
  */
-boolean satxy_check_tester_is_in_check(slice_index si, Side side_in_check);
+bool satxy_check_tester_is_in_check(slice_index si, Side side_in_check);
 
 /* Try to solve in solve_nr_remaining half-moves.
  * @param si slice index

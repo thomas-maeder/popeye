@@ -35,14 +35,14 @@ unsigned int get_restart_number(movenumbers_boundary_type mb);
  * @param optionValue value of option restart
  * @return true iff optionValue points to a valid value
  */
-boolean read_restart_number(movenumbers_boundary_type mb,
+bool read_restart_number(movenumbers_boundary_type mb,
                             char const *optionValue);
 
 /* Instrument stipulation with STRestartGuard slices
  * @param si identifies slice where to start
  * @return true iff instrumentation according to requested restart numbers was successful
  **/
-boolean solving_insert_restart_guards(slice_index si);
+bool solving_insert_restart_guards(slice_index si);
 
 /* Try to solve in solve_nr_remaining half-moves.
  * @param si slice index

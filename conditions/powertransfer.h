@@ -5,7 +5,7 @@
 
 #include "solving/machinery/solve.h"
 
-extern boolean powertransfer_is_rex_inclusive;
+extern bool powertransfer_is_rex_inclusive;
 
 /* Try to solve in solve_nr_remaining half-moves.
  * @param si slice index

@@ -42,7 +42,7 @@ extern stip_length_type solve_result;
 /* Detect whether solve_result indicates that solving has succeeded
  * @return true iff solving has succeeded
  */
-boolean move_has_solved(void);
+bool move_has_solved(void);
 
 #define MOVE_HAS_SOLVED_LENGTH() solve_nr_remaining
 #define MOVE_HAS_NOT_SOLVED_LENGTH() (solve_nr_remaining+2)

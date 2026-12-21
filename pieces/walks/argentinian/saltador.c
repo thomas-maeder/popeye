@@ -3,7 +3,7 @@
 #include "solving/move_generator.h"
 #include "solving/observation.h"
 
-static boolean is_false(numecoup n)
+static bool is_false(numecoup n)
 {
   return false;
 }
@@ -27,7 +27,7 @@ void saltador_generate_moves(void)
   }
 }
 
-boolean saltador_check(validator_id evaluate)
+bool saltador_check(validator_id evaluate)
 {
   return mao_check(evaluate) || moa_check(evaluate);
 }

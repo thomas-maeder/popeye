@@ -27,9 +27,9 @@ void reset_max_flights(void)
  * @param textToken text token from which to read
  * @return true iff max flight setting was successfully read
  */
-boolean read_max_flights(const char *textToken)
+bool read_max_flights(const char *textToken)
 {
-  boolean result;
+  bool result;
   char *end;
   unsigned long const requested_max_nr_flights = strtoul(textToken,&end,10);
 
@@ -63,9 +63,9 @@ static square save_rbn;
  * by the user.
  * @return true iff the defending side has too many flights.
  */
-static boolean are_there_too_many_flights(slice_index si)
+static bool are_there_too_many_flights(slice_index si)
 {
-  boolean result;
+  bool result;
   Side const fleeing = SLICE_STARTER(si);
 
   TraceFunctionEntry(__func__);
@@ -144,7 +144,7 @@ void maxflight_guard_solve(slice_index si)
   TraceFunctionResultEnd();
 }
 
-static boolean are_flights_exhausted(slice_index si)
+static bool are_flights_exhausted(slice_index si)
 {
   Side const fleeing = advers(SLICE_STARTER(si));
   Flags const mask = BIT(fleeing)|BIT(Royal);

@@ -39,11 +39,11 @@ void locust_generate_moves(vec_index_type kbeg, vec_index_type kend)
   }
 }
 
-static boolean locusts_check(vec_index_type kanf, vec_index_type kend,
+static bool locusts_check(vec_index_type kanf, vec_index_type kend,
                              validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
-  boolean result = false;
+  bool result = false;
 
   ++observation_context;
 
@@ -68,22 +68,22 @@ static boolean locusts_check(vec_index_type kanf, vec_index_type kend,
   return result;
 }
 
-boolean locust_check(validator_id evaluate)
+bool locust_check(validator_id evaluate)
 {
   return locusts_check(vec_queen_start, vec_queen_end, evaluate);
 }
 
-boolean rooklocust_check(validator_id evaluate)
+bool rooklocust_check(validator_id evaluate)
 {
   return locusts_check(vec_rook_start, vec_rook_end, evaluate);
 }
 
-boolean bishoplocust_check(validator_id evaluate)
+bool bishoplocust_check(validator_id evaluate)
 {
   return locusts_check(vec_bishop_start, vec_bishop_end, evaluate);
 }
 
-boolean nightlocust_check(validator_id evaluate)
+bool nightlocust_check(validator_id evaluate)
 {
   return locusts_check(vec_knight_start, vec_knight_end, evaluate);
 }

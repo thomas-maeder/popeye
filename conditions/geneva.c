@@ -24,7 +24,7 @@ void geneva_reset_variant(circe_variant_type *variant)
 /* Control a Geneva variant for meaningfulness
  * @param variant address of the variant
  */
-boolean geneva_is_variant_consistent(circe_variant_type const *variant)
+bool geneva_is_variant_consistent(circe_variant_type const *variant)
 {
   if (variant->on_occupied_rebirth_square_default!=circe_on_occupied_rebirth_square_strict)
     return false;

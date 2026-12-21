@@ -445,8 +445,8 @@ static void forward_detect_deadend_by_ti_activity(void)
     {
       record_decision_outcome("%s","planned move impossible because of TI activity");
       REPORT_DEADEND;
-      // TODO review
-  //        assert(is_taboo_violation_acceptable(first_taboo_violation));
+      /* TODO review
+  //        assert(is_taboo_violation_acceptable(first_taboo_violation));*/
     }
   }
 
@@ -491,8 +491,8 @@ static void forward_insert_pawn_capture_victim(void)
       TraceText("no invisible left for placing it as victim of capture by pawn\n");
       record_decision_outcome("%s","no invisible left for placing it as victim");
       REPORT_DEADEND;
-      /* if we correctly flesh out random moves, we don't arrive here any more */
-//        assert(0);
+      /* if we correctly flesh out random moves, we don't arrive here any more
+//        assert(0);*/
     }
 
     current_consumption = save_consumption;
@@ -1049,7 +1049,7 @@ static void instrument_replay_branch(slice_index si,
     stip_structure_traversal st_nested;
 
     stip_structure_traversal_init_nested(&st_nested,st,0);
-    // TODO prevent instrumentation in the first place?
+    /* TODO prevent instrumentation in the first place?*/
     stip_structure_traversal_override_single(&st_nested,
                                              STFindShortest,
                                              &remove_the_pipe);
@@ -1187,7 +1187,7 @@ void total_invisible_invisibles_allocator_solve(slice_index si)
 
 typedef struct
 {
-    boolean instrumenting;
+    bool instrumenting;
     slice_index the_copy;
     stip_length_type length;
 } insertion_state_type;
@@ -1283,7 +1283,7 @@ void solving_instrument_total_invisible(slice_index si)
 
   TraceStipulation(si);
 
-  // later:
+  /* later:
   // - in original
   //   - insert revelation logic
   // - in copy
@@ -1306,7 +1306,7 @@ void solving_instrument_total_invisible(slice_index si)
   // - STTotalInvisibleMoveSequenceMoveRepeater
   // - STTotalInvisibleGoalGuard
 
-  // check indication should also be deactivated in tree output
+  // check indication should also be deactivated in tree output */
 
   {
     slice_index const prototype = alloc_pipe(STTotalInvisibleInstrumenter);

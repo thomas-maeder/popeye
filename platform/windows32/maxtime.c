@@ -77,7 +77,7 @@ static void CALLBACK tick(unsigned int timer_id,
  * of seconds.
  * @param seconds number of seconds after which solving is aborted
  */
-static boolean setupNewTimer(maxtime_type seconds)
+static bool setupNewTimer(maxtime_type seconds)
 {
   unsigned int const intended_period_lengthMS = 1000;
   unsigned int const period_lengthMS = (intended_period_lengthMS
@@ -117,7 +117,7 @@ void platform_reset_maxtime_timer(void)
   }
 }
 
-boolean platform_set_maxtime_timer(maxtime_type seconds)
+bool platform_set_maxtime_timer(maxtime_type seconds)
 {
   assert(current_timer==no_timer);
 

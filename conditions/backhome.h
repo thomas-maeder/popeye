@@ -9,7 +9,7 @@
 /* Determine whether there are moves Back Home for observation validation
  * @return true iff the observation is valid
  */
-boolean backhome_existance_tester_validate_observation(slice_index si);
+bool backhome_existance_tester_validate_observation(slice_index si);
 
 
 /* Try to solve in solve_nr_remaining half-moves.
@@ -30,7 +30,7 @@ void backhome_existance_tester_solve(slice_index si);
 /* Validate an observation according to Back Home
  * @return true iff the observation is valid
  */
-boolean back_home_validate_observation(slice_index si);
+bool back_home_validate_observation(slice_index si);
 
 /* Try to solve in solve_nr_remaining half-moves.
  * @param si slice index

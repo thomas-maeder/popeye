@@ -110,7 +110,7 @@ static void solve_nested(slice_index si)
   horizon = save_horizon;
 }
 
-static boolean is_walk_in_chameleon_sequence(piece_walk_type walk)
+static bool is_walk_in_chameleon_sequence(piece_walk_type walk)
 {
   return chameleon_walk_sequence[walk]!=walk;
 }

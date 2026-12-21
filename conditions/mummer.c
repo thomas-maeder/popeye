@@ -108,10 +108,10 @@ void mummer_reset_length_measurers(void)
  * @param measurer length measurer to be used
  * @return false iff mummer was already activated for side
  */
-boolean mummer_set_length_measurer(Side side,
+bool mummer_set_length_measurer(Side side,
                                    mummer_length_measurer_type measurer)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -262,7 +262,7 @@ void mummer_bookkeeper_solve(slice_index si)
 
 typedef struct
 {
-    boolean ultra_capturing_king;
+    bool ultra_capturing_king;
     Side current_side;
 } instrumentation_state_type;
 
@@ -477,7 +477,7 @@ static void instrument_ultra_mummer_measurer_fork(slice_index si,
                                                   stip_structure_traversal *st)
 {
   instrumentation_state_type * const state = st->param;
-  boolean const save_ultra_mummer_capturing_king = state->ultra_capturing_king;
+  bool const save_ultra_mummer_capturing_king = state->ultra_capturing_king;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -541,10 +541,10 @@ void ultra_mummer_measurer_deadend_solve(slice_index si)
 /* Validate an observation according to Ultra-Mummer
  * @return true iff the observation is valid
  */
-boolean ultra_mummer_validate_observation(slice_index si)
+bool ultra_mummer_validate_observation(slice_index si)
 {
   Side const side_observing = trait[nbply];
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

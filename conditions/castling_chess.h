@@ -49,6 +49,6 @@ void rokagogo_filter_moves_for_piece(slice_index si);
 /* Instrument slices with Castling Chess slices
  * @param is_rokagogo true iff we are instrumenting for Rokagogo
  */
-void solving_insert_castling_chess(slice_index si, boolean is_rokagogo);
+void solving_insert_castling_chess(slice_index si, bool is_rokagogo);
 
 #endif

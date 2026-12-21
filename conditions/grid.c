@@ -17,7 +17,7 @@ void IntialiseIrregularGridLines(void)
   numgridlines = 0;
 }
 
-boolean PushIrregularGridLine(unsigned int file,
+bool PushIrregularGridLine(unsigned int file,
                               unsigned int row,
                               unsigned int length,
                               gridline_direction dir)
@@ -38,7 +38,7 @@ boolean PushIrregularGridLine(unsigned int file,
     return false;
 }
 
-boolean CrossesGridLines(square sq_departure, square sq_arrival)
+bool CrossesGridLines(square sq_departure, square sq_arrival)
 {
   unsigned int const X1 = (unsigned int)(2*(sq_departure-nr_of_slack_files_left_of_board) % onerow + 1);
   unsigned int const Y1 = (unsigned int)(2*(sq_departure/onerow - nr_of_slack_rows_below_board) +1);
@@ -77,7 +77,7 @@ boolean CrossesGridLines(square sq_departure, square sq_arrival)
   return false;
 }
 
-static boolean is_not_in_same_cell(numecoup n)
+static bool is_not_in_same_cell(numecoup n)
 {
   return GridLegal(move_generation_stack[n].departure,
                    move_generation_stack[n].arrival);
@@ -86,7 +86,7 @@ static boolean is_not_in_same_cell(numecoup n)
 /* Validate the geometry of observation according to Grid Chess
  * @return true iff the observation is valid
  */
-boolean grid_validate_observation_geometry(slice_index si)
+bool grid_validate_observation_geometry(slice_index si)
 {
   return (is_not_in_same_cell(CURRMOVE_OF_PLY(nbply))
           && pipe_validate_observation_recursive_delegate(si));

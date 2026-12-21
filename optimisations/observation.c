@@ -38,8 +38,8 @@ void dont_try_observing_with_non_existing_walk_both_sides(slice_index si)
   TraceFunctionResultEnd();
 }
 
-static boolean observation_by_rook_tested[maxply+1];
-static boolean observation_by_bishop_tested[maxply+1];
+static bool observation_by_rook_tested[maxply+1];
+static bool observation_by_bishop_tested[maxply+1];
 
 /* Initialise counters used for determining whether observations by queen
  * can be optimised away because of observations by rook+bishop
@@ -121,9 +121,9 @@ void optimise_away_observations_by_queen(slice_index si)
 
 /* Restore matters after optimisation observations by queen
  */
-boolean undo_optimise_observation_by_queen(slice_index si)
+bool undo_optimise_observation_by_queen(slice_index si)
 {
-  boolean result = false;
+  bool result = false;
   square const sq_departure = move_generation_stack[CURRMOVE_OF_PLY(nbply)].departure;
   piece_walk_type const walk = get_walk_of_piece_on_square(sq_departure);
 
@@ -161,8 +161,8 @@ enum {
 
 typedef struct
 {
-    boolean non_ortho_seen;
-    boolean enforce_seen;
+    bool non_ortho_seen;
+    bool enforce_seen;
 } ortho_validation_trival_state_type;
 
 static unsigned int is_ortho_validation_slice_type(slice_type type)
@@ -212,7 +212,7 @@ static void is_validation_branch_remainder_ortho(slice_index si,
   TraceFunctionResultEnd();
 }
 
-static boolean is_validation_branch_ortho(slice_index entry)
+static bool is_validation_branch_ortho(slice_index entry)
 {
   ortho_validation_trival_state_type state = { false, false };
 
@@ -247,9 +247,9 @@ enum {
   nr_ortho_observation_slice_types_non_proxy = sizeof ortho_observation_slice_types_non_proxy / sizeof ortho_observation_slice_types_non_proxy[0]
 };
 
-static boolean is_ortho_observation_slice_type(slice_type type)
+static bool is_ortho_observation_slice_type(slice_type type)
 {
-  boolean result = false;
+  bool result = false;
   unsigned int i;
 
   TraceFunctionEntry(__func__);
@@ -283,7 +283,7 @@ static void is_observation_branch_remainder_ortho(slice_index si,
     stip_traverse_structure_children(si,st);
   else
   {
-    boolean * const result = st->param;
+    bool * const result = st->param;
     *result = false;
   }
 
@@ -291,9 +291,9 @@ static void is_observation_branch_remainder_ortho(slice_index si,
   TraceFunctionResultEnd();
 }
 
-static boolean is_observation_branch_ortho(slice_index entry)
+static bool is_observation_branch_ortho(slice_index entry)
 {
-  boolean result = true;
+  bool result = true;
   stip_structure_traversal st;
 
   TraceFunctionEntry(__func__);
@@ -418,9 +418,9 @@ void optimise_is_square_observed(slice_index si)
  * optimisations)
  * @param side for which side?
  */
-boolean is_observation_trivially_validated(Side side)
+bool is_observation_trivially_validated(Side side)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceEnumerator(Side,side);

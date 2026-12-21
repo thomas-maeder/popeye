@@ -32,7 +32,7 @@
 #include "debugging/assert.h"
 #include "debugging/trace.h"
 
-boolean change_moving_piece;
+bool change_moving_piece;
 
 position proofgames_start_position;
 position proofgames_target_position;
@@ -78,9 +78,9 @@ void ProofRestoreStartPosition(void)
   TraceFunctionResultEnd();
 }
 
-static boolean compareProofPieces(void)
+static bool compareProofPieces(void)
 {
-  boolean result = true;
+  bool result = true;
   unsigned int i;
 
   TraceFunctionEntry(__func__);
@@ -100,9 +100,9 @@ static boolean compareProofPieces(void)
   return result;
 }
 
-static boolean compareProofNbrPiece(void)
+static bool compareProofNbrPiece(void)
 {
-  boolean result = true;
+  bool result = true;
   piece_walk_type const last_piece = piece_walk_may_exist_fairy ? nr_piece_walks-1 : Bishop;
   piece_walk_type p;
 
@@ -123,9 +123,9 @@ static boolean compareProofNbrPiece(void)
   return result;
 }
 
-static boolean compareImitators(void)
+static bool compareImitators(void)
 {
-  boolean result = true;
+  bool result = true;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -150,9 +150,9 @@ static boolean compareImitators(void)
 /* function that compares the current position with the desired one
  * and returns true if they are identical. Otherwise it returns false.
  */
-boolean ProofIdentical(void)
+bool ProofIdentical(void)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -393,7 +393,7 @@ void input_instrument_proof(slice_index start)
 
 static void report_instrumented(slice_index si, stip_structure_traversal *st)
 {
-  boolean * const result = st->param;
+  bool * const result = st->param;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -409,9 +409,9 @@ static void report_instrumented(slice_index si, stip_structure_traversal *st)
  * @param start entry into input branch
  * @return true iff input branch has already been instrumend
  */
-boolean input_is_instrumented_with_proof(slice_index start)
+bool input_is_instrumented_with_proof(slice_index start)
 {
-  boolean result = false;
+  bool result = false;
   stip_structure_traversal st;
 
   TraceFunctionEntry(__func__);

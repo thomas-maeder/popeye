@@ -50,7 +50,7 @@ static void pin_by_rider(slice_index si,
 static void pin_by_promoted_pawn(slice_index si,
                                  unsigned int pinner_index,
                                  square pin_from,
-                                 boolean is_pin_on_diagonal,
+                                 bool is_pin_on_diagonal,
                                  void (*go_on)(slice_index si))
 {
   piece_walk_type const minor_pinner_type = is_pin_on_diagonal ? Bishop : Rook;
@@ -93,7 +93,7 @@ static void pin_by_promoted_pawn(slice_index si,
 static void pin_using_specific_piece_on(slice_index si,
                                         unsigned int pinner_index,
                                         square pin_from,
-                                        boolean is_pin_on_diagonal,
+                                        bool is_pin_on_diagonal,
                                         void (*go_on)(slice_index si))
 {
   TraceFunctionEntry(__func__);
@@ -187,7 +187,7 @@ void intelligent_pin_pinnable_black_piece(slice_index si,
     {
       remember_to_keep_rider_line_open(being_solved.king_square[Black],piece_pos,pin_dir,+1);
 
-      boolean const is_pin_on_diagonal = (SquareCol(pin_on)==SquareCol(piece_pos));
+      bool const is_pin_on_diagonal = (SquareCol(pin_on)==SquareCol(piece_pos));
 
       do
       {

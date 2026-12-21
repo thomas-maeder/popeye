@@ -69,7 +69,7 @@ static void white_piece(slice_index si, int dir_from_rider, void (*go_on)(slice_
 static void promoted_black_pawn(slice_index si,
                                 unsigned int intercepter_index,
                                 square where_to_intercept,
-                                boolean is_diagonal,
+                                bool is_diagonal,
                                 void (*go_on)(slice_index si))
 {
   TraceFunctionEntry(__func__);
@@ -133,7 +133,7 @@ static void promoted_black_pawn(slice_index si,
  */
 static void black_piece_on(slice_index si,
                            square where_to_intercept,
-                           boolean is_diagonal,
+                           bool is_diagonal,
                            void (*go_on)(slice_index si))
 {
   unsigned int intercepter_index;
@@ -214,7 +214,7 @@ static void black_piece(slice_index si,
                         void (*go_on)(slice_index si))
 {
   square const start = being_solved.king_square[White]-dir_to_rider;
-  boolean const is_diagonal = SquareCol(being_solved.king_square[White])==SquareCol(start);
+  bool const is_diagonal = SquareCol(being_solved.king_square[White])==SquareCol(start);
   square where_to_intercept;
 
   TraceFunctionEntry(__func__);

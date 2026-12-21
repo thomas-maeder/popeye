@@ -19,7 +19,7 @@ extern unsigned int exclusive_chess_nr_continuations_reaching_goal[maxply+1];
  * @param si identifies root slice of stipulation
  * @return true iff verification passed
  */
-boolean exclusive_verifie_position(slice_index si);
+bool exclusive_verifie_position(slice_index si);
 
 /* When counting mating moves, it is not necessary to detect self-check in moves
  * that don't deliver mate; remove the slices that would detect these

@@ -23,16 +23,16 @@
 #include "pieces/walks/hunters.h"
 #endif
 
-static boolean do_trace = true; /* We'll enable tracing by default to match previous behavior. */
+static bool do_trace = true; /* We'll enable tracing by default to match previous behavior. */
 static trace_level level;
 
 static unsigned long move_counter;
 
 static trace_level max_level = ULONG_MAX;
-static boolean pointers_suppressed = false;
+static bool pointers_suppressed = false;
 
-void set_trace(boolean b) {do_trace = b;}
-boolean get_trace(void) {return do_trace;}
+void set_trace(bool b) {do_trace = b;}
+bool get_trace(void) {return do_trace;}
 
 enum
 {
@@ -43,12 +43,12 @@ enum
 static char const *entryNames[max_nesting_level];
 
 #if defined(DOTRACECALLSTACK)
-static boolean do_trace_call_stack = true; /* We'll enable call stack tracing by default to match previous behavior. */
+static bool do_trace_call_stack = true; /* We'll enable call stack tracing by default to match previous behavior. */
 static char entries[max_nesting_level][entry_length];
 static unsigned int entry_cursor[max_nesting_level];
 
-void set_trace_call_stack(boolean b) {do_trace_call_stack = b;}
-boolean get_trace_call_stack(void) {return do_trace_call_stack;}
+void set_trace_call_stack(bool b) {do_trace_call_stack = b;}
+bool get_trace_call_stack(void) {return do_trace_call_stack;}
 
 /* Write the call stack
  * @param file where to write the call stack

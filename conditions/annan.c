@@ -13,9 +13,9 @@
 
 ConditionLetteredVariantType annan_type;
 
-static boolean annanises(Side side, square rear, square front)
+static bool annanises(Side side, square rear, square front)
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceEnumerator(Side,side);
@@ -75,13 +75,13 @@ static void annan_nanna_generate_moves_for_piece(slice_index si, int iser_dir)
   TraceFunctionResultEnd();
 }
 
-static boolean annan_nanna_enforce_observer_walk(slice_index si, numvec dir_annaniser)
+static bool annan_nanna_enforce_observer_walk(slice_index si, numvec dir_annaniser)
 {
   square const sq_departure = move_generation_stack[CURRMOVE_OF_PLY(nbply)].departure;
   Side const side_attacking = trait[nbply];
   square const pos_annaniser = sq_departure+dir_annaniser;
   piece_walk_type walk;
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -125,10 +125,10 @@ void annan_generate_moves_for_piece(slice_index si)
 /* Make sure that the observer has the expected walk - annanised or originally
  * @return true iff the observation is valid
  */
-boolean annan_enforce_observer_walk(slice_index si)
+bool annan_enforce_observer_walk(slice_index si)
 {
   numvec const dir_annaniser = trait[nbply]==White ? dir_down : dir_up;
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -199,10 +199,10 @@ void nanna_generate_moves_for_piece(slice_index si)
 /* Make sure that the observer has the expected walk - nannaised or originally
  * @return true iff the observation is valid
  */
-boolean nanna_enforce_observer_walk(slice_index si)
+bool nanna_enforce_observer_walk(slice_index si)
 {
   numvec const dir_nannaiser = trait[nbply]==White ? dir_up : dir_down;
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

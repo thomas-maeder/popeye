@@ -6,7 +6,7 @@
 
 /* This module implements the condition Frankfurt Chess */
 
-extern boolean frankfurt_is_rex_inclusive;
+extern bool frankfurt_is_rex_inclusive;
 
 /* Try to solve in solve_nr_remaining half-moves.
  * @param si slice index

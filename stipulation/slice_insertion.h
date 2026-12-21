@@ -9,7 +9,7 @@
 /* Try insertion before a slice
  * @param st structure representing the insertion traversal
  */
-boolean slice_insertion_insert_before(slice_index si,
+bool slice_insertion_insert_before(slice_index si,
                                       stip_structure_traversal *st);
 
 enum

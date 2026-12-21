@@ -22,7 +22,7 @@ static unsigned int max_nr_solutions_per_phase = UINT_MAX;
 
 typedef struct
 {
-    boolean inserted;
+    bool inserted;
     slice_index incomplete;
 } insertion_struct;
 
@@ -286,9 +286,9 @@ void increase_nr_found_solutions(slice_index si)
  * last invokation of reset_nr_found_solutions()?
  * @return true iff the allowed maximum number of solutions have been found
  */
-boolean max_nr_solutions_found_in_phase(void)
+bool max_nr_solutions_found_in_phase(void)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();

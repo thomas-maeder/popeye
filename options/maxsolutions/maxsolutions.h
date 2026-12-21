@@ -37,6 +37,6 @@ void increase_nr_found_solutions(slice_index interruption);
  * last invokation of reset_nr_found_solutions()?
  * @return true iff the allowed maximum number of solutions have been found
  */
-boolean max_nr_solutions_found_in_phase(void);
+bool max_nr_solutions_found_in_phase(void);
 
 #endif

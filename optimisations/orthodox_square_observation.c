@@ -46,9 +46,9 @@ vec_index_type knight_check_ortho(Side side_checking, square sq_king)
   return leapers_check_ortho(side_checking,sq_king, vec_knight_start,vec_knight_end, Knight);
 }
 
-static boolean pawn_test_check_ortho(Side side_checking, square sq_departure)
+static bool pawn_test_check_ortho(Side side_checking, square sq_departure)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceSquare(sq_departure);
@@ -63,11 +63,11 @@ static boolean pawn_test_check_ortho(Side side_checking, square sq_departure)
   return result;
 }
 
-static boolean en_passant_test_check_ortho(Side side_checking,
+static bool en_passant_test_check_ortho(Side side_checking,
                                            square sq_target,
                                            numvec dir_capture)
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceSquare(sq_target);
@@ -128,7 +128,7 @@ vec_index_type pawn_check_ortho(Side side_checking, square sq_king)
   return result;
 }
 
-boolean is_square_observed_ortho(Side side_checking,
+bool is_square_observed_ortho(Side side_checking,
                                  square sq_target)
 {
   if (being_solved.number_of_pieces[side_checking][King]>0

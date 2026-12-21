@@ -54,10 +54,10 @@ static piece_walk_type get_paralyser(piece_walk_type p)
  * @param pos position of the piece
  * @return true iff the piece occupying square pos is observed by the opponent
  */
-boolean eiffel_is_piece_observed(square pos)
+bool eiffel_is_piece_observed(square pos)
 {
   piece_walk_type const p = get_walk_of_piece_on_square(pos);
-  boolean result = false;
+  bool result = false;
   piece_walk_type eiffel_piece;
 
   TraceFunctionEntry(__func__);
@@ -86,10 +86,10 @@ boolean eiffel_is_piece_observed(square pos)
   return result;
 }
 
-static boolean is_paralysed(numecoup n)
+static bool is_paralysed(numecoup n)
 {
   square const sq_departure = move_generation_stack[n].departure;
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -121,9 +121,9 @@ void eiffel_generate_moves_for_piece(slice_index si)
 /* Validate an observater according to Eiffel Chess
  * @return true iff the observation is valid
  */
-boolean eiffel_validate_observer(slice_index si)
+bool eiffel_validate_observer(slice_index si)
 {
-  boolean result = true;
+  bool result = true;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

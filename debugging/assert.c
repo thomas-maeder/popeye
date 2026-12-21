@@ -15,7 +15,7 @@ void assert_impl(char const *assertion, char const *file, int line, char const *
 
 void assert_impl(char const *assertion, char const *file, int line, char const *func)
 {
-  static boolean recursion_guard = false;
+  static bool recursion_guard = false;
 
   if (!recursion_guard)
   {

@@ -13,7 +13,7 @@ extern square im0;                    /* position of the 1st imitator */
 /* Validate an observation according to Imitators
  * @return true iff the observation is valid
  */
-boolean imitator_validate_observation(slice_index si);
+bool imitator_validate_observation(slice_index si);
 
 /* Try to solve in solve_nr_remaining half-moves.
  * @param si slice index

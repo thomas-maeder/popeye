@@ -29,7 +29,7 @@ slice_index alloc_proxy_slice(void)
 
 static void proxy_slice_resolve(slice_index *si, stip_structure_traversal *st)
 {
-  boolean (* const is_resolved_proxy)[max_nr_slices] = st->param;
+  bool (* const is_resolved_proxy)[max_nr_slices] = st->param;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",*si);
@@ -115,7 +115,7 @@ void proxies_resolve(slice_index si)
 {
   slice_index i;
   stip_structure_traversal st;
-  boolean is_resolved_proxy[max_nr_slices] = { false };
+  bool is_resolved_proxy[max_nr_slices] = { false };
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

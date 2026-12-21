@@ -24,9 +24,9 @@ slice_index alloc_chess81_remove_non_reachers_slice(void)
   return result;
 }
 
-static boolean reaches_81(numecoup n)
+static bool reaches_81(numecoup n)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();

@@ -41,7 +41,7 @@ void querquisite_generate_moves(void)
   }
 }
 
-boolean querquisite_check(validator_id evaluate)
+bool querquisite_check(validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
   vec_index_type k;

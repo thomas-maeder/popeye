@@ -8,9 +8,9 @@
 #include "debugging/assert.h"
 #include "debugging/trace.h"
 
-static boolean can_piece_move(numecoup n)
+static bool can_piece_move(numecoup n)
 {
-  boolean result = true;
+  bool result = true;
   ply const parent = parent_ply[nbply];
 
   TraceFunctionEntry(__func__);
@@ -59,9 +59,9 @@ void disparate_generate_moves_for_piece(slice_index si)
 /* Validate an observation according to Disparate Chess
  * @return true iff the observation is valid
  */
-boolean disparate_validate_observation(slice_index si)
+bool disparate_validate_observation(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

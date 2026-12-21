@@ -17,9 +17,9 @@
 #include "debugging/assert.h"
 
 piece_walk_type current_football_substitution[maxply+1];
-boolean is_football_substitute[nr_piece_walks];
+bool is_football_substitute[nr_piece_walks];
 piece_walk_type next_football_substitute[nr_piece_walks];
-boolean football_are_substitutes_limited;
+bool football_are_substitutes_limited;
 
 static piece_walk_type const *bench[maxply+1];
 
@@ -117,9 +117,9 @@ static void init_substitution(void)
   TraceFunctionResultEnd();
 }
 
-static boolean advance_substitution(void)
+static bool advance_substitution(void)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();

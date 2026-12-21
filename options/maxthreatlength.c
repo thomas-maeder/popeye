@@ -29,9 +29,9 @@ void reset_max_threat_length(void)
  * @param textToken text token from which to read
  * @return true iff max threat setting was successfully read
  */
-boolean read_max_threat_length(const char *textToken)
+bool read_max_threat_length(const char *textToken)
 {
-  boolean result;
+  bool result;
   char *end;
   unsigned long const requested_max_threat_length = strtoul(textToken,&end,10);
 
@@ -133,7 +133,7 @@ static void insert_maxthreatlength_guard(slice_index si,
 
   if (length>=2*max_len_threat+slack_length)
   {
-    boolean * const inserted = st->param;
+    bool * const inserted = st->param;
     slice_index const threat_start = branch_find_slice(STMaxThreatLengthStart,
                                                        si,
                                                        st->context);
@@ -189,9 +189,9 @@ enum
 /* Instrument stipulation with STMaxThreatLength slices
  * @param si identifies slice where to start
  */
-boolean solving_insert_maxthreatlength_guards(slice_index si)
+bool solving_insert_maxthreatlength_guards(slice_index si)
 {
-  boolean result = false;
+  bool result = false;
   stip_structure_traversal st;
 
   TraceFunctionEntry(__func__);

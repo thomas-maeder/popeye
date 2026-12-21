@@ -203,7 +203,7 @@ void circe_parachute_remember_solve(slice_index si)
   TraceFunctionResultEnd();
 }
 
-static boolean volcanic_rebirth[maxply+1];
+static bool volcanic_rebirth[maxply+1];
 
 /* Try to solve in solve_nr_remaining half-moves.
  * @param si slice index

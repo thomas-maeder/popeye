@@ -7,7 +7,7 @@
 typedef unsigned long twin_id_type;
 
 /* Sequence number of the current twin (and its duplex if any).
- * Mainly used for boolean twin-related flags: flag==twin_id means true,
+ * Mainly used for bool twin-related flags: flag==twin_id means true,
  * and everything else means false. This allows us to not reset the flag at the
  * beginning (or end) of a twin.
  */
@@ -23,7 +23,7 @@ enum
 /* Validate whether shifting the entire position would move >=1 piece off board
  * @return true iff it doesn't
  */
-boolean twin_twinning_shift_validate(square from, square to);
+bool twin_twinning_shift_validate(square from, square to);
 
 /* Initialise the piece walk caches.
  * @param si slice index

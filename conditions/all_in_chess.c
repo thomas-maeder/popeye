@@ -62,7 +62,7 @@ void half_in_chess_king_move_generator_solve(slice_index si)
   TraceFunctionResultEnd();
 }
 
-static boolean half_in_chess_advance_departure_square(square const **next_square_to_try)
+static bool half_in_chess_advance_departure_square(square const **next_square_to_try)
 {
   trait[nbply] = advers(trait[nbply]);
 
@@ -319,7 +319,7 @@ void all_in_chess_king_move_generator_solve(slice_index si)
   TraceFunctionResultEnd();
 }
 
-static boolean all_in_chess_advance_departure_square(square const **next_square_to_try)
+static bool all_in_chess_advance_departure_square(square const **next_square_to_try)
 {
   while (true)
   {

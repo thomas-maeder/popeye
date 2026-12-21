@@ -13,7 +13,7 @@
 #include "debugging/assert.h"
 #include <stdlib.h>
 
-boolean woozles_rex_inclusive;
+bool woozles_rex_inclusive;
 
 static piece_walk_type woozlers[nr_piece_walks];
 
@@ -42,11 +42,11 @@ static void init_woozlers(void)
   woozlers[i] = Empty;
 }
 
-static boolean find_mutual_observer(void)
+static bool find_mutual_observer(void)
 {
   Side const side_woozled = trait[nbply-1];
   piece_walk_type const p = get_walk_of_piece_on_square(move_generation_stack[MOVEBASE_OF_PLY(nbply)].departure);
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -71,12 +71,12 @@ static boolean find_mutual_observer(void)
   return result;
 }
 
-static boolean find_observer_of_observer(Side side_woozle, numecoup n)
+static bool find_observer_of_observer(Side side_woozle, numecoup n)
 {
   square const sq_observer = move_generation_stack[n].departure;
   Side const side_woozled = trait[nbply];
   Flags const mask = BIT(side_woozled)|BIT(Royal);
-  boolean result = true;
+  bool result = true;
 
   if (woozles_rex_inclusive || !TSTFULLFLAGMASK(being_solved.spec[sq_observer],mask))
   {
@@ -113,16 +113,16 @@ static boolean find_observer_of_observer(Side side_woozle, numecoup n)
   return result;
 }
 
-static boolean woozles_is_observation_mutual(void)
+static bool woozles_is_observation_mutual(void)
 {
   square const sq_departure = move_generation_stack[CURRMOVE_OF_PLY(nbply)].departure;
 
   return sq_departure==move_generation_stack[CURRMOVE_OF_PLY(nbply-2)].departure;
 }
 
-static boolean woozles_can_observe(Side side_woozle, numecoup n)
+static bool woozles_can_observe(Side side_woozle, numecoup n)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceEnumerator(Side,side_woozle);
@@ -158,9 +158,9 @@ static boolean woozles_can_observe(Side side_woozle, numecoup n)
 /* Validate an observer according to Woozles
  * @return true iff the observer can observe
  */
-boolean woozles_validate_observer(slice_index si)
+bool woozles_validate_observer(slice_index si)
 {
-  boolean result;
+  bool result;
   Side const side_woozle = trait[nbply];
 
   TraceFunctionEntry(__func__);
@@ -179,9 +179,9 @@ boolean woozles_validate_observer(slice_index si)
 /* Validate an observer according to BiWoozles
  * @return true iff the observer can observe
  */
-boolean biwoozles_validate_observer(slice_index si)
+bool biwoozles_validate_observer(slice_index si)
 {
-  boolean result;
+  bool result;
   Side const side_woozle = advers(trait[nbply]);
 
   TraceFunctionEntry(__func__);
@@ -197,9 +197,9 @@ boolean biwoozles_validate_observer(slice_index si)
   return result;
 }
 
-static boolean woozles_is_not_illegal_capture(numecoup n)
+static bool woozles_is_not_illegal_capture(numecoup n)
 {
-  boolean result;
+  bool result;
   Side const side_woozle = trait[nbply];
 
   TraceFunctionEntry(__func__);
@@ -284,9 +284,9 @@ void woozles_initialise_solving(slice_index si)
   TraceFunctionResultEnd();
 }
 
-static boolean biwoozles_is_not_illegal_capture(numecoup n)
+static bool biwoozles_is_not_illegal_capture(numecoup n)
 {
-  boolean result;
+  bool result;
   Side const side_woozle = advers(trait[nbply]);
 
   TraceFunctionEntry(__func__);
@@ -371,11 +371,11 @@ void biwoozles_initialise_solving(slice_index si)
   TraceFunctionResultEnd();
 }
 
-static boolean heffalumps_is_observation_from_heffalumped_on_line(void)
+static bool heffalumps_is_observation_from_heffalumped_on_line(void)
 {
   square const sq_departure = move_generation_stack[CURRMOVE_OF_PLY(nbply)].departure;
   square const sq_arrival = move_generation_stack[CURRMOVE_OF_PLY(nbply)].arrival;
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -420,9 +420,9 @@ static boolean heffalumps_is_observation_from_heffalumped_on_line(void)
   return result;
 }
 
-static boolean heffalumps_can_observe_on_line(Side side_woozle, numecoup n)
+static bool heffalumps_can_observe_on_line(Side side_woozle, numecoup n)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceEnumerator(Side,side_woozle);
@@ -458,9 +458,9 @@ static boolean heffalumps_can_observe_on_line(Side side_woozle, numecoup n)
 /* Validate an observer according to Heffalumps
  * @return true iff the observer can observe
  */
-boolean heffalumps_validate_observer(slice_index si)
+bool heffalumps_validate_observer(slice_index si)
 {
-  boolean result;
+  bool result;
   Side const side_woozle = trait[nbply];
 
   TraceFunctionEntry(__func__);
@@ -479,9 +479,9 @@ boolean heffalumps_validate_observer(slice_index si)
 /* Validate an observer according to BiHeffalumps
  * @return true iff the observer can observe
  */
-boolean biheffalumps_validate_observer(slice_index si)
+bool biheffalumps_validate_observer(slice_index si)
 {
-  boolean result;
+  bool result;
   Side const side_woozle = advers(trait[nbply]);
 
   TraceFunctionEntry(__func__);
@@ -497,9 +497,9 @@ boolean biheffalumps_validate_observer(slice_index si)
   return result;
 }
 
-static boolean heffalumps_is_not_illegal_capture(numecoup n)
+static bool heffalumps_is_not_illegal_capture(numecoup n)
 {
-  boolean result;
+  bool result;
   Side const side_woozle = trait[nbply];
 
   TraceFunctionEntry(__func__);
@@ -584,9 +584,9 @@ void heffalumps_initialise_solving(slice_index si)
   TraceFunctionResultEnd();
 }
 
-static boolean biheffalumps_is_not_illegal_capture(numecoup n)
+static bool biheffalumps_is_not_illegal_capture(numecoup n)
 {
-  boolean result;
+  bool result;
   Side const side_woozle = advers(trait[nbply]);
 
   TraceFunctionEntry(__func__);

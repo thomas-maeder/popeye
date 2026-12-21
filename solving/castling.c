@@ -33,9 +33,9 @@ castling_rights_type castling_flags_no_castling;
  * @param side_in_check which side?
  * @return true iff side_in_check is in check according to slice si
  */
-boolean suspend_castling_is_in_check(slice_index si, Side side_observed)
+bool suspend_castling_is_in_check(slice_index si, Side side_observed)
 {
-  boolean result;
+  bool result;
   Side const side_observing = advers(side_observed);
   castling_rights_type const save_castling_rights = being_solved.castling_rights;
 
@@ -734,7 +734,7 @@ void solving_insert_mutual_castling_rights_adjusters(slice_index si)
  * @param direction delta to (repeatedly) apply to reach to from from
  * @return true if the squares between (and not including) from and to are empty
  */
-static boolean are_squares_empty(square from, square to, int direction)
+static bool are_squares_empty(square from, square to, int direction)
 {
   square s;
   for (s = from+direction; s!=to; s += direction)
@@ -744,17 +744,17 @@ static boolean are_squares_empty(square from, square to, int direction)
   return true;
 }
 
-boolean castling_is_intermediate_king_move_legal(Side side, square to)
+bool castling_is_intermediate_king_move_legal(Side side, square to)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceEnumerator(Side,side);
   TraceSquare(to);
   TraceFunctionParamListEnd();
 
-  // TODO there should be a more explicit mechanism that determines whether we have to execute
-  // the full move to the intermediate square
+  /* TODO there should be a more explicit mechanism that determines whether we have to execute
+     the full move to the intermediate square */
   if (CondFlag[imitators] || CondFlag[influencer])
   {
     siblingply(trait[nbply]);

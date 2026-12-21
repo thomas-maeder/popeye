@@ -8,7 +8,7 @@
 
 #include "debugging/assert.h"
 
-boolean recursion_stopped;
+bool recursion_stopped;
 
 /* Allocate a STRecursionStopper slice
  * @return newly allocated slice

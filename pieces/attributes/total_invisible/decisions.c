@@ -9,7 +9,7 @@
 #include <stdio.h>
 #include <string.h>
 
-//#define REPORT_DECISIONS
+/*#define REPORT_DECISIONS*/
 
 static decision_level_type decision_top = decision_level_forever;
 
@@ -72,7 +72,7 @@ static struct
 
 unsigned long record_decision_counter;
 
-static boolean try_to_avoid_insertion[nr_sides] = { false, false };
+static bool try_to_avoid_insertion[nr_sides] = { false, false };
 
 #if defined(REPORT_DECISIONS)
 
@@ -495,7 +495,7 @@ void pop_decision(void)
 
   TraceBacktracking();
 
-  // TODO what does it mean if backtracking[decision_top].ply_failure==0? should we adopt?
+  /* TODO what does it mean if backtracking[decision_top].ply_failure==0? should we adopt?*/
   if ((backtracking[decision_top+1].result
        >backtracking[decision_top].result)
       || ((backtracking[decision_top+1].result
@@ -786,9 +786,9 @@ void decision_make_relevant(decision_level_type level)
   TraceFunctionResultEnd();
 }
 
-boolean has_decision_failed_capture(void)
+bool has_decision_failed_capture(void)
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -819,11 +819,11 @@ boolean has_decision_failed_capture(void)
   return result;
 }
 
-static boolean find_random_move_of_side_between_plies(ply ply_start,
+static bool find_random_move_of_side_between_plies(ply ply_start,
                                                       ply ply_failure,
                                                       Side side_in_check)
 {
-  boolean result = false;
+  bool result = false;
   ply ply;
 
   TraceFunctionEntry(__func__);
@@ -853,9 +853,9 @@ static boolean find_random_move_of_side_between_plies(ply ply_start,
   return result;
 }
 
-static boolean failure_to_intercept_illegal_checks_continue_level(decision_level_type curr_level)
+static bool failure_to_intercept_illegal_checks_continue_level(decision_level_type curr_level)
 {
-  boolean skip = false;
+  bool skip = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",curr_level);
@@ -1104,7 +1104,7 @@ Here! BTW: ply_skip-3 would be too strong
           }
           else
           {
-            // TODO can we skip if the interceptor is not a king?
+            /* TODO can we skip if the interceptor is not a king? */
             TraceText("try harder - a square where we are not in check\n");
           }
           break;
@@ -1380,8 +1380,8 @@ HERE! bS delivers check from f3, but B and (more importantly) R don't
 !      6 > 8 g3 (K:0+0 x:0+0 !:0+0 ?:0+0 F:1+1) - random_move_by_invisible.c:#25 - D:178
 !       7 10 Replaying moves for validation - king_placement.c:#29
              */
-            // TODO take the checker's id into consideration to tell the cases apart?
-            // TODO take the ply into consideration in the first case?
+            /* TODO take the checker's id into consideration to tell the cases apart?
+            // TODO take the ply into consideration in the first case? */
           }
           break;
 
@@ -1577,10 +1577,10 @@ void backtrack_from_failure_to_intercept_illegal_check(Side side_in_check,
       && decision_level_properties[decision_top].object==decision_object_departure
       && nr_check_vectors>nr_placeable_invisibles_for_both_sides()+1)
   {
-    //TraceValue("??:%u\n",__LINE__);
+    /*TraceValue("??:%u\n",__LINE__);
     //decision_level_properties[decision_top].relevance = relevance_irrelevant;
     //  1...[+wRh1]0-0[f1=wR]   2.Bd8-g5 Bg4-h3   3.TI~-~ TI~*g5   4.TI~*h3[g5=wQ][h3=bK] Rf1-f3 #
-    //Warum denn g5=wQ - das kann auch ein Bauer oder Springer sein
+    //Warum denn g5=wQ - das kann auch ein Bauer oder Springer sein*/
   }
 
   TraceFunctionExit(__func__);
@@ -1608,26 +1608,26 @@ void deadend_by_failure_to_capture_uninterceptable_checker(Side side_in_check,
   if (decision_level_properties[decision_top].purpose==decision_purpose_random_mover_forward
       && decision_level_properties[decision_top].object==decision_object_arrival)
   {
-    //TraceValue("restrict this to fleshed out random moves:%u\n",__LINE__);
+    /*TraceValue("restrict this to fleshed out random moves:%u\n",__LINE__);
     //decision_level_properties[decision_top].relevance = relevance_irrelevant;
     //  1...[+wRa1]0-0-0[d1=wR]   2.TI~*f2 TI~-~[f2=bK]   3.Ba5-e1 Rd1-d2   4.Kf2-g1 TI~*e1 #
-    // Mit sKf3/g2 und wSb4 geht 2.K*f2 Sb4-c2 4.-Sc2*e1 und kein Matt
+    // Mit sKf3/g2 und wSb4 geht 2.K*f2 Sb4-c2 4.-Sc2*e1 und kein Matt*/
   }
 
-//  if (decision_level_properties[decision_top].purpose==decision_purpose_random_mover_backward
+/*  if (decision_level_properties[decision_top].purpose==decision_purpose_random_mover_backward
 //      && decision_level_properties[decision_top].object==decision_object_departure)
 //    decision_level_properties[decision_top].relevance = relevance_irrelevant;
 // otherwise we find
 //  1...Ke1-f2   2.[+wTIa4]b5*a4 Kf2-g3   3.TI~-~ TI~*a4   4.TI~*f1[a4=wQ][f1=bK] Qa4-d1 #
-// in white ke1 rf1 black pb5 totalinv 3 h#3.5
+// in white ke1 rf1 black pb5 totalinv 3 h#3.5*/
 
   TraceFunctionExit(__func__);
   TraceFunctionResultEnd();
 }
 
-static boolean failure_to_capture_by_invisible_continue_level(decision_level_type curr_level)
+static bool failure_to_capture_by_invisible_continue_level(decision_level_type curr_level)
 {
-  boolean skip = false;
+  bool skip = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",curr_level);
@@ -1678,7 +1678,7 @@ static boolean failure_to_capture_by_invisible_continue_level(decision_level_typ
 
         default:
           TraceValue("skip on line:%u\n",__LINE__);
-//          skip = true;
+/*          skip = true;*/
           /* e.g. 1...[+wRa1]0-0-0[d1=wR]   2.Sg3-h1 Sc2-e1   3.TI~-~ Rd1-d2   4.TI~*e1 TI~*h1[e1=bK] # */
           break;
       }
@@ -1911,7 +1911,7 @@ end
           }
           else
           {
-            // TODO can we skip if the interceptor is not a king?
+            /* TODO can we skip if the interceptor is not a king? */
             TraceText("try harder - a departure square where we are not in check\n");
           }
           break;
@@ -2206,9 +2206,9 @@ void backtrack_from_failed_capture_by_invisible(Side side_capturing)
   TraceFunctionResultEnd();
 }
 
-static boolean failure_to_capture_invisible_by_pawn_continue_level(decision_level_type curr_level)
+static bool failure_to_capture_invisible_by_pawn_continue_level(decision_level_type curr_level)
 {
-  boolean skip = false;
+  bool skip = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",curr_level);
@@ -2484,9 +2484,9 @@ void backtrack_no_further_than(decision_level_type level)
   TraceFunctionResultEnd();
 }
 
-boolean can_decision_level_be_continued(void)
+bool can_decision_level_be_continued(void)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();

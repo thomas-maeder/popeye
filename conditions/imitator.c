@@ -31,7 +31,7 @@ enum
 
 static unsigned int stack_pointer;
 
-static boolean promotion_into_imitator_happening[stack_size];
+static bool promotion_into_imitator_happening[stack_size];
 
 static numecoup skip_over_remainder_of_line(numecoup i,
                                             square sq_departure,
@@ -50,11 +50,11 @@ static numecoup skip_over_remainder_of_line(numecoup i,
   return i;
 }
 
-static boolean are_all_imitator_arrivals_empty(square sq_departure, square sq_arrival)
+static bool are_all_imitator_arrivals_empty(square sq_departure, square sq_arrival)
 {
   unsigned int imi_idx;
   int const diff = sq_arrival-sq_departure;
-  boolean result = true;
+  bool result = true;
 
   TraceFunctionEntry(__func__);
   TraceSquare(sq_departure);
@@ -126,12 +126,12 @@ static numecoup remove_illegal_moves_by_same_rider(numecoup curr, numecoup *new_
   return curr;
 }
 
-static boolean is_imitator_line_clear(unsigned int i,
+static bool is_imitator_line_clear(unsigned int i,
                                       numvec diff_first_necessarily_empty,
                                       numvec step,
                                       numvec diff_first_not_necessarily_empty)
 {
-  boolean result = true;
+  bool result = true;
   square const sq_first_not_necessarily_empty = being_solved.isquare[i]+diff_first_not_necessarily_empty;
   square sq_curr;
 
@@ -159,11 +159,11 @@ static boolean is_imitator_line_clear(unsigned int i,
   return result;
 }
 
-static boolean are_all_imitator_lines_clear(numvec diff_first_necessarily_empty,
+static bool are_all_imitator_lines_clear(numvec diff_first_necessarily_empty,
                                             numvec step,
                                             numvec diff_first_not_necessarily_empty)
 {
-  boolean result = true;
+  bool result = true;
   unsigned int i;
 
   TraceFunctionEntry(__func__);
@@ -188,7 +188,7 @@ static boolean are_all_imitator_lines_clear(numvec diff_first_necessarily_empty,
   return result;
 }
 
-static boolean have_all_imitators_hurdle(numvec diff_hurdle)
+static bool have_all_imitators_hurdle(numvec diff_hurdle)
 {
   unsigned int i;
 
@@ -335,9 +335,9 @@ static numecoup remove_illegal_moves_by_same_mao(numecoup curr, numecoup *new_to
   return curr;
 }
 
-static boolean castlingimok(square sq_departure, square sq_arrival)
+static bool castlingimok(square sq_departure, square sq_arrival)
 {
-  boolean ret= false;
+  bool ret= false;
   piece_walk_type const p = get_walk_of_piece_on_square(sq_departure);
   Flags const flags = being_solved.spec[sq_departure];
 
@@ -576,9 +576,9 @@ static void remove_illegal_moves(void)
   TraceFunctionResultEnd();
 }
 
-static boolean avoid_observing_if_imitator_blocked_rider(void)
+static bool avoid_observing_if_imitator_blocked_rider(void)
 {
-  boolean result;
+  bool result;
   square const sq_observer = move_generation_stack[CURRMOVE_OF_PLY(nbply)].departure;
   square const sq_landing = move_generation_stack[CURRMOVE_OF_PLY(nbply)].arrival;
   numvec const step = -vec[interceptable_observation[observation_context].vector_index1];
@@ -600,9 +600,9 @@ static boolean avoid_observing_if_imitator_blocked_rider(void)
   return result;
 }
 
-static boolean avoid_observing_if_imitator_blocked_chinese_leaper(void)
+static bool avoid_observing_if_imitator_blocked_chinese_leaper(void)
 {
-  boolean result;
+  bool result;
   square const sq_observer = move_generation_stack[CURRMOVE_OF_PLY(nbply)].departure;
   square const sq_landing = move_generation_stack[CURRMOVE_OF_PLY(nbply)].arrival;
   piece_walk_type const p = get_walk_of_piece_on_square(sq_observer);
@@ -618,9 +618,9 @@ static boolean avoid_observing_if_imitator_blocked_chinese_leaper(void)
   return result;
 }
 
-static boolean avoid_observing_if_imitator_blocked_rider_hopper(void)
+static bool avoid_observing_if_imitator_blocked_rider_hopper(void)
 {
-  boolean result;
+  bool result;
   square const sq_observer = move_generation_stack[CURRMOVE_OF_PLY(nbply)].departure;
   square const sq_landing = move_generation_stack[CURRMOVE_OF_PLY(nbply)].arrival;
   piece_walk_type const p = get_walk_of_piece_on_square(sq_observer);
@@ -638,9 +638,9 @@ static boolean avoid_observing_if_imitator_blocked_rider_hopper(void)
   return result;
 }
 
-static boolean avoid_observing_if_imitator_blocked_contragrasshopper(void)
+static bool avoid_observing_if_imitator_blocked_contragrasshopper(void)
 {
-  boolean result;
+  bool result;
   square const sq_observer = move_generation_stack[CURRMOVE_OF_PLY(nbply)].departure;
   square const sq_landing = move_generation_stack[CURRMOVE_OF_PLY(nbply)].arrival;
   piece_walk_type const p = get_walk_of_piece_on_square(sq_observer);
@@ -655,9 +655,9 @@ static boolean avoid_observing_if_imitator_blocked_contragrasshopper(void)
   return result;
 }
 
-static boolean avoid_observing_if_imitator_blocked_grasshopper_n(unsigned int dist_hurdle_target)
+static bool avoid_observing_if_imitator_blocked_grasshopper_n(unsigned int dist_hurdle_target)
 {
-  boolean result;
+  bool result;
   square const sq_observer = move_generation_stack[CURRMOVE_OF_PLY(nbply)].departure;
   square const sq_landing = move_generation_stack[CURRMOVE_OF_PLY(nbply)].arrival;
   numvec const step_hurdle_target = -vec[interceptable_observation[observation_context].vector_index1];
@@ -679,9 +679,9 @@ static boolean avoid_observing_if_imitator_blocked_grasshopper_n(unsigned int di
   return result;
 }
 
-static boolean avoid_observing_if_imitator_blocked_nonstop_equihopper(void)
+static bool avoid_observing_if_imitator_blocked_nonstop_equihopper(void)
 {
-  boolean result;
+  bool result;
   square const sq_observer = move_generation_stack[CURRMOVE_OF_PLY(nbply)].departure;
   square const sq_landing = move_generation_stack[CURRMOVE_OF_PLY(nbply)].arrival;
   piece_walk_type const p = get_walk_of_piece_on_square(sq_observer);
@@ -696,9 +696,9 @@ static boolean avoid_observing_if_imitator_blocked_nonstop_equihopper(void)
   return result;
 }
 
-static boolean avoid_observing_if_imitator_blocked_orix(void)
+static bool avoid_observing_if_imitator_blocked_orix(void)
 {
-  boolean result;
+  bool result;
   square const sq_observer = move_generation_stack[CURRMOVE_OF_PLY(nbply)].departure;
   square const sq_landing = move_generation_stack[CURRMOVE_OF_PLY(nbply)].arrival;
   piece_walk_type const p = get_walk_of_piece_on_square(sq_observer);
@@ -716,9 +716,9 @@ static boolean avoid_observing_if_imitator_blocked_orix(void)
   return result;
 }
 
-static boolean avoid_observing_if_imitator_blocked_angle_hopper(angle_t angle)
+static bool avoid_observing_if_imitator_blocked_angle_hopper(angle_t angle)
 {
-  boolean result;
+  bool result;
   square const sq_observer = move_generation_stack[CURRMOVE_OF_PLY(nbply)].departure;
   square const sq_landing = move_generation_stack[CURRMOVE_OF_PLY(nbply)].arrival;
   piece_walk_type const p = get_walk_of_piece_on_square(sq_observer);
@@ -751,10 +751,10 @@ static boolean avoid_observing_if_imitator_blocked_angle_hopper(angle_t angle)
 /* Validate an observation according to Imitators
  * @return true iff the observation is valid
  */
-boolean imitator_validate_observation(slice_index si)
+bool imitator_validate_observation(slice_index si)
 {
   square const sq_observer = move_generation_stack[CURRMOVE_OF_PLY(nbply)].departure;
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -921,9 +921,9 @@ void imitator_remove_illegal_moves_solve(slice_index si)
   TraceFunctionResultEnd();
 }
 
-static boolean is_imitator_pos_occupied(void)
+static bool is_imitator_pos_occupied(void)
 {
-  boolean result = false;
+  bool result = false;
   unsigned int i;
 
   TraceFunctionEntry(__func__);

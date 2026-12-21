@@ -43,6 +43,6 @@ void input_instrument_duplex(slice_index start, slice_type type);
  * @param start entry into input branch
  * @return true iff input branch has already been instrumend
  */
-boolean input_is_instrumented_with_duplex(slice_index start);
+bool input_is_instrumented_with_duplex(slice_index start);
 
 #endif

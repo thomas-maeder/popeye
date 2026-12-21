@@ -37,7 +37,7 @@ slice_index alloc_orthodox_mating_move_generator_slice(void)
   return result;
 }
 
-static boolean IsABattery(square KingSquare,
+static bool IsABattery(square KingSquare,
                           numvec Direction,
                           Side side,
                           piece_walk_type RearPiece1,

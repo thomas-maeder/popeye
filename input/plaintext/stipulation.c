@@ -212,7 +212,7 @@ static char *ParseBattle(char *tok,
                          slice_index proxy,
                          slice_index proxy_goal,
                          play_length_type play_length,
-                         boolean ends_on_defense)
+                         bool ends_on_defense)
 {
   char *result;
 
@@ -321,7 +321,7 @@ static char *ParseHelp(char *tok,
                        slice_index proxy,
                        slice_index proxy_goal,
                        play_length_type play_length,
-                       boolean shorten)
+                       bool shorten)
 {
   char *result;
 
@@ -687,7 +687,7 @@ static char *ParsePlay(char *tok,
 
   else if (token_starts_with("phser-r",tok))
   {
-    boolean const shorten = true;
+    bool const shorten = true;
     result = ParseHelp(tok+7, /* skip over phser-r */
                        start,
                        proxy,proxy_next,
@@ -708,7 +708,7 @@ static char *ParsePlay(char *tok,
 
   else if (token_starts_with("phser-s",tok))
   {
-    boolean const shorten = true;
+    bool const shorten = true;
     result = ParseHelp(tok+7, /* skip over phser-s */
                        start,
                        proxy,proxy_next,
@@ -723,7 +723,7 @@ static char *ParsePlay(char *tok,
 
   else if (token_starts_with("phser-",tok))
   {
-    boolean const shorten = true;
+    bool const shorten = true;
     result = ParseHelp(tok+6, /* skip over phser- */
                        start,
                        proxy,proxy_next,
@@ -763,7 +763,7 @@ static char *ParsePlay(char *tok,
 
   else if (token_starts_with("pser-h",tok))
   {
-    boolean const shorten = true;
+    bool const shorten = true;
     result = ParseHelp(tok+6, /* skip over pser-h */
                        start,
                        proxy,proxy_next,
@@ -785,7 +785,7 @@ static char *ParsePlay(char *tok,
 
   else if (token_starts_with("pser-r",tok))
   {
-    boolean const ends_on_defense = false;
+    bool const ends_on_defense = false;
     result = ParseBattle(tok+6, /* skip over pser-r */
                          start,
                          proxy,proxy_next,
@@ -803,7 +803,7 @@ static char *ParsePlay(char *tok,
 
   else if (token_starts_with("pser-s",tok))
   {
-    boolean const ends_on_defense = false;
+    bool const ends_on_defense = false;
     result = ParseBattle(tok+6, /* skip over pser-s */
                          start,
                          proxy,proxy_next,
@@ -821,7 +821,7 @@ static char *ParsePlay(char *tok,
 
   else if (token_starts_with("pser-",tok))
   {
-    boolean const ends_on_defense = false;
+    bool const ends_on_defense = false;
     result = ParseBattle(tok+5, /* skip over pser- */
                          start,
                          proxy,proxy_next,
@@ -888,7 +888,7 @@ static char *ParsePlay(char *tok,
 
   else if (token_starts_with("hs",tok))
   {
-    boolean const shorten = true;
+    bool const shorten = true;
     result = ParseHelp(tok+2, /* skip over "hs" */
                        start,
                        proxy,proxy_next,
@@ -902,7 +902,7 @@ static char *ParsePlay(char *tok,
 
   else if (token_starts_with("hr",tok))
   {
-    boolean const shorten = true;
+    bool const shorten = true;
     result = ParseHelp(tok+2, /* skip over "hr" */
                        start,
                        proxy,proxy_next,
@@ -920,7 +920,7 @@ static char *ParsePlay(char *tok,
 
   else if (token_starts_with("h",tok))
   {
-    boolean const shorten = false;
+    bool const shorten = false;
     result = ParseHelp(tok+1, /* skip over "h" */
                        start,
                        proxy,proxy_next,
@@ -934,7 +934,7 @@ static char *ParsePlay(char *tok,
 
   else if (token_starts_with("semi-r",tok))
   {
-    boolean const ends_on_defense = false;
+    bool const ends_on_defense = false;
     result = ParseBattle(tok+6, /* skip over "semi-r" */
                          start,
                          proxy,proxy_next,
@@ -950,7 +950,7 @@ static char *ParsePlay(char *tok,
 
   else if (token_starts_with("s",tok))
   {
-    boolean const ends_on_defense = true;
+    bool const ends_on_defense = true;
     result = ParseBattle(tok+1, /* skip over 's' */
                          start,
                          proxy,proxy_next,
@@ -964,7 +964,7 @@ static char *ParsePlay(char *tok,
 
   else if (token_starts_with("r",tok))
   {
-    boolean const ends_on_defense = false;
+    bool const ends_on_defense = false;
     result = ParseBattle(tok+1, /* skip over 'r' */
                          start,
                          proxy,proxy_next,
@@ -981,7 +981,7 @@ static char *ParsePlay(char *tok,
 
   else
   {
-    boolean const ends_on_defense = false;
+    bool const ends_on_defense = false;
     result = ParseBattle(tok,start,proxy,proxy_next,play_length,ends_on_defense);
     if (result!=0)
     {

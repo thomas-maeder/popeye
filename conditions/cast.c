@@ -11,7 +11,7 @@
 
 cast_mode_type cast_mode;
 
-static boolean deactivated = false;
+static bool deactivated = false;
 
 static unsigned int cast_count_captures(numecoup base)
 {
@@ -38,9 +38,9 @@ static unsigned int cast_count_captures(numecoup base)
 /* Validate an observation according to CAST
  * @return true iff the observation is valid
  */
-boolean cast_validate_observation(slice_index si)
+bool cast_validate_observation(slice_index si)
 {
-  boolean result;
+  bool result;
   square const pos_observer = move_generation_stack[CURRMOVE_OF_PLY(nbply)].departure;
   Side const side_observing = SLICE_STARTER(si);
   unsigned int nr_captures;
@@ -77,7 +77,7 @@ boolean cast_validate_observation(slice_index si)
   return result;
 }
 
-static boolean is_false(numecoup n)
+static bool is_false(numecoup n)
 {
   return false;
 }
@@ -131,9 +131,9 @@ void cast_initialise_solving(slice_index si)
 /* Validate an observation according to CASTInverse
  * @return true iff the observation is valid
  */
-boolean cast_inverse_validate_observation(slice_index si)
+bool cast_inverse_validate_observation(slice_index si)
 {
-  boolean result;
+  bool result;
   square const pos_observer = move_generation_stack[CURRMOVE_OF_PLY(nbply)].departure;
   Side const side_observing = SLICE_STARTER(si);
   unsigned nr_captures;

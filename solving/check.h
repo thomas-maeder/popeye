@@ -13,13 +13,13 @@
  * @param side_in_check which side?
  * @return true iff side_in_check is in check according to slice si
  */
-boolean is_in_check_recursive(slice_index si, Side side_in_check);
+bool is_in_check_recursive(slice_index si, Side side_in_check);
 
 /* Determine whether a side is in check
  * @param side_in_check which side?
  * @return true iff side_in_check is in check according to slice si
  */
-boolean is_in_check(Side a);
+bool is_in_check(Side a);
 
 /* Instrument check testing with a slice type
  * @param identifies where to start instrumentation

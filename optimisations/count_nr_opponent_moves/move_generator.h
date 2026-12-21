@@ -22,7 +22,7 @@ void disable_countnropponentmoves_defense_move_optimisation(Side side);
  * @param side
  * @return true iff the optimisation is enabled for side
  */
-boolean is_countnropponentmoves_defense_move_optimisation_enabled(Side side);
+bool is_countnropponentmoves_defense_move_optimisation_enabled(Side side);
 
 /* Instrument stipulation with optimised move generation based on the number of
  * opponent moves

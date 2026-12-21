@@ -101,7 +101,7 @@ static void instrument_move(slice_index si, stip_structure_traversal *st)
 
 static void traverse_threat_solver(slice_index si, stip_structure_traversal *st)
 {
-  boolean * const in_threat_branch = st->param;
+  bool * const in_threat_branch = st->param;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -119,7 +119,7 @@ static void traverse_threat_solver(slice_index si, stip_structure_traversal *st)
 
 static void instrument_threat_branch(slice_index si, stip_structure_traversal *st)
 {
-  boolean * const in_threat_branch = st->param;
+  bool * const in_threat_branch = st->param;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -152,7 +152,7 @@ void solving_insert_lostpieces(slice_index si)
   TraceFunctionParamListEnd();
 
   {
-    boolean in_threat_branch = false;
+    bool in_threat_branch = false;
     stip_structure_traversal st;
     stip_structure_traversal_init(&st,&in_threat_branch);
     stip_structure_traversal_override_single(&st,STGoalCheckReachedTester,&stip_traverse_structure_children_pipe);

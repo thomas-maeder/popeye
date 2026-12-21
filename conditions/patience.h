@@ -6,7 +6,7 @@
 
 #include "solving/machinery/solve.h"
 
-extern boolean PatienceB;
+extern bool PatienceB;
 
 /* Instrument a stipulation
  * @param si identifies root slice of stipulation

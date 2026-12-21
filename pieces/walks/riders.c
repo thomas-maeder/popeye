@@ -53,11 +53,11 @@ void rider_generate_moves(vec_index_type kbeg, vec_index_type kend)
   TraceFunctionResultEnd();
 }
 
-boolean riders_check(vec_index_type kanf, vec_index_type kend,
+bool riders_check(vec_index_type kanf, vec_index_type kend,
                      validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceSquare(sq_target);
@@ -89,48 +89,48 @@ boolean riders_check(vec_index_type kanf, vec_index_type kend,
   return result;
 }
 
-boolean queen_check(validator_id evaluate)
+bool queen_check(validator_id evaluate)
 {
     return riders_check(vec_queen_start,vec_queen_end, evaluate);
 }
 
-boolean rook_check(validator_id evaluate)
+bool rook_check(validator_id evaluate)
 {
     return riders_check(vec_rook_start,vec_rook_end, evaluate);
 }
 
-boolean bishop_check(validator_id evaluate)
+bool bishop_check(validator_id evaluate)
 {
     return riders_check(vec_bishop_start,vec_bishop_end, evaluate);
 }
 
-boolean nightrider_check(validator_id evaluate)
+bool nightrider_check(validator_id evaluate)
 {
     return riders_check(vec_knight_start, vec_knight_end, evaluate);
 }
 
-boolean elephant_check(validator_id evaluate)
+bool elephant_check(validator_id evaluate)
 {
     return riders_check(vec_elephant_start, vec_elephant_end, evaluate);    /* queen+nightrider  */
 }
 
-boolean waran_check(validator_id evaluate)
+bool waran_check(validator_id evaluate)
 {
   return  riders_check(vec_knight_start,vec_knight_end, evaluate)
       || riders_check(vec_rook_start,vec_rook_end, evaluate);
 }
 
-boolean camel_rider_check(validator_id evaluate)
+bool camel_rider_check(validator_id evaluate)
 {
   return riders_check(vec_chameau_start, vec_chameau_end, evaluate);
 }
 
-boolean zebra_rider_check(validator_id evaluate)
+bool zebra_rider_check(validator_id evaluate)
 {
   return riders_check(vec_zebre_start, vec_zebre_end, evaluate);
 }
 
-boolean gnu_rider_check(validator_id evaluate)
+bool gnu_rider_check(validator_id evaluate)
 {
   return  riders_check(vec_knight_start,vec_knight_end, evaluate)
       || riders_check(vec_chameau_start, vec_chameau_end, evaluate);

@@ -7,6 +7,6 @@
 
 void ubiubi_generate_moves(void);
 
-boolean ubiubi_check(validator_id evaluate);
+bool ubiubi_check(validator_id evaluate);
 
 #endif

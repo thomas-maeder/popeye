@@ -31,24 +31,24 @@ typedef enum
 
 typedef struct circe_variant_type
 {
-    boolean is_rex_inclusive;
+    bool is_rex_inclusive;
     circe_relevant_side_overrider_type relevant_side_overrider;
     circe_rebirth_square_adapter_type rebirth_square_adapter;
     circe_behaviour_on_occupied_rebirth_square_type on_occupied_rebirth_square_default;
     circe_behaviour_on_occupied_rebirth_square_type on_occupied_rebirth_square;
     circe_reborn_walk_adapter_type reborn_walk_adapter;
-    boolean is_turncoat;
-    boolean do_place_reborn;
-    boolean is_promotion_possible;
+    bool is_turncoat;
+    bool do_place_reborn;
+    bool is_promotion_possible;
     circe_relevant_piece default_relevant_piece;
     circe_relevant_piece actual_relevant_piece;
     circe_relevant_capture relevant_capture;
     circe_determine_rebirth_square_type determine_rebirth_square;
     move_effect_reason_type rebirth_reason;
     anticirce_type_type anticirce_type;
-    boolean is_restricted_to_walks;
-    boolean is_walk_affected[nr_piece_walks];
-    boolean is_chameleon_sequence_explicit;
+    bool is_restricted_to_walks;
+    bool is_walk_affected[nr_piece_walks];
+    bool is_chameleon_sequence_explicit;
     twin_id_type explicit_chameleon_squence_set_in_twin;
     piece_walk_type chameleon_walk_sequence[nr_piece_walks];
 } circe_variant_type;

@@ -11,9 +11,9 @@
  * @param n identifies the move
  * @return true iff the capturer is provoked
  */
-static boolean is_piece_provoked_on(numecoup n)
+static bool is_piece_provoked_on(numecoup n)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",n);
@@ -32,9 +32,9 @@ static boolean is_piece_provoked_on(numecoup n)
 /* Validate an observation according to Provocation Chess
  * @return true iff the observation is valid
  */
-boolean provocateurs_validate_observation(slice_index si)
+bool provocateurs_validate_observation(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

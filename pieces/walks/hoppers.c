@@ -68,11 +68,11 @@ void rider_hoppers_generate_moves(vec_index_type kbeg, vec_index_type kend)
   }
 }
 
-boolean rider_hoppers_check(vec_index_type kanf, vec_index_type kend,
+bool rider_hoppers_check(vec_index_type kanf, vec_index_type kend,
                             validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
-  boolean result = false;
+  bool result = false;
 
   ++observation_context;
 
@@ -102,38 +102,38 @@ boolean rider_hoppers_check(vec_index_type kanf, vec_index_type kend,
   return result;
 }
 
-boolean grasshopper_check(validator_id evaluate)
+bool grasshopper_check(validator_id evaluate)
 {
   return rider_hoppers_check(vec_queen_start, vec_queen_end, evaluate);
 }
 
-boolean nightrider_hopper_check(validator_id evaluate)
+bool nightrider_hopper_check(validator_id evaluate)
 {
   return rider_hoppers_check(vec_knight_start,vec_knight_end, evaluate);
 }
 
-boolean camelrider_hopper_check(validator_id evaluate)
+bool camelrider_hopper_check(validator_id evaluate)
 {
   return rider_hoppers_check(vec_chameau_start, vec_chameau_end, evaluate);
 }
 
-boolean zebrarider_hopper_check(validator_id evaluate)
+bool zebrarider_hopper_check(validator_id evaluate)
 {
   return rider_hoppers_check(vec_zebre_start, vec_zebre_end, evaluate);
 }
 
-boolean gnurider_hopper_check(validator_id evaluate)
+bool gnurider_hopper_check(validator_id evaluate)
 {
   return  (rider_hoppers_check(vec_knight_start,vec_knight_end, evaluate)
            || rider_hoppers_check(vec_chameau_start, vec_chameau_end, evaluate));
 }
 
-boolean rookhopper_check(validator_id evaluate)
+bool rookhopper_check(validator_id evaluate)
 {
   return rider_hoppers_check(vec_rook_start,vec_rook_end, evaluate);
 }
 
-boolean bishopper_check(validator_id evaluate)
+bool bishopper_check(validator_id evaluate)
 {
   return rider_hoppers_check(vec_bishop_start,vec_bishop_end, evaluate);
 }
@@ -159,11 +159,11 @@ void leaper_hoppers_generate_moves(vec_index_type kbeg, vec_index_type kend)
   }
 }
 
-static boolean leaper_hoppers_check(vec_index_type kanf, vec_index_type kend,
+static bool leaper_hoppers_check(vec_index_type kanf, vec_index_type kend,
                                     validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
-  boolean result = false;
+  bool result = false;
 
   ++observation_context;
 
@@ -193,12 +193,12 @@ static boolean leaper_hoppers_check(vec_index_type kanf, vec_index_type kend,
   return result;
 }
 
-boolean kinghopper_check(validator_id evaluate)
+bool kinghopper_check(validator_id evaluate)
 {
   return leaper_hoppers_check(vec_queen_start, vec_queen_end, evaluate);
 }
 
-boolean knighthopper_check(validator_id evaluate)
+bool knighthopper_check(validator_id evaluate)
 {
   return leaper_hoppers_check(vec_knight_start, vec_knight_end, evaluate);
 }
@@ -240,10 +240,10 @@ void doublehopper_generate_moves(vec_index_type vec_start,
   }
 }
 
-static boolean doublehopper_check(vec_index_type vec_start, vec_index_type vec_end,
+static bool doublehopper_check(vec_index_type vec_start, vec_index_type vec_end,
                                   validator_id evaluate)
 {
-  boolean result = false;
+  bool result = false;
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
 
   ++observation_context;
@@ -281,19 +281,19 @@ static boolean doublehopper_check(vec_index_type vec_start, vec_index_type vec_e
   return result;
 }
 
-boolean doublegrasshopper_check(validator_id evaluate)
+bool doublegrasshopper_check(validator_id evaluate)
 {
   /* W.B.Trumper feenschach 1968 - but null moves will not be allowed by Popeye
    */
   return doublehopper_check(vec_queen_start,vec_queen_end,evaluate);
 }
 
-boolean doublerookhopper_check(validator_id evaluate)
+bool doublerookhopper_check(validator_id evaluate)
 {
   return doublehopper_check(vec_rook_start,vec_rook_end,evaluate);
 }
 
-boolean doublebishopper_check(validator_id evaluate)
+bool doublebishopper_check(validator_id evaluate)
 {
   return doublehopper_check(vec_bishop_start,vec_bishop_end,evaluate);
 }
@@ -332,10 +332,10 @@ void contra_grasshopper_generate_moves(vec_index_type kbeg, vec_index_type kend)
   TraceFunctionResultEnd();
 }
 
-boolean contragrasshopper_check(validator_id evaluate)
+bool contragrasshopper_check(validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
-  boolean result = false;
+  bool result = false;
 
   ++observation_context;
 
@@ -425,12 +425,12 @@ static square grasshoppers_n_find_hurdle(square sq_target,
   return result;
 }
 
-static boolean grasshoppers_n_check(vec_index_type kanf, vec_index_type kend,
+static bool grasshoppers_n_check(vec_index_type kanf, vec_index_type kend,
                                     unsigned int dist_hurdle_target,
                                     validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
-  boolean result = false;
+  bool result = false;
 
   ++observation_context;
 
@@ -457,12 +457,12 @@ static boolean grasshoppers_n_check(vec_index_type kanf, vec_index_type kend,
   return result;
 }
 
-boolean grasshopper_2_check(validator_id evaluate)
+bool grasshopper_2_check(validator_id evaluate)
 {
   return grasshoppers_n_check(vec_queen_start, vec_queen_end, 2, evaluate);
 }
 
-boolean grasshopper_3_check(validator_id evaluate)
+bool grasshopper_3_check(validator_id evaluate)
 {
   return grasshoppers_n_check(vec_queen_start, vec_queen_end, 3, evaluate);
 }
@@ -510,10 +510,10 @@ void equihopper_generate_moves(void)
   }
 }
 
-boolean equihopper_check(validator_id evaluate)
+bool equihopper_check(validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
-  boolean result = false;
+  bool result = false;
 
   if (orix_check(evaluate))
     result = true;
@@ -595,14 +595,14 @@ void nonstop_equihopper_generate_moves(void)
   TraceFunctionResultEnd();
 }
 
-boolean nonstop_equihopper_check(validator_id evaluate)
+bool nonstop_equihopper_check(validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
   numvec delta_horiz, delta_vert;
   numvec vector;
   square sq_hurdle;
   square sq_departure;
-  boolean result = false;
+  bool result = false;
 
   square const coin= coinequis(sq_target);
 
@@ -679,10 +679,10 @@ void equistopper_generate_moves(void)
   }
 }
 
-boolean equistopper_check(validator_id evaluate)
+bool equistopper_check(validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
-  boolean result = false;
+  bool result = false;
 
   ++observation_context;
 
@@ -762,7 +762,7 @@ void nonstop_equistopper_generate_moves(void)
     }
 }
 
-boolean nonstop_equistopper_check(validator_id evaluate)
+bool nonstop_equistopper_check(validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
   /* check by non-stop equistopper? */
@@ -812,10 +812,10 @@ void orix_generate_moves(void)
   }
 }
 
-boolean orix_check(validator_id evaluate)
+bool orix_check(validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
-  boolean result = false;
+  bool result = false;
 
   ++observation_context;
 
@@ -852,7 +852,7 @@ void nonstop_orix_generate_moves(void)
   square sq_hurdle;
   numvec delta_horiz, delta_vert, delta;
   numvec vector;
-  boolean queenlike;
+  bool queenlike;
 
   square const coin = coinequis(sq_departure);
 
@@ -884,7 +884,7 @@ void nonstop_orix_generate_moves(void)
     }
 }
 
-boolean nonstop_orix_check(validator_id evaluate)
+bool nonstop_orix_check(validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
   numvec delta_horiz, delta_vert;
@@ -902,7 +902,7 @@ boolean nonstop_orix_check(validator_id evaluate)
       square const sq_hurdle= coin+delta_horiz+delta_vert;
       numvec const vector = sq_target-sq_hurdle;
       numvec const delta = abs(vector);
-      boolean const queenlike = (delta <= 3*dir_right)
+      bool const queenlike = (delta <= 3*dir_right)
                                  || (delta % onerow == 0)
                                  || (delta % (onerow + dir_right) == 0)
                                  || (delta % (onerow + dir_left) == 0);
@@ -941,7 +941,7 @@ enum {
   nr_masks = sizeof options_masks / sizeof options_masks[0]
 };
 
-static boolean promote_walk_into[nr_piece_walks][nr_masks];
+static bool promote_walk_into[nr_piece_walks][nr_masks];
 static unsigned int promote_walk_into_nr[nr_piece_walks];
 
 static unsigned int next_prom_to_changing_happening[stack_size];

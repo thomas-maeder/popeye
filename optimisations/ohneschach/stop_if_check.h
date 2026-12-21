@@ -18,7 +18,7 @@
  * @param to_be_optimised true iff stop is planned to be optimised away
  */
 void ohneschach_stop_if_check_plan_to_optimise_away_stop(slice_index stop,
-                                                         boolean to_be_optimised);
+                                                         bool to_be_optimised);
 
 /* Execute the optimisations planned before and communicated using a series of
  * invokations of ohneschach_stop_if_check_plan_to_optimise_away_stop()

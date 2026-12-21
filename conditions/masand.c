@@ -19,11 +19,11 @@ static square current_observer_pos[maxply+1];
 /* Validate an observation or observer by making sure it's the checking piece
  * @param si identifies the validator slice
  */
-boolean masand_enforce_observer(slice_index si)
+bool masand_enforce_observer(slice_index si)
 {
   square const sq_departure = move_generation_stack[CURRMOVE_OF_PLY(nbply)].departure;
   square const sq_observer = current_observer_pos[parent_ply[nbply]];
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -42,9 +42,9 @@ boolean masand_enforce_observer(slice_index si)
  * @param by_that position of the potential observer
  * @return true iff the piece on by_that observes the piece on on_this
  */
-boolean masand_observed(square on_this, square by_that)
+bool masand_observed(square on_this, square by_that)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceSquare(on_this);
@@ -61,9 +61,9 @@ boolean masand_observed(square on_this, square by_that)
   return result;
 }
 
-static boolean is_recoloring_candidate(square observer_pos, square observee)
+static bool is_recoloring_candidate(square observer_pos, square observee)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceSquare(observer_pos);
@@ -152,12 +152,12 @@ void solving_insert_masand(slice_index si)
   TraceFunctionResultEnd();
 }
 
-static boolean has_already_been_recolored(square s)
+static bool has_already_been_recolored(square s)
 {
   move_effect_journal_index_type const base = move_effect_journal_base[nbply];
   move_effect_journal_index_type const top = move_effect_journal_base[nbply+1];
   move_effect_journal_index_type curr;
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceSquare(s);

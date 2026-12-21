@@ -18,7 +18,7 @@ typedef enum
 
 extern grid_type_type grid_type;
 
-boolean CrossesGridLines(square sq_departure, square sq_arrival);
+bool CrossesGridLines(square sq_departure, square sq_arrival);
 
 void IntialiseIrregularGridLines(void);
 
@@ -28,7 +28,7 @@ typedef enum
   gridline_vertical
 } gridline_direction;
 
-boolean PushIrregularGridLine(unsigned int file,
+bool PushIrregularGridLine(unsigned int file,
                               unsigned int row,
                               unsigned int length,
                               gridline_direction dir);
@@ -40,7 +40,7 @@ boolean PushIrregularGridLine(unsigned int file,
 /* Validate the geometry of observation according to Grid Chess
  * @return true iff the observation is valid
  */
-boolean grid_validate_observation_geometry(slice_index si);
+bool grid_validate_observation_geometry(slice_index si);
 
 /* Try to solve in solve_nr_remaining half-moves.
  * @param si slice index

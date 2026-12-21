@@ -7,10 +7,10 @@
 #include "pieces/walks/kangaroo.h"
 #include "pieces/pieces.h"
 
-static boolean pawnedpiececheck(validator_id evaluate)
+static bool pawnedpiececheck(validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
-  boolean result = false;
+  bool result = false;
   SquareFlags const capturable = trait[nbply]==White ? CapturableByWhPawnSq : CapturableByBlPawnSq;
 
   if (TSTFLAG(sq_spec(sq_target),capturable))
@@ -32,25 +32,25 @@ static boolean pawnedpiececheck(validator_id evaluate)
   return result;
 }
 
-boolean amazone_check(validator_id evaluate)
+bool amazone_check(validator_id evaluate)
 {
   return  leapers_check(vec_knight_start,vec_knight_end, evaluate)
       || riders_check(vec_queen_start,vec_queen_end, evaluate);
 }
 
-boolean empress_check(validator_id evaluate)
+bool empress_check(validator_id evaluate)
 {
   return  leapers_check(vec_knight_start,vec_knight_end, evaluate)
       || riders_check(vec_rook_start,vec_rook_end, evaluate);
 }
 
-boolean princess_check(validator_id evaluate)
+bool princess_check(validator_id evaluate)
 {
   return  leapers_check(vec_knight_start,vec_knight_end, evaluate)
       || riders_check(vec_bishop_start,vec_bishop_end, evaluate);
 }
 
-boolean dragon_check(validator_id evaluate)
+bool dragon_check(validator_id evaluate)
 {
   if (leapers_check(vec_knight_start,vec_knight_end,evaluate))
     return true;
@@ -58,12 +58,12 @@ boolean dragon_check(validator_id evaluate)
   return pawnedpiececheck(evaluate);
 }
 
-boolean gryphon_check(validator_id evaluate)
+bool gryphon_check(validator_id evaluate)
 {
   return riders_check(vec_bishop_start,vec_bishop_end,evaluate);
 }
 
-boolean ship_check(validator_id evaluate)
+bool ship_check(validator_id evaluate)
 {
   if (riders_check(vec_rook_start,vec_rook_end,evaluate))
     return true;
@@ -71,20 +71,20 @@ boolean ship_check(validator_id evaluate)
   return pawnedpiececheck(evaluate);
 }
 
-boolean gral_check(validator_id evaluate)
+bool gral_check(validator_id evaluate)
 {
   return leapers_check(vec_alfil_start, vec_alfil_end, evaluate)
       || rider_hoppers_check(vec_rook_start,vec_rook_end, evaluate);
 }
 
 
-boolean scorpion_check(validator_id evaluate)
+bool scorpion_check(validator_id evaluate)
 {
   return  leapers_check(vec_queen_start,vec_queen_end, evaluate)
       || rider_hoppers_check(vec_queen_start,vec_queen_end, evaluate);
 }
 
-boolean dolphin_check(validator_id evaluate)
+bool dolphin_check(validator_id evaluate)
 {
   return  rider_hoppers_check(vec_queen_start,vec_queen_end, evaluate)
       || kangaroo_check(evaluate);

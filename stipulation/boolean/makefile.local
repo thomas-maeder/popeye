@@ -1,6 +1,0 @@
-# -*- Makefile -*-
-#
-SRC_CFILES = and.c or.c not.c true.c false.c
-INCLUDES = and.h or.h not.h true.h false.h
-
-include makefile.rules $(CURRPWD)depend

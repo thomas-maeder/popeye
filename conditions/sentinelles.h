@@ -23,7 +23,7 @@ typedef enum
 
 extern sentinelles_pawn_mode_type sentinelles_pawn_mode;
 
-extern boolean sentinelles_is_para;
+extern bool sentinelles_is_para;
 
 /* Try to solve in solve_nr_remaining half-moves.
  * @param si slice index

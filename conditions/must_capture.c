@@ -11,7 +11,7 @@
  */
 mummer_length_type must_capture_measure_length(void)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();

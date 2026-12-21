@@ -1,9 +1,0 @@
-# -*- Makefile -*-
-#
-SRC_CFILES = stoponshortsolutions.c \
-	filter.c
-
-INCLUDES = stoponshortsolutions.h \
-	filter.h
-
-include makefile.rules $(CURRPWD)depend

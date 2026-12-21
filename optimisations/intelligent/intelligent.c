@@ -59,9 +59,9 @@ unsigned int moves_to_white_prom[nr_squares_on_board];
 
 PIECE target_position[MaxPieceId+1];
 
-boolean solutions_found;
+bool solutions_found;
 
-boolean testcastling;
+bool testcastling;
 
 unsigned int MovesRequired[nr_sides][maxply+1];
 unsigned int CapturesLeft[maxply+1];
@@ -147,7 +147,7 @@ void remember_to_keep_rider_line_open(square from, square to,
   for (s = from+dir; s!=to; s+=dir)
   {
     /*assert(is_square_empty(s)); doesn't work if there are holes! */
-    // TODO does this overflow work on all implementations?
+    /* TODO does this overflow work on all implementations? */
     assert(abs(delta)==1);
     assert(nr_reasons_for_staying_empty[s]>0 || delta>0);
     nr_reasons_for_staying_empty[s] += (unsigned int)delta;
@@ -162,9 +162,9 @@ void remember_to_keep_rider_line_open(square from, square to,
  * @param dir direction from start to end
  * @return true iff the line is empty
  */
-boolean is_line_empty(square start, square end, int dir)
+bool is_line_empty(square start, square end, int dir)
 {
-  boolean result = true;
+  bool result = true;
   square s;
 
   TraceFunctionEntry(__func__);
@@ -186,9 +186,9 @@ boolean is_line_empty(square start, square end, int dir)
   return result;
 }
 
-boolean black_pawn_attacks_king(square from)
+bool black_pawn_attacks_king(square from)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceSquare(from);
@@ -1080,9 +1080,9 @@ static support_for_intelligent_mode stip_supports_intelligent(slice_index si)
  * @return false iff the user asks for intelligent mode, but the
  *         stipulation doesn't support it
  */
-boolean init_intelligent_mode(slice_index si)
+bool init_intelligent_mode(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

@@ -25,7 +25,7 @@ void patrol_remove_unsupported_captures_solve(slice_index si);
 /* Validate an observation according to Patrol Chess
  * @return true iff the observation is valid
  */
-boolean patrol_validate_observation(slice_index si);
+bool patrol_validate_observation(slice_index si);
 
 /* Initialise solving in Patrol Chess
  * @param si identifies the root slice of the stipulation
@@ -35,7 +35,7 @@ void patrol_initialise_solving(slice_index si);
 /* Validate an observation according to Ultra-Patrol Chess
  * @return true iff the observation is valid
  */
-boolean ultrapatrol_validate_observation(slice_index si);
+bool ultrapatrol_validate_observation(slice_index si);
 
 /* Generate moves for a single piece
  * @param identifies generator slice

@@ -12,7 +12,7 @@
  * whether a kiss goal has just been reached
  */
 
-static boolean is_naked(square pos_kissed, square pos_kisser)
+static bool is_naked(square pos_kissed, square pos_kisser)
 {
   int x;
   int y;
@@ -45,7 +45,7 @@ static boolean is_naked(square pos_kissed, square pos_kisser)
   return true;
 }
 
-static boolean is_kiss(void)
+static bool is_kiss(void)
 {
   move_effect_journal_index_type const base = move_effect_journal_base[nbply];
   move_effect_journal_index_type const movement = base+move_effect_journal_index_offset_movement;

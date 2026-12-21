@@ -28,6 +28,6 @@ void total_invisible_move_repeater_solve(slice_index si);
  * @return false iff undoing failed (and therefore nothing was replayed)
  * @note primarily communicates the result via mate_validation_result
  */
-boolean replay_fleshed_out_move_sequence(play_phase_type phase_replay);
+bool replay_fleshed_out_move_sequence(play_phase_type phase_replay);
 
 #endif

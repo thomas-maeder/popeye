@@ -1,6 +1,0 @@
-# -*- Makefile -*-
-#
-SRC_CFILES = goals.c reached_tester.c slice_insertion.c
-INCLUDES = goals.h reached_tester.h slice_insertion.h
-
-include makefile.rules $(CURRPWD)depend

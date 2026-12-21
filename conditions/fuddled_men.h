@@ -46,7 +46,7 @@ void fuddled_men_generate_moves_for_piece(slice_index si);
 /* Validate an observation according to Fuddled Men
  * @return true iff the observation is valid
  */
-boolean fuddled_men_inverse_validate_observation(slice_index si);
+bool fuddled_men_inverse_validate_observation(slice_index si);
 
 /* Instrument the solving machinery for Fuddled Men
  * @param si identifies root slice of stipulation

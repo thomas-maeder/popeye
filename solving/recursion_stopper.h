@@ -7,7 +7,7 @@
 
 #include "solving/machinery/solve.h"
 
-extern boolean recursion_stopped;
+extern bool recursion_stopped;
 
 /* Allocate a STRecursionStopper slice
  * @return newly allocated slice

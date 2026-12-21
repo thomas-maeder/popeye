@@ -7,6 +7,6 @@
  */
 void reverse_pawn_generate_moves(void);
 
-boolean reversepawn_check(validator_id evaluate);
+bool reversepawn_check(validator_id evaluate);
 
 #endif

@@ -15,10 +15,10 @@ ply check_by_uninterceptable_delivered_in_ply = ply_nil;
 decision_level_type check_by_uninterceptable_delivered_in_level = decision_level_uninitialised;
 square check_by_uninterceptable_delivered_from = initsquare;
 
-static boolean is_rider_check_uninterceptable_on_vector(Side side_checking, square king_pos,
+static bool is_rider_check_uninterceptable_on_vector(Side side_checking, square king_pos,
                                                         vec_index_type k, piece_walk_type rider_walk)
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceEnumerator(Side,side_checking);
@@ -82,10 +82,10 @@ vec_index_type is_rider_check_uninterceptable(Side side_checking, square king_po
   return result;
 }
 
-static boolean can_interceptor_be_allocated(void)
+static bool can_interceptor_be_allocated(void)
 {
   dynamic_consumption_type const save_consumption = current_consumption;
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -245,7 +245,7 @@ void total_invisible_uninterceptable_selfcheck_guard_solve(slice_index si)
     }
     else
     {
-      // TODO move to separate slice implemented in the revelations module
+      /* TODO move to separate slice implemented in the revelations module*/
 
       unsigned int nr_revealed_unplaced_invisibles[nr_sides] = { 0, 0 };
 
@@ -267,7 +267,7 @@ void total_invisible_uninterceptable_selfcheck_guard_solve(slice_index si)
         }
       }
 
-      // TODO there must be a simpler, understandable way to do this
+      /* TODO there must be a simpler, understandable way to do this*/
       if (current_consumption.claimed[White] && nr_revealed_unplaced_invisibles[White]>0)
         --nr_revealed_unplaced_invisibles[White];
       if (current_consumption.claimed[Black] && nr_revealed_unplaced_invisibles[Black]>0)

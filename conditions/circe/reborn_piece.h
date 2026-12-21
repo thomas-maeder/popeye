@@ -31,7 +31,7 @@ void circe_solving_instrument_reborn_piece(slice_index si,
  * @param adapter the overrider
  * @return true if the adapter hasn't been overridden yet
  */
-boolean circe_override_reborn_walk_adapter(struct circe_variant_type *variant,
+bool circe_override_reborn_walk_adapter(struct circe_variant_type *variant,
                                            circe_reborn_walk_adapter_type adapter);
 
 /* Try to solve in solve_nr_remaining half-moves.

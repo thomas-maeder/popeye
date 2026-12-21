@@ -8,12 +8,12 @@
  * @param by_that position of the potential observer
  * @return true iff the piece on by_that observes the piece on on_this
  */
-boolean masand_observed(square on_this, square by_that);
+bool masand_observed(square on_this, square by_that);
 
 /* Validate an observation or observer by making sure it's the checking piece
  * @param si identifies the validator slice
  */
-boolean masand_enforce_observer(slice_index si);
+bool masand_enforce_observer(slice_index si);
 
 /* Try to solve in solve_nr_remaining half-moves.
  * @param si slice index

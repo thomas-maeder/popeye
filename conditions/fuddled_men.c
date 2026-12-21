@@ -10,9 +10,9 @@
 
 fuddled_state_per_side_type fuddled[nr_sides];
 
-static boolean is_fuddled(Side side, square pos)
+static bool is_fuddled(Side side, square pos)
 {
-  boolean result = false;
+  bool result = false;
   unsigned int i;
 
   TraceFunctionEntry(__func__);
@@ -185,9 +185,9 @@ void fuddled_men_generate_moves_for_piece(slice_index si)
 /* Validate an observation according to Fuddled Men
  * @return true iff the observation is valid
  */
-boolean fuddled_men_inverse_validate_observation(slice_index si)
+bool fuddled_men_inverse_validate_observation(slice_index si)
 {
-  boolean result;
+  bool result;
   square const pos_observer = move_generation_stack[CURRMOVE_OF_PLY(nbply)].departure;
   Side const side_observing = SLICE_STARTER(si);
 

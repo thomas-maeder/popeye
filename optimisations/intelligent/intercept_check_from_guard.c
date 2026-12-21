@@ -80,7 +80,7 @@ static void place_promotee(slice_index si,
 static void promoted_pawn(slice_index si,
                           square to_be_intercepted,
                           unsigned int index_of_intercepting_piece,
-                          boolean is_diagonal)
+                          bool is_diagonal)
 {
   TraceFunctionEntry(__func__);
   TraceSquare(to_be_intercepted);
@@ -145,12 +145,12 @@ static void unpromoted_pawn(slice_index si,
   if (guard_dir!=guard_dir_check_uninterceptable
       /* avoid duplicate: if intercepter has already been used as guarding
        * piece, it shouldn't guard now again */
-      // TODO the following test is too ambitious, as issue #257 shows:
+      /* TODO the following test is too ambitious, as issue #257 shows:
       // Pg3 isn't used to intercept check from Rh3 because its index is lower
       // than the rook's index.
       // -> Try to find something more accurate
 //      && !(index_of_intercepting_piece<index_of_guarding_piece
-//           && guard_dir==guard_dir_guard_uninterceptable)
+//           && guard_dir==guard_dir_guard_uninterceptable) */
       && intelligent_reserve_white_pawn_moves_from_to_no_promotion(intercepter_diagram_square,
                                                                    to_be_intercepted))
   {
@@ -201,7 +201,7 @@ void intercept_check_on_guarded_square(slice_index si,
                                        square to_be_intercepted)
 {
   unsigned int intercepter_index;
-  boolean const is_diagonal = SquareCol(to_be_intercepted)==SquareCol(being_solved.king_square[Black]);
+  bool const is_diagonal = SquareCol(to_be_intercepted)==SquareCol(being_solved.king_square[Black]);
 
   TraceFunctionEntry(__func__);
   TraceSquare(to_be_intercepted);

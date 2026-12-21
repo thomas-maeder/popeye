@@ -28,7 +28,7 @@ char *ReadNextTokStr(void);
  * @return true iff the entire start is found at the start of token
  * @note the comparison is done character-wise case-insensitively
  */
-boolean token_starts_with(char const *start, char const *token);
+bool token_starts_with(char const *start, char const *token);
 
 unsigned int GetUniqIndex(unsigned int limit, char const * const *list, char const *tok);
 
@@ -36,7 +36,7 @@ unsigned int GetUniqIndex(unsigned int limit, char const * const *list, char con
  * @return true iff something has actually been read, i.e. we have not already
  *         been at the end of line
  */
-boolean ReadToEndOfLine(void);
+bool ReadToEndOfLine(void);
 
 fpos_t InputGetPosition(void);
 void InputStartReplay(fpos_t pos);

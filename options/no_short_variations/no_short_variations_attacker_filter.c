@@ -33,9 +33,9 @@ slice_index alloc_no_short_variations_slice(void)
  * @param si identifies slice that just played the defense
  * @return true iff there is a short solution
  */
-static boolean has_short_solution(slice_index si)
+static bool has_short_solution(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

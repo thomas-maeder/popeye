@@ -24,10 +24,10 @@
  * @param side_in_check which side?
  * @return true iff side_in_check is in check according to slice si
  */
-boolean phantom_king_square_observation_tester_ply_initialiser_is_in_check(slice_index si,
+bool phantom_king_square_observation_tester_ply_initialiser_is_in_check(slice_index si,
                                                                            Side side_in_check)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -60,11 +60,11 @@ void phantom_reset_variant(circe_variant_type *variant)
   variant->on_occupied_rebirth_square_default = circe_on_occupied_rebirth_square_strict;
 }
 
-static boolean is_regular_arrival(square sq_arrival,
+static bool is_regular_arrival(square sq_arrival,
                                   numecoup start_moves_from_rebirth_square,
                                   square sq_departure)
 {
-  boolean result = false;
+  bool result = false;
   numecoup curr_regular_move;
 
   TraceFunctionEntry(__func__);

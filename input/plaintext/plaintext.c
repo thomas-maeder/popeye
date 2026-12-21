@@ -36,7 +36,7 @@ static Language detect_user_language(char *tok)
 
 void input_plaintext_iterate_problems(slice_index si)
 {
-  boolean halt = false;
+  bool halt = false;
 
   do
   {

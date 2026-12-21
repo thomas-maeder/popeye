@@ -29,9 +29,11 @@ static void checkGlobalAssumptions(void)
 
 int main(int argc, char *argv[])
 {
+  int i;
+
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%d",argc);
-  for (int i = 0; i < argc; ++i)
+  for (i = 0; i < argc; ++i)
   {
     TraceValue("%d",i);
     TraceFunctionParam("%s",argv[i]);

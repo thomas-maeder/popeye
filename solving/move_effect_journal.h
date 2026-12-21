@@ -297,7 +297,7 @@ typedef struct
         struct
         {
             PieceIdType id;
-            boolean state;
+            bool state;
         } pad;
     } u;
 #if defined(DOTRACE)

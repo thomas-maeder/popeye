@@ -14,10 +14,10 @@
  */
 void bouncer_generate_moves(vec_index_type kbeg, vec_index_type kend);
 
-boolean bouncer_check(validator_id evaluate);
+bool bouncer_check(validator_id evaluate);
 
-boolean rookbouncer_check(validator_id evaluate);
+bool rookbouncer_check(validator_id evaluate);
 
-boolean bishopbouncer_check(validator_id evaluate);
+bool bishopbouncer_check(validator_id evaluate);
 
 #endif

@@ -1,6 +1,0 @@
-# -*- Makefile -*-
-#
-SRC_CFILES = kamikaze.c
-INCLUDES = kamikaze.h
-
-include makefile.rules $(CURRPWD)depend

@@ -133,7 +133,7 @@ typedef unsigned int hash_value_type;
 static struct dht *pyhash;
 
 static byte piece_nbr[nr_piece_walks];
-static boolean one_byte_hash;
+static bool one_byte_hash;
 static unsigned int bytes_per_spec;
 static unsigned int bytes_per_piece;
 
@@ -1374,7 +1374,7 @@ static byte *SmallEncodePiece(byte *bp,
 static void ProofSmallEncodePiece(byte **bp,
                                   unsigned int row, unsigned int col,
                                   piece_walk_type p, Flags flags,
-                                  boolean *even)
+                                  bool *even)
 {
   Side const side =  TSTFLAG(flags,White) ? White : Black;
   byte encoded = (byte)p;
@@ -1447,7 +1447,7 @@ static void ProofEncode(stip_length_type min_length, stip_length_type validity_v
   memset(position, 0, nr_rows_on_board * sizeof *position);
 
   {
-    boolean even = false;
+    bool even = false;
     square a_square= square_a1;
     unsigned int row;
     for (row = 0; row<nr_rows_on_board; ++row, a_square += onerow)
@@ -1855,7 +1855,7 @@ static unsigned long hashtable_kilos;
 unsigned long allochash(unsigned long nr_kilos)
 {
 #if defined(FXF)
-  static boolean need_to_schedule_fxfTeardown = true;
+  static bool need_to_schedule_fxfTeardown = true;
   size_t const one_kilo = 1<<10;
   if (nr_kilos > (((size_t) -1)/one_kilo))
     nr_kilos = (((size_t) -1)/one_kilo);
@@ -1878,7 +1878,7 @@ unsigned long allochash(unsigned long nr_kilos)
 
 static void proof_goal_found(slice_index si, stip_structure_traversal *st)
 {
-  boolean * const result = st->param;
+  bool * const result = st->param;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -1890,9 +1890,9 @@ static void proof_goal_found(slice_index si, stip_structure_traversal *st)
   TraceFunctionResultEnd();
 }
 
-static boolean is_proofgame(slice_index si)
+static bool is_proofgame(slice_index si)
 {
-  boolean result = false;
+  bool result = false;
   stip_structure_traversal st;
 
   TraceFunctionEntry(__func__);
@@ -1919,11 +1919,11 @@ static boolean is_proofgame(slice_index si)
 /* Determine whether the hash table has been successfully allocated
  * @return true iff the hashtable has been allocated
  */
-boolean is_hashtable_allocated(void)
+bool is_hashtable_allocated(void)
 {
 #if defined(FXF)
   return !!fxfInitialised(); /* !! just in case fxfInitialised returns a nonzero value other than 1
-                                and boolean is some type that won't automatically convert it to 1. */
+                                and bool is some type that won't automatically convert it to 1. */
 #else
   return hashtable_kilos>0;
 #endif
@@ -1969,8 +1969,9 @@ static void inithash(slice_index si)
   else
   {
     byte j = 0;
+    piece_walk_type i;
 
-    for (piece_walk_type i = nr_piece_walks; i != Empty;)
+    for (i = nr_piece_walks; i != Empty;)
     {
       --i;
       if (piece_walk_may_exist[i])
@@ -2162,7 +2163,7 @@ static void spin_off_tester_help(slice_index si,
 typedef struct
 {
     slice_index previous_move_slice;
-    boolean opener_inserted;
+    bool opener_inserted;
 } insertion_state_type;
 
 /* Traverse a slice while inserting hash elements
@@ -2637,9 +2638,9 @@ static dhtElement const *find_help_elmt_solved(HashBuffer *hb)
   }
 }
 
-static boolean is_position_known_to_be_solved(HashBuffer *hb, slice_index si)
+static bool is_position_known_to_be_solved(HashBuffer *hb, slice_index si)
 {
-  boolean result;
+  bool result;
   dhtElement const *hue_solved;
 
   TraceFunctionEntry(__func__);
@@ -2711,9 +2712,9 @@ static dhtElement const *find_help_elmt_not_solved(HashBuffer *hb)
   }
 }
 
-static boolean is_position_known_not_to_be_solved(HashBuffer *hb, slice_index si)
+static bool is_position_known_not_to_be_solved(HashBuffer *hb, slice_index si)
 {
-  boolean result;
+  bool result;
   dhtElement const *hue_not_solved;
 
   TraceFunctionEntry(__func__);
@@ -2744,9 +2745,9 @@ static boolean is_position_known_not_to_be_solved(HashBuffer *hb, slice_index si
  * @return true iff we know that the current position has no solution
  *         in n half-moves
  */
-static boolean inhash_help(slice_index si)
+static bool inhash_help(slice_index si)
 {
-  boolean result;
+  bool result;
   HashBuffer *hb;
   stip_length_type const validity_value = (solve_nr_remaining-1)/2+1;
   stip_length_type const min_length = SLICE_U(si).branch.min_length;

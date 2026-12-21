@@ -34,7 +34,7 @@ void super_pawn_generate_moves(void)
   superpawn_generate_captures(dir_forward+dir_right);
 }
 
-boolean superpawn_check(validator_id evaluate)
+bool superpawn_check(validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
   SquareFlags const base = trait[nbply]==White ? WhBaseSq : BlBaseSq;
@@ -69,7 +69,7 @@ void super_berolina_pawn_generate_moves(void)
   superpawn_generate_captures(dir_forward);
 }
 
-boolean superberolinapawn_check(validator_id evaluate)
+bool superberolinapawn_check(validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
   SquareFlags const base = trait[nbply]==White ? WhBaseSq : BlBaseSq;

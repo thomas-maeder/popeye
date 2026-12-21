@@ -13,7 +13,7 @@
 #include <stdlib.h>
 
 long int BGL_values[nr_sides];
-boolean BGL_global;
+bool BGL_global;
 
 static long int BGL_move_diff_code[square_h8 - square_a1 + 1] =
 {
@@ -108,7 +108,7 @@ static long int calculate_diff(numecoup n)
   return BGL_move_diff_code[abs(sq_departure-sq_arrival)];
 }
 
-static boolean is_move_within_bounds(numecoup n)
+static bool is_move_within_bounds(numecoup n)
 {
   return calculate_diff(n)<=BGL_values[trait[nbply]];
 }
@@ -179,9 +179,9 @@ void bgl_adjuster_solve(slice_index si)
 /* Validate an observation according to BGL
  * @return true iff the observation is valid
  */
-boolean bgl_validate_observation(slice_index si)
+bool bgl_validate_observation(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

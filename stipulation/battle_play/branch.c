@@ -933,9 +933,9 @@ static void move_to_postkey(slice_index si, stip_structure_traversal *st)
  * @return true iff postkey play option is applicable (and has been
  *              applied)
  */
-static boolean battle_branch_apply_postkeyplay(slice_index root_proxy)
+static bool battle_branch_apply_postkeyplay(slice_index root_proxy)
 {
-  boolean result;
+  bool result;
   slice_index postkey_slice = no_slice;
   stip_structure_traversal st;
 

@@ -8,7 +8,7 @@
  * @param si identifies the binary slice
  * @param condition if true, solve next2, otherwise next1
  */
-void binary_solve_if_then_else(slice_index si, boolean condition)
+void binary_solve_if_then_else(slice_index si, bool condition)
 {
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

@@ -28,17 +28,17 @@ void argentinian_rider_generate_moves(vec_index_type kbeg, vec_index_type kend)
   }
 }
 
-boolean senora_check(validator_id evaluate)
+bool senora_check(validator_id evaluate)
 {
   return riders_check(vec_queen_start,vec_queen_end, evaluate);
 }
 
-boolean faro_check(validator_id evaluate)
+bool faro_check(validator_id evaluate)
 {
   return riders_check(vec_rook_start,vec_rook_end, evaluate);
 }
 
-boolean loco_check(validator_id evaluate)
+bool loco_check(validator_id evaluate)
 {
   return riders_check(vec_bishop_start,vec_bishop_end, evaluate);
 }

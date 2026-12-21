@@ -74,7 +74,7 @@ extern char const *dhtValueTypeToString[dhtValueTypeCnt];
 
 typedef union {
 #if 0
-// HACK: This is meant to be completely generic, but Popeye doesn't require such genericity.
+/* HACK: This is meant to be completely generic, but Popeye doesn't require such genericity. */
 #    ifdef __cplusplus
 #        if __cplusplus >= 201103L
     ::std::uintmax_t unsigned_integer;
@@ -120,7 +120,7 @@ typedef union {
 #    if defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 199901L)
     _Bool boolean;
 #    else
-    int boolean; // What else?
+    int boolean; /* What else? */
 #    endif
 #endif
     const volatile void * object_pointer;
@@ -137,7 +137,7 @@ typedef unsigned long dhtHashValue;
 typedef struct {
 	dhtHashValue	(*Hash)(dhtKey);
 	int				(*Equal)(dhtKey, dhtKey);
-	int				(*Dup)(dhtValue, dhtValue *); // should return 0 on success (and store the copied value at the second argument) and nonzero on error
+	int				(*Dup)(dhtValue, dhtValue *); /* should return 0 on success (and store the copied value at the second argument) and nonzero on error */
 	void			(*Free)(dhtValue);
 	void			(*Dump)(dhtValue, FILE *);
 } dhtValueProcedures;

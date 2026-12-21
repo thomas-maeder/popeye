@@ -669,11 +669,11 @@ unsigned int intelligent_count_moves_to_white_promotion(square from_square)
  * @param to_square to be reached by the promotee
  * @return true iff to_square is theoretically reachable
  */
-boolean intelligent_can_promoted_white_pawn_theoretically_move_to(unsigned int index,
+bool intelligent_can_promoted_white_pawn_theoretically_move_to(unsigned int index,
                                                                   square to_square)
 {
   unsigned int min_nr_moves_by_p = moves_to_white_prom[index];
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",index);
@@ -696,10 +696,10 @@ boolean intelligent_can_promoted_white_pawn_theoretically_move_to(unsigned int i
  * @param to_square to be reached by the promotee
  * @return true iff to_square is theoretically reachable
  */
-boolean intelligent_can_promoted_black_pawn_theoretically_move_to(unsigned int index,
+bool intelligent_can_promoted_black_pawn_theoretically_move_to(unsigned int index,
                                                                   square to_square)
 {
-  boolean result;
+  bool result;
   square const placed_from = black[index].diagram_square;
   unsigned int min_nr_moves_by_p = placed_from/onerow - nr_of_slack_rows_below_board;
 
@@ -790,10 +790,10 @@ void intelligent_unreserve(void)
  * @param nr_flights length of flights
  * @return true if masses have been reserved
  */
-boolean intelligent_reserve_black_masses_for_blocks(square const flights[],
+bool intelligent_reserve_black_masses_for_blocks(square const flights[],
                                                     unsigned int nr_flights)
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",nr_flights);
@@ -870,11 +870,11 @@ unsigned int intelligent_get_nr_remaining_moves(Side side)
  * @param usage of the reserved masses
  * @return true iff nr_of_masses are available
  */
-boolean intelligent_reserve_masses(Side side,
+bool intelligent_reserve_masses(Side side,
                                    unsigned int nr_of_masses,
                                    piece_usage usage)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceEnumerator(Side,side);
@@ -902,9 +902,9 @@ boolean intelligent_reserve_masses(Side side,
 /* Test whether a white pinner is available
  * @return true iff a white pinner is available
  */
-boolean intelligent_reserve_pinner(void)
+bool intelligent_reserve_pinner(void)
 {
-  boolean result;
+  bool result;
   unsigned int nr_pinners = reserve[curr_reserve].nr_unused_masses[White];
 
   TraceFunctionEntry(__func__);
@@ -937,10 +937,10 @@ boolean intelligent_reserve_pinner(void)
  * @param to_square to
  * @return true iff the move sequence is still possible
  */
-boolean intelligent_reserve_black_pawn_moves_from_to_no_promotion(square from_square,
+bool intelligent_reserve_black_pawn_moves_from_to_no_promotion(square from_square,
                                                                   square to_square)
 {
-  boolean result;
+  bool result;
   unsigned int nr_of_moves;
   unsigned int const diffcol = (unsigned int)abs(from_square%onerow - to_square%onerow);
   unsigned int nr_capturable_white_masses = reserve[curr_reserve].nr_unused_masses[White];
@@ -982,10 +982,10 @@ boolean intelligent_reserve_black_pawn_moves_from_to_no_promotion(square from_sq
  * @param to_square to
  * @return true iff the move sequence is still possible
  */
-boolean intelligent_reserve_white_pawn_moves_from_to_no_promotion(square from_square,
+bool intelligent_reserve_white_pawn_moves_from_to_no_promotion(square from_square,
                                                                   square to_square)
 {
-  boolean result;
+  bool result;
   unsigned int nr_of_moves;
   unsigned int const diffcol = (unsigned int)abs(from_square%onerow - to_square%onerow);
 
@@ -1024,11 +1024,11 @@ boolean intelligent_reserve_white_pawn_moves_from_to_no_promotion(square from_sq
  * @param to_square to
  * @return true iff the move sequence is still possible
  */
-boolean intelligent_reserve_white_officer_moves_from_to_checking(square from_square,
+bool intelligent_reserve_white_officer_moves_from_to_checking(square from_square,
                                                                  piece_walk_type checker_type,
                                                                  square to_square)
 {
-  boolean result;
+  bool result;
   unsigned int nr_of_moves;
 
   TraceFunctionEntry(__func__);
@@ -1067,10 +1067,10 @@ boolean intelligent_reserve_white_officer_moves_from_to_checking(square from_squ
  * @param to_square to
  * @return true iff the move sequence is still possible
  */
-boolean intelligent_reserve_white_pawn_moves_from_to_checking(square from_square,
+bool intelligent_reserve_white_pawn_moves_from_to_checking(square from_square,
                                                               square to_square)
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceSquare(from_square);
@@ -1104,10 +1104,10 @@ boolean intelligent_reserve_white_pawn_moves_from_to_checking(square from_square
   return result;
 }
 
-static boolean reserve_promoting_black_pawn_moves_from_to(unsigned int min_nr_of_moves,
+static bool reserve_promoting_black_pawn_moves_from_to(unsigned int min_nr_of_moves,
                                                           unsigned int min_diffcol)
 {
-  boolean result;
+  bool result;
   unsigned int nr_capturable_masses = reserve[curr_reserve].nr_unused_masses[White];
 
   TraceFunctionEntry(__func__);
@@ -1139,10 +1139,10 @@ static boolean reserve_promoting_black_pawn_moves_from_to(unsigned int min_nr_of
   return result;
 }
 
-static boolean reserve_promoting_white_pawn_moves_from_to(unsigned int min_nr_of_moves,
+static bool reserve_promoting_white_pawn_moves_from_to(unsigned int min_nr_of_moves,
                                                           unsigned int min_diffcol)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",min_nr_of_moves);
@@ -1177,11 +1177,11 @@ static boolean reserve_promoting_white_pawn_moves_from_to(unsigned int min_nr_of
  * @param to_square to
  * @return true iff the move sequence is still possible
  */
-boolean intelligent_reserve_promoting_white_pawn_moves_from_to(square from_square,
+bool intelligent_reserve_promoting_white_pawn_moves_from_to(square from_square,
                                                                piece_walk_type promotee_type,
                                                                square to_square)
 {
-  boolean result;
+  bool result;
   unsigned int min_nr_of_moves = maxply+1;
   unsigned int min_diffcol = nr_files_on_board;
   square prom_square;
@@ -1223,11 +1223,11 @@ boolean intelligent_reserve_promoting_white_pawn_moves_from_to(square from_squar
  * @param to_square to
  * @return true iff the move sequence is still possible
  */
-boolean intelligent_reserve_promoting_black_pawn_moves_from_to(square from_square,
+bool intelligent_reserve_promoting_black_pawn_moves_from_to(square from_square,
                                                                piece_walk_type promotee_type,
                                                                square to_square)
 {
-  boolean result;
+  bool result;
   unsigned int min_nr_of_moves = maxply+1;
   unsigned int min_diffcol = nr_files_on_board;
   square prom_square;
@@ -1262,9 +1262,9 @@ boolean intelligent_reserve_promoting_black_pawn_moves_from_to(square from_squar
   return result;
 }
 
-static boolean reserve_king_moves_from_to(Side side, unsigned int nr_of_moves)
+static bool reserve_king_moves_from_to(Side side, unsigned int nr_of_moves)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceEnumerator(Side,side);
@@ -1295,10 +1295,10 @@ static boolean reserve_king_moves_from_to(Side side, unsigned int nr_of_moves)
  * @param to_square to
  * @return true iff the move sequence is still possible
  */
-boolean intelligent_reserve_white_king_moves_from_to(square from_square,
+bool intelligent_reserve_white_king_moves_from_to(square from_square,
                                                      square to_square)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceSquare(from_square);
@@ -1318,10 +1318,10 @@ boolean intelligent_reserve_white_king_moves_from_to(square from_square,
  * @param to_square to
  * @return true iff the move sequence is still possible
  */
-boolean intelligent_reserve_black_king_moves_from_to(square from_square,
+bool intelligent_reserve_black_king_moves_from_to(square from_square,
                                                      square to_square)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceSquare(from_square);
@@ -1344,12 +1344,12 @@ boolean intelligent_reserve_black_king_moves_from_to(square from_square,
  * @param to_square destination square of the double checking move
  * @return true iff the move sequence is still possible
  */
-boolean intelligent_reserve_front_check_by_officer(square from_square,
+bool intelligent_reserve_front_check_by_officer(square from_square,
                                                    square via,
                                                    piece_walk_type checker_type,
                                                    square to_square)
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceSquare(from_square);
@@ -1388,12 +1388,12 @@ boolean intelligent_reserve_front_check_by_officer(square from_square,
  * @param to_square destination square of the double checking move
  * @return true iff the move sequence is still possible
  */
-boolean intelligent_reserve_officer_moves_from_to(Side side,
+bool intelligent_reserve_officer_moves_from_to(Side side,
                                                   square from_square,
                                                   piece_walk_type officer_type,
                                                   square to_square)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceSquare(from_square);
@@ -1431,11 +1431,11 @@ boolean intelligent_reserve_officer_moves_from_to(Side side,
  * @param to_square destination square of the double checking move
  * @return true iff the move sequence is still possible
  */
-boolean intelligent_reserve_front_check_by_pawn_with_capture(square from_square,
+bool intelligent_reserve_front_check_by_pawn_with_capture(square from_square,
                                                              square via,
                                                              square to_square)
 {
-  boolean result = false;
+  bool result = false;
   unsigned int const diffcol = (unsigned int)abs(from_square%onerow - via%onerow);
 
   TraceFunctionEntry(__func__);
@@ -1480,10 +1480,10 @@ boolean intelligent_reserve_front_check_by_pawn_with_capture(square from_square,
  * @param via departure square of the double checking move
  * @return true iff the move sequence is still possible
  */
-boolean intelligent_reserve_front_check_by_pawn_without_capture(square from_square,
+bool intelligent_reserve_front_check_by_pawn_without_capture(square from_square,
                                                                 square via)
 {
-  boolean result = false;
+  bool result = false;
   unsigned int const diffcol = (unsigned int)abs(from_square%onerow - via%onerow);
 
   TraceFunctionEntry(__func__);
@@ -1521,11 +1521,11 @@ boolean intelligent_reserve_front_check_by_pawn_without_capture(square from_squa
  * @param via departure square of mating move
  * @return true iff the move sequence is still possible
  */
-boolean intelligent_reserve_front_check_by_promotee(square from_square,
+bool intelligent_reserve_front_check_by_promotee(square from_square,
                                                     piece_walk_type promotee_type,
                                                     square via)
 {
-  boolean result;
+  bool result;
   unsigned int min_nr_of_moves = maxply+1;
   unsigned int min_diffcol = nr_files_on_board;
   square prom_square;
@@ -1568,10 +1568,10 @@ boolean intelligent_reserve_front_check_by_promotee(square from_square,
  * @param to_square destination square of the double checking move
  * @return true iff the move sequence is still possible
  */
-boolean intelligent_reserve_double_check_by_enpassant_capture(square from_square,
+bool intelligent_reserve_double_check_by_enpassant_capture(square from_square,
                                                               square via)
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceSquare(from_square);

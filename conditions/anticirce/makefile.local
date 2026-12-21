@@ -1,6 +1,0 @@
-# -*- Makefile -*-
-#
-SRC_CFILES = anticirce.c cheylan.c magic_square.c clone.c couscous.c
-INCLUDES = anticirce.h cheylan.h magic_square.h clone.h couscous.h
-
-include makefile.rules $(CURRPWD)depend

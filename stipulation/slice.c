@@ -124,7 +124,7 @@ static void init_one_highest_structural_type(slice_type const slice_types[],
 static void init_highest_structural_type(void)
 {
   /* no Trace instrumentation here - this is used by the Trace machinery! */
-  static boolean initialised = false;
+  static bool initialised = false;
 
   if (!initialised)
   {

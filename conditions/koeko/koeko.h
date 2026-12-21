@@ -6,7 +6,7 @@
 
 /* This module implements the condition Koeko */
 
-typedef boolean (*nocontactfunc_t)(square);
+typedef bool (*nocontactfunc_t)(square);
 
 extern nocontactfunc_t koeko_nocontact;
 
@@ -30,15 +30,15 @@ void koeko_legality_tester_solve(slice_index si);
  */
 void koeko_initialise_solving(slice_index si);
 
-boolean nokingcontact(square ia);
-boolean nowazircontact(square ia);
-boolean noferscontact(square ia);
-boolean noknightcontact(square ia);
-boolean nocamelcontact(square ia);
-boolean noalfilcontact(square ia);
-boolean nozebracontact(square ia);
-boolean nodabbabacontact(square ia);
-boolean nogiraffecontact(square ia);
-boolean noantelopecontact(square ia);
+bool nokingcontact(square ia);
+bool nowazircontact(square ia);
+bool noferscontact(square ia);
+bool noknightcontact(square ia);
+bool nocamelcontact(square ia);
+bool noalfilcontact(square ia);
+bool nozebracontact(square ia);
+bool nodabbabacontact(square ia);
+bool nogiraffecontact(square ia);
+bool noantelopecontact(square ia);
 
 #endif

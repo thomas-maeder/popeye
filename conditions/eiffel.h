@@ -12,12 +12,12 @@
  * @param pos position of the piece
  * @return true iff the piece occupying square pos is observed by the opponent
  */
-boolean eiffel_is_piece_observed(square pos);
+bool eiffel_is_piece_observed(square pos);
 
 /* Validate an observater according to Eiffel Chess
  * @return true iff the observation is valid
  */
-boolean eiffel_validate_observer(slice_index si);
+bool eiffel_validate_observer(slice_index si);
 
 /* Generate moves for a single piece
  * @param identifies generator slice

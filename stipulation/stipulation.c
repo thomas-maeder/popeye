@@ -29,11 +29,11 @@
 
 Slice slices[max_nr_slices];
 
-static boolean are_pieceids_required;
+static bool are_pieceids_required;
 
 /* Keep track of allocated slice indices
  */
-static boolean is_slice_index_allocated[max_nr_slices + 1]; /* one extra so alloc_slice doesn't have to
+static bool is_slice_index_allocated[max_nr_slices + 1]; /* one extra so alloc_slice doesn't have to
                                                                check for the upper limit at every iteration */
 /* Make sure that there are now allocated slices that are not
  * reachable
@@ -300,7 +300,7 @@ void solving_insert_root_slices(slice_index si)
 typedef struct
 {
   Goal unique_goal;
-  boolean is_unique;
+  bool is_unique;
 } find_unique_goal_state;
 
 static void find_unique_goal_goal(slice_index si,
@@ -352,9 +352,9 @@ Goal find_unique_goal(slice_index si)
   return result.unique_goal;
 }
 
-static boolean copy_and_remember(slice_index si, stip_deep_copies_type *copies)
+static bool copy_and_remember(slice_index si, stip_deep_copies_type *copies)
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -635,9 +635,9 @@ static void insert_set_play(slice_index si, slice_index setplay_slice)
  * @param si identifies the root from which to apply set play
  * @return true iff set play could be added
  */
-boolean solving_apply_setplay(slice_index si)
+bool solving_apply_setplay(slice_index si)
 {
-  boolean result;
+  bool result;
   spin_off_state_type state;
   stip_structure_traversal st;
 
@@ -677,7 +677,7 @@ boolean solving_apply_setplay(slice_index si)
 typedef struct
 {
     goal_type const goal_type;
-    boolean result;
+    bool result;
 } goal_search;
 
 static void ends_in_goal(slice_index si, stip_structure_traversal *st)
@@ -700,7 +700,7 @@ static void ends_in_goal(slice_index si, stip_structure_traversal *st)
  * @param goal identifies the goal
  * @return true iff one of the goals of the stipulation is goal
  */
-boolean stip_ends_in(slice_index si, goal_type goal)
+bool stip_ends_in(slice_index si, goal_type goal)
 {
   goal_search search = { goal, false };
   stip_structure_traversal st;
@@ -928,7 +928,7 @@ void solving_impose_starter_nested(slice_index si,
 
 /* Are piece ids required for solving the current stipulation?
  */
-boolean stipulation_are_pieceids_required(void)
+bool stipulation_are_pieceids_required(void)
 {
   return are_pieceids_required;
 }

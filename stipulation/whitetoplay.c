@@ -46,10 +46,10 @@ static meaning_of_whitetoplay detect_meaning_of_whitetoplay(slice_index si)
 /* Apply the option White to play
  * @return true iff the option is applicable (and was applied)
  */
-static boolean apply_whitetoplay(slice_index proxy)
+static bool apply_whitetoplay(slice_index proxy)
 {
   slice_index next = SLICE_NEXT1(proxy);
-  boolean result = false;
+  bool result = false;
   meaning_of_whitetoplay meaning;
 
   TraceFunctionEntry(__func__);

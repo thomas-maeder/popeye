@@ -1,12 +1,11 @@
-## Popeye
+# Popeye
 
 Popeye is a free open-source cross-platform program for testing chess problems.
 
 It can be used for orthodox problems, but also supports a great deal of fairy
 chess elements (piece types, conditions and stipulations).
 
-Thanks to its "intelligent mode", Popeye is very fast at testing (almost) orthodox
-help and series (stale)mate problems.
+Thanks to its "intelligent mode", Popeye is very fast at testing (almost) orthodox help and series (stale)mate problems.
 
 
 ## A bit of history
@@ -15,14 +14,31 @@ Popeye was started in the 1980s by Philippe Schnoebelen in some Pascal dialect.
 It was later converted into C by Norbert Geissler.
 Development of most features has been done in C.
 
-
 ## Portability
 
-Popeye can be easily compiled using make and e.g. gcc for Linux and other Unix-oid
-operating systems. Depending on the availability of cross-compilers, executables for
-Windows and MacOS are provided for released versions.
+Popeye can be compiled with any reasonably standard C compiler, such as gcc or
+clang, on Linux and other Unix-like operating systems. Depending on the
+availability of cross-compilers, executables for Windows and MacOS are provided
+for released versions.
 
-Popeye is known to have been compiled for other platforms, e.g. Android or WebAssembly.
+Popeye can be compiled for other platforms, e.g. Android or WebAssembly.
+
+
+## Building from source
+
+Popeye uses the GNU autotools. From the top level of the source tree, run:
+
+```
+./configure
+make
+```
+to build the Popeye executable, and optionally
+```
+make install
+```
+to install it. By default this installs the executable in `/usr/local/bin`; use `./configure --prefix=...` to choose a different location.
+
+For more information, please see [Building Popeye](BUILDING.md)
 
 
 ## Companions

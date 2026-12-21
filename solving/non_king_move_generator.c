@@ -29,7 +29,7 @@ slice_index alloc_non_king_move_generator_slice(void)
   return result;
 }
 
-static boolean advance_departure_square(square const **next_square_to_try)
+static bool advance_departure_square(square const **next_square_to_try)
 {
   while (true)
   {

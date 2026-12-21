@@ -41,7 +41,7 @@ void disable_castling_rights(move_effect_reason_type reason,
  * @param side_in_check which side?
  * @return true iff side_in_check is in check according to slice si
  */
-boolean suspend_castling_is_in_check(slice_index si, Side side_observed);
+bool suspend_castling_is_in_check(slice_index si, Side side_observed);
 
 /* Try to solve in solve_nr_remaining half-moves.
  * @param si slice index
@@ -126,6 +126,6 @@ void solving_insert_mutual_castling_rights_adjusters(slice_index si);
 
 void generate_castling(void);
 
-boolean castling_is_intermediate_king_move_legal(Side side, square to);
+bool castling_is_intermediate_king_move_legal(Side side, square to);
 
 #endif

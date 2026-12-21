@@ -24,7 +24,7 @@ extern unsigned int en_passant_nr_retro_squares;
 /* Determine whether the retro information concernng en passant is consistent
  * @return true iff the informatoin is consistent
  */
-boolean en_passant_are_retro_squares_consistent(void);
+bool en_passant_are_retro_squares_consistent(void);
 
 /* Try to solve in solve_nr_remaining half-moves.
  * @param si slice index
@@ -75,14 +75,14 @@ void move_effect_journal_do_remember_ep(square s);
  * @param ply the ply
  * @return true iff a multi step move was played in ply ply
  */
-boolean en_passant_was_multistep_played(ply ply);
+bool en_passant_was_multistep_played(ply ply);
 
 /* Is an en passant capture possible to a specific square?
  * @param side for which side
  * @param s the square
  * @return true iff an en passant capture to s is currently possible
  */
-boolean en_passant_is_capture_possible_to(Side side, square s);
+bool en_passant_is_capture_possible_to(Side side, square s);
 
 /* Find the en passant capturee of the current ply. Only meaningful if an en
  * passant capture is actually possible, which isn't tested here.
@@ -98,7 +98,7 @@ square en_passant_find_capturee(void);
  * @param evaluate address of evaluater function
  * @return true iff side trait[nbply] gives check by ep. capture to sq_arrival
  */
-typedef boolean (*en_passant_check_tester_type)(square sq_departure,
+typedef bool (*en_passant_check_tester_type)(square sq_departure,
                                                 square sq_crossed,
                                                 validator_id evaluate);
 
@@ -108,7 +108,7 @@ typedef boolean (*en_passant_check_tester_type)(square sq_departure,
  * @param evaluate address of evaluater function
  * @return true if side trait[nbply] gives check by ep. capture
  */
-boolean en_passant_test_check(numvec dir_capture,
+bool en_passant_test_check(numvec dir_capture,
                               en_passant_check_tester_type tester,
                               validator_id evaluate);
 
@@ -124,7 +124,7 @@ square en_passant_find_potential(square sq_multistep_departure);
  * @return true iff a generated move with capture square sq_capture is an
  *         en passant capture
  */
-boolean en_passant_is_ep_capture(square sq_capture);
+bool en_passant_is_ep_capture(square sq_capture);
 
 void move_effect_journal_undo_remember_ep(move_effect_journal_entry_type const *entry);
 void move_effect_journal_redo_remember_ep(move_effect_journal_entry_type const *entry);

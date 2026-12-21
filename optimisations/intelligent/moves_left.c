@@ -100,7 +100,7 @@ static void delegate(slice_index si)
 
 typedef struct
 {
-    boolean is_mated[nr_sides];
+    bool is_mated[nr_sides];
     goal_type goal;
 } mated_side_state_type;
 

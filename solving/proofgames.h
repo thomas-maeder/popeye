@@ -13,7 +13,7 @@
 #include "position/position.h"
 #include "solving/move_effect_journal.h"
 
-extern boolean change_moving_piece;
+extern bool change_moving_piece;
 
 extern position proofgames_start_position;
 extern position proofgames_target_position;
@@ -27,7 +27,7 @@ void ProofRestoreStartPosition(void);
  * @return true iff the current position is equal to the target
  *              position
  */
-boolean ProofIdentical(void);
+bool ProofIdentical(void);
 
 void proof_initialise_start_position(slice_index si);
 
@@ -73,6 +73,6 @@ void input_instrument_proof(slice_index start);
  * @param start entry into input branch
  * @return true iff input branch has already been instrumend
  */
-boolean input_is_instrumented_with_proof(slice_index start);
+bool input_is_instrumented_with_proof(slice_index start);
 
 #endif

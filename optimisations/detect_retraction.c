@@ -14,8 +14,8 @@
 
 typedef struct
 {
-    boolean does_retract_refute;
-    boolean can_priorise;
+    bool does_retract_refute;
+    bool can_priorise;
 } instrumentation_state;
 
 static void optimise_move(slice_index si, stip_structure_traversal *st)
@@ -64,8 +64,8 @@ static void enter_branch(slice_index si, stip_structure_traversal *st)
   else
   {
     instrumentation_state * const state = st->param;
-    boolean const save_exact = state->does_retract_refute;
-    boolean const save_can_priorise = state->can_priorise;
+    bool const save_exact = state->does_retract_refute;
+    bool const save_can_priorise = state->can_priorise;
 
     state->does_retract_refute = true;
     state->can_priorise = true;
@@ -151,14 +151,14 @@ void solving_optimise_by_detecting_retracted_moves(slice_index si)
   TraceFunctionResultEnd();
 }
 
-static boolean is_retractable_effect(move_effect_type type)
+static bool is_retractable_effect(move_effect_type type)
 {
   return type==move_effect_imitator_movement || type==move_effect_king_square_movement;
 }
 
-static boolean retracting_opponent_move(void)
+static bool retracting_opponent_move(void)
 {
-  boolean result = false;
+  bool result = false;
   ply const parent = parent_ply[nbply];
 
   TraceFunctionEntry(__func__);
@@ -225,9 +225,9 @@ void detect_move_retracted_solve(slice_index si)
   TraceFunctionResultEnd();
 }
 
-static boolean is_previous_move_retractable(void)
+static bool is_previous_move_retractable(void)
 {
-  boolean result = false;
+  bool result = false;
   ply const parent = parent_ply[nbply];
 
   move_effect_journal_index_type const parent_base = move_effect_journal_base[parent];

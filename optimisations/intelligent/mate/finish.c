@@ -54,9 +54,9 @@ static void place_any_black_piece_on(slice_index si, square placed_on)
 /* Is there a redundant white piece in the curren position?
  * @return true iff there is a redundant piece
  */
-static boolean exists_redundant_white_piece(slice_index si)
+static bool exists_redundant_white_piece(slice_index si)
 {
-  boolean result = false;
+  bool result = false;
   square const *bnp;
   castling_rights_type const save_castling_flag = being_solved.castling_rights;
   unsigned int const save_ep = en_passant_top[nbply-1];

@@ -24,7 +24,7 @@ void marscirce_reset_variant(circe_variant_type *variant);
 /* Control a Mars Circe variant for meaningfulness
  * @param variant address of the variant
  */
-boolean marscirce_is_variant_consistent(circe_variant_type const *variant);
+bool marscirce_is_variant_consistent(circe_variant_type const *variant);
 
 /* Generate moves for a piece with a specific walk from a specific departure
  * square.
@@ -96,7 +96,7 @@ void marscirce_move_to_rebirth_square_solve(slice_index si);
  * been reborn
  * @param si identifies the validator slice
  */
-boolean mars_enforce_observer(slice_index si);
+bool mars_enforce_observer(slice_index si);
 
 /* Determine whether a side observes a specific square
  * @param side_observing the side

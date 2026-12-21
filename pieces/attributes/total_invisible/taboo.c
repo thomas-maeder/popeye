@@ -13,9 +13,9 @@
 
 static unsigned int nr_taboos_for_current_move_in_ply[maxply+1][nr_sides][maxsquare+1];
 
-static boolean is_move_by_invisible(square from, Side side, ply ply)
+static bool is_move_by_invisible(square from, Side side, ply ply)
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceSquare(from);
@@ -55,9 +55,9 @@ static boolean is_move_by_invisible(square from, Side side, ply ply)
  * @param side the side
  * @return true iff a taboo will be violated
  */
-boolean was_taboo(square s, Side side, ply startply)
+bool was_taboo(square s, Side side, ply startply)
 {
-  boolean result = false;
+  bool result = false;
   ply ply;
 
   TraceFunctionEntry(__func__);
@@ -95,9 +95,9 @@ boolean was_taboo(square s, Side side, ply startply)
  * @param side the side
  * @return true iff a taboo will be violated
  */
-boolean was_taboo_forever(square s, Side side)
+bool was_taboo_forever(square s, Side side)
 {
-  boolean result = false;
+  bool result = false;
   ply ply;
 
   TraceFunctionEntry(__func__);
@@ -125,13 +125,13 @@ boolean was_taboo_forever(square s, Side side)
   return result;
 }
 
-static boolean is_taboo_candidate_captured(ply ply, square s)
+static bool is_taboo_candidate_captured(ply ply, square s)
 {
   move_effect_journal_index_type const effects_base = move_effect_journal_base[ply];
   move_effect_journal_index_type const capture = effects_base+move_effect_journal_index_offset_capture;
   move_effect_journal_index_type const movement = effects_base+move_effect_journal_index_offset_movement;
   square const sq_arrival = move_effect_journal[movement].u.piece_movement.to;
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceValue("%u",ply);
@@ -161,9 +161,9 @@ static boolean is_taboo_candidate_captured(ply ply, square s)
  * @param side the side
  * @return true iff a taboo will be violated
  */
-boolean will_be_taboo(square s, Side side, ply ply)
+bool will_be_taboo(square s, Side side, ply ply)
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceSquare(s);
@@ -222,9 +222,9 @@ boolean will_be_taboo(square s, Side side, ply ply)
  * @param side the side
  * @return true iff a taboo will be violated
  */
-boolean is_taboo(square s, Side side, ply startply)
+bool is_taboo(square s, Side side, ply startply)
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceSquare(s);
@@ -243,7 +243,7 @@ boolean is_taboo(square s, Side side, ply startply)
 static void adjust_taboo(square s, int delta, ply ply, Side side)
 {
   assert(delta>0 || nr_taboos_for_current_move_in_ply[ply][side][s]>0);
-  // TODO does this overflow work on all implementations?
+  /* TODO does this overflow work on all implementations? */
   assert(abs(delta)==1);
   assert(nr_taboos_for_current_move_in_ply[ply][side][s]>0 || delta>0);
   nr_taboos_for_current_move_in_ply[ply][side][s] += (unsigned int)delta;
@@ -682,9 +682,9 @@ square find_taboo_violation(void)
   return result;
 }
 
-boolean is_taboo_violation_acceptable(square first_taboo_violation)
+bool is_taboo_violation_acceptable(square first_taboo_violation)
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceSquare(first_taboo_violation);
@@ -709,11 +709,11 @@ boolean is_taboo_violation_acceptable(square first_taboo_violation)
        * 2. advers(s) made a random move that might have accidentally captured on sq but didn't
        * 3. Side s moves to sq and is blocked by 1
        */
-      // TODO is item 2 relevant for this case? do we miss it even if there is
-      // no such random move? I.e. should we tigthen the if()?
+      /* TODO is item 2 relevant for this case? do we miss it even if there is
+      // no such random move? I.e. should we tigthen the if()? */
     {
-//      if (move_generation_stack[CURRMOVE_OF_PLY(nbply-1)].departure==move_by_invisible
-//          && move_generation_stack[CURRMOVE_OF_PLY(nbply-1)].arrival==move_by_invisible)
+/*      if (move_generation_stack[CURRMOVE_OF_PLY(nbply-1)].departure==move_by_invisible
+//          && move_generation_stack[CURRMOVE_OF_PLY(nbply-1)].arrival==move_by_invisible) */
       record_decision_outcome("%s","move is blocked by interceptor");
       REPORT_DEADEND;
       result = true;
@@ -729,8 +729,8 @@ boolean is_taboo_violation_acceptable(square first_taboo_violation)
        * 3. s made a random move that could have left sq but didn't
        * 4. the current move is intercepted on sq
        */
-      // TODO is item 3 relevant for this case? do we miss it even if there is
-      // no such random move? I.e. should we tighten the if()?
+      /* TODO is item 3 relevant for this case? do we miss it even if there is
+      // no such random move? I.e. should we tighten the if()? */
     {
       record_decision_outcome("%s","move is intercepted by interceptor");
       REPORT_DEADEND;
@@ -765,8 +765,8 @@ boolean is_taboo_violation_acceptable(square first_taboo_violation)
        * 3. s made a random move that could have left sq but didn't
        * 4. the current pawn move is blocked on sq
        */
-      // TODO is item 3 relevant for this case? do we miss it even if there is
-      // no such random move? I.e. should we tigthen the if()?
+      /* TODO is item 3 relevant for this case? do we miss it even if there is
+      // no such random move? I.e. should we tigthen the if()? */
     {
       record_decision_outcome("%s","pawn move is blocked by invisible piece");
       REPORT_DEADEND;

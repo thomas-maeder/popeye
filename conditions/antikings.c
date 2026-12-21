@@ -7,7 +7,7 @@
  * @param side_in_check which side?
  * @return true iff side_in_check is in check according to slice si
  */
-boolean antikings_check_tester_is_in_check(slice_index si, Side side_in_check)
+bool antikings_check_tester_is_in_check(slice_index si, Side side_in_check)
 {
   return !pipe_is_in_check_recursive_delegate(si,side_in_check);
 }

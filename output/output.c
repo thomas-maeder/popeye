@@ -12,9 +12,9 @@
  * @param goal goal written by goal writer
  * @return true iff the check writer should be replaced by the goal writer
  */
-boolean output_goal_preempts_check(goal_type goal)
+bool output_goal_preempts_check(goal_type goal)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",goal);
@@ -68,7 +68,7 @@ slice_index alloc_output_mode_selector(output_mode mode)
 typedef struct
 {
     twinning_event_type event;
-    boolean continued;
+    bool continued;
 } notification_struct;
 
 static void notify_medium(slice_index si, stip_structure_traversal *st)
@@ -97,7 +97,7 @@ static void notify_medium(slice_index si, stip_structure_traversal *st)
  */
 void output_notify_twinning(slice_index si,
                             twinning_event_type event,
-                            boolean continued)
+                            bool continued)
 {
   stip_structure_traversal st;
   notification_struct e = { event, continued };

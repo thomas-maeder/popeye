@@ -9,7 +9,7 @@
 #include "solving/observation.h"
 
 extern piece_walk_type transmuting_kings_potential_transmutations[nr_piece_walks];
-extern boolean transmuting_kings_testing_transmutation[nr_sides];
+extern bool transmuting_kings_testing_transmutation[nr_sides];
 
 /* Initialise the sequence of king transmuters
  */
@@ -20,12 +20,12 @@ void transmuting_kings_init_transmuters_sequence(void);
  * @return true iff the king is transmuting (which doesn't necessarily mean that
  *              any moves were generated!)
  */
-boolean generate_moves_of_transmuting_king(slice_index si);
+bool generate_moves_of_transmuting_king(slice_index si);
 
 /* Determine whether the moving side's king is transmuting as a specific walk
  * @param p the piece
  */
-boolean transmuting_kings_is_king_transmuting_as(piece_walk_type walk);
+bool transmuting_kings_is_king_transmuting_as(piece_walk_type walk);
 
 /* Generate moves for a single piece
  * @param identifies generator slice
@@ -62,6 +62,6 @@ void transmuting_king_detect_non_transmutation(slice_index si);
 /* Make sure to behave correctly while detecting observations by
  * transmuting kings
  */
-boolean transmuting_kings_enforce_observer_walk(slice_index si);
+bool transmuting_kings_enforce_observer_walk(slice_index si);
 
 #endif

@@ -10,9 +10,9 @@
  * @param p type of piece
  * @return true iff pieces of type p can be magic
  */
-boolean magic_is_piece_supported(piece_walk_type p);
+bool magic_is_piece_supported(piece_walk_type p);
 
-boolean magic_enforce_observer(slice_index si);
+bool magic_enforce_observer(slice_index si);
 
 /* Try to solve in solve_nr_remaining half-moves.
  * @param si slice index

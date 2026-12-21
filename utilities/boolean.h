@@ -1,32 +1,42 @@
 #if !defined(UTILITIES_BOOLEAN_H)
 #define UTILITIES_BOOLEAN_H
 
-#if defined(_WIN32) || defined(__CYGWIN__)
+#if defined(__cplusplus)
 
-/* avoid clash with type boolean defined in: */
-#include <wtypes.h>
-
-enum
-{
-  false,
-  true
-};
-
-#elif defined(__cplusplus) || (defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 199901L))
-
-#if !defined(__cplusplus)
-#include <stdbool.h>
-#endif
-
-typedef bool boolean;
+/* use the C++ type bool */
 
 #else
+
+#if defined(__STDC_VERSION__)
+
+#if __STDC_VERSION__ >= 199901L
+
+/* use the C type bool */
+#include <stdbool.h>
+
+#else
+
+/* assume C pre-99 */
 
 typedef enum
 {
   false,
   true
-} boolean;
+} bool;
+
+#endif
+
+#else
+
+/* assume C90 or older */
+
+typedef enum
+{
+  false,
+  true
+} bool;
+
+#endif
 
 #endif
 

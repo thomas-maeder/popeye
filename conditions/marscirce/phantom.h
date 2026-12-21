@@ -27,7 +27,7 @@ void phantom_avoid_duplicate_moves(slice_index si);
  * @param side_in_check which side?
  * @return true iff side_in_check is in check according to slice si
  */
-boolean phantom_king_square_observation_tester_ply_initialiser_is_in_check(slice_index si,
+bool phantom_king_square_observation_tester_ply_initialiser_is_in_check(slice_index si,
                                                                            Side side_in_check);
 
 /* Inialise the solving machinery with Phantom Chess

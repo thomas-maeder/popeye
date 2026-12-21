@@ -12,7 +12,7 @@ unsigned int legal_move_counter_count[maxply];
 unsigned int legal_move_counter_interesting[maxply];
 
 #if !defined(NDEBUG)
-static boolean is_init[maxply];
+static bool is_init[maxply];
 #endif
 
 /* Allocate a STLegalAttackCounter slice.

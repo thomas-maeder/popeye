@@ -24,7 +24,7 @@
 
 #include <stdlib.h>
 
-static boolean ProofFairy;
+static bool ProofFairy;
 
 static unsigned int KingMoves[nr_sides][maxsquare];
 
@@ -36,12 +36,12 @@ enum
 
 static stip_length_type current_length;
 
-static boolean BlockedQueenBishop[nr_sides];
-static boolean BlockedKingBishop[nr_sides];
-static boolean BlockedQueen[nr_sides];
-static boolean CapturedQueenBishop[nr_sides];
-static boolean CapturedKingBishop[nr_sides];
-static boolean CapturedQueen[nr_sides];
+static bool BlockedQueenBishop[nr_sides];
+static bool BlockedKingBishop[nr_sides];
+static bool BlockedQueen[nr_sides];
+static bool CapturedQueenBishop[nr_sides];
+static bool CapturedKingBishop[nr_sides];
+static bool CapturedQueen[nr_sides];
 
 typedef struct
 {
@@ -67,9 +67,9 @@ static unsigned int ProofNbrPieces[nr_sides];
 static Cond const last_verified_condition = mate_C;
 static piece_walk_type const last_verified_piece_walk_type = Scarabeus;
 
-static boolean unverified_fairy_element(void)
+static bool unverified_fairy_element(void)
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -348,7 +348,7 @@ static stip_length_type PawnMovesNeeded(Side side, square sq)
   }
 }
 
-static boolean blocked_by_pawn(square sq)
+static bool blocked_by_pawn(square sq)
 {
   if (TSTFLAG(proofgames_target_position.spec[sq],AliceBoardA) || TSTFLAG(proofgames_target_position.spec[sq],AliceBoardB))
     return false;
@@ -550,7 +550,7 @@ static void PieceMovesFromTo(Side side,
 static stip_length_type ArrangeListedPieces(PieceList2 *pl,
                                             int nto,
                                             int nfrom,
-                                            boolean *taken,
+                                            bool *taken,
                                             stip_length_type CapturesAllowed)
 {
   stip_length_type result;
@@ -620,7 +620,7 @@ static stip_length_type ArrangePieces(stip_length_type CapturesAllowed,
   {
     PieceList * const from = &PiecesToBeArranged[camp];
     PieceList2 pl[16];
-    boolean taken[16];
+    bool taken[16];
     int ito;
     int ifrom;
 
@@ -673,7 +673,7 @@ static stip_length_type ArrangePawns(stip_length_type CapturesAllowed,
   int       ifrom, ito;
   stip_length_type moves, captures, Diff;
   PieceList2    pl[8];
-  boolean   taken[8];
+  bool   taken[8];
   PieceList *from = &PawnsToBeArranged[camp];
   PieceList *to = &ProofPawns[camp];
 
@@ -736,7 +736,7 @@ static stip_length_type ArrangePawns(stip_length_type CapturesAllowed,
   return Diff;
 }
 
-static boolean FairyImpossible(void)
+static bool FairyImpossible(void)
 {
   square const *bnp;
   square sq;
@@ -827,7 +827,7 @@ static boolean FairyImpossible(void)
       /* note, that we are in the !change_moving_piece section
          too many pawns captured or promoted
       */
-      boolean parrain_pawn[nr_sides] = { false, false };
+      bool parrain_pawn[nr_sides] = { false, false };
       if (circe_variant.relevant_capture==circe_relevant_capture_lastmove)
       {
         move_effect_journal_index_type const top = move_effect_journal_base[nbply];
@@ -975,7 +975,7 @@ static boolean FairyImpossible(void)
   return false;
 }
 
-static boolean Impossible(void)
+static bool Impossible(void)
 {
   square const *bnp;
   stip_length_type moves_left[nr_sides] = { MovesLeft[White], MovesLeft[Black] };
@@ -1361,7 +1361,7 @@ static void InitialiseKingMoves(Side side)
   square const *bnp;
   square sq;
   unsigned int MoveNbr;
-  boolean   GoOn;
+  bool   GoOn;
   square const square_base = side==White ? square_a1 : square_a8;
   square const square_opponent_base = side==White ? square_a8 : square_a1;
   square const square_pawn_base = side==White ? square_a2 : square_a7;
@@ -1383,7 +1383,7 @@ static void InitialiseKingMoves(Side side)
   }
   else
   {
-    boolean const trivial_validation = is_observation_trivially_validated(advers(side));
+    bool const trivial_validation = is_observation_trivially_validated(advers(side));
 
     /* set all squares to a maximum */
     for (bnp = boardnum; *bnp; ++bnp)

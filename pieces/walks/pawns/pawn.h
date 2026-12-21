@@ -14,10 +14,10 @@ void  pawn_generate_moves(void);
  * @param sq_arrival arrival square of king capaturing move
  * @return if any pawn delivers check
  */
-boolean pawn_test_check(square sq_departure,
+bool pawn_test_check(square sq_departure,
                         square sq_arrival,
                         validator_id evaluate);
 
-boolean pawn_check(validator_id evaluate);
+bool pawn_check(validator_id evaluate);
 
 #endif

@@ -15,9 +15,9 @@
 
 static unsigned int OpeningsRequired[maxply+1];
 
-static boolean mate_isGoalReachable(void)
+static bool mate_isGoalReachable(void)
 {
-  boolean result;
+  bool result;
   move_effect_journal_index_type const base = move_effect_journal_base[nbply];
   move_effect_journal_index_type const capture = base+move_effect_journal_index_offset_capture;
 

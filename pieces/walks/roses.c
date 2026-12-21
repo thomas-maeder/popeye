@@ -21,7 +21,7 @@ static square generate_moves_on_circle_segment(square sq_base,
   curr_generation->arrival = sq_base;
 
   curr_generation->arrival += vec[*idx_curr_dir];
-  // TODO does this overflow work on all implementations?
+  /* TODO does this overflow work on all implementations? */
   assert(abs(sense)==1);
   assert(*idx_curr_dir>0 || sense>0);
   *idx_curr_dir += (unsigned int)sense;
@@ -31,7 +31,7 @@ static square generate_moves_on_circle_segment(square sq_base,
   {
     push_move_no_capture();
     curr_generation->arrival += vec[*idx_curr_dir];
-    // TODO does this overflow work on all implementations?
+    /* TODO does this overflow work on all implementations? */
     assert(abs(sense)==1);
     assert(*idx_curr_dir>0 || sense>0);
     *idx_curr_dir += (unsigned int)sense;
@@ -59,7 +59,7 @@ static square find_end_of_circle_line(square sq_departure,
   do
   {
     sq_result += vec[*idx_curr_dir];
-    // TODO does this overflow work on all implementations?
+    /* TODO does this overflow work on all implementations?*/
     assert(abs(sense)==1);
     assert(*idx_curr_dir>0 || sense>0);
     *idx_curr_dir += (unsigned int)sense;
@@ -107,11 +107,11 @@ void rose_generate_moves(vec_index_type vec_range_start, vec_index_type vec_rang
  * @param idx_curr_dir indicates the direction in which to start the line
  * @param indicates the rotation sense
  */
-static boolean detect_rose_check_on_line(vec_index_type idx_curr_dir,
+static bool detect_rose_check_on_line(vec_index_type idx_curr_dir,
                                          rose_rotation_sense sense,
                                          validator_id evaluate)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceValue("%u",idx_curr_dir);
@@ -135,9 +135,9 @@ static boolean detect_rose_check_on_line(vec_index_type idx_curr_dir,
   return result;
 }
 
-boolean rose_check(validator_id evaluate)
+bool rose_check(validator_id evaluate)
 {
-  boolean result = false;
+  bool result = false;
   vec_index_type idx_curr_dir;
 
   ++observation_context;
@@ -254,7 +254,7 @@ void roselion_generate_moves(vec_index_type vec_range_start,
  * @param idx_curr_dir indicates the direction in which to start the line
  * @param indicates the rotation sense
  */
-static boolean detect_roselion_check_on_line(vec_index_type idx_curr_dir,
+static bool detect_roselion_check_on_line(vec_index_type idx_curr_dir,
                                              rose_rotation_sense sense,
                                              validator_id evaluate)
 {
@@ -292,9 +292,9 @@ static boolean detect_roselion_check_on_line(vec_index_type idx_curr_dir,
   return false;
 }
 
-boolean roselion_check(validator_id evaluate)
+bool roselion_check(validator_id evaluate)
 {
-  boolean result = false;
+  bool result = false;
   vec_index_type idx_curr_dir;
 
   ++observation_context;
@@ -358,7 +358,7 @@ void rosehopper_generate_moves(vec_index_type vec_range_start,
  *                     from sq_hurdle
  * @param indicates the rotation sense
  */
-static boolean detect_rosehopper_check_on_line(square sq_hurdle,
+static bool detect_rosehopper_check_on_line(square sq_hurdle,
                                                vec_index_type idx_curr_dir,
                                                rose_rotation_sense sense,
                                                validator_id evaluate)
@@ -376,9 +376,9 @@ static boolean detect_rosehopper_check_on_line(square sq_hurdle,
   }
 }
 
-boolean rosehopper_check(validator_id evaluate)
+bool rosehopper_check(validator_id evaluate)
 {
-  boolean result = false;
+  bool result = false;
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
   vec_index_type idx_curr_dir;
 
@@ -447,7 +447,7 @@ void roselocust_generate_moves(vec_index_type vec_range_start, vec_index_type ve
  *                     from the observee
  * @param indicates the rotation sense
  */
-static boolean detect_roselocust_check_on_line(square sq_arrival,
+static bool detect_roselocust_check_on_line(square sq_arrival,
                                                vec_index_type idx_curr_dir,
                                                rose_rotation_sense sense,
                                                validator_id evaluate)
@@ -465,9 +465,9 @@ static boolean detect_roselocust_check_on_line(square sq_arrival,
   }
 }
 
-boolean roselocust_check(validator_id evaluate)
+bool roselocust_check(validator_id evaluate)
 {
-  boolean result = false;
+  bool result = false;
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
   vec_index_type idx_curr_dir;
 

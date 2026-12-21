@@ -21,7 +21,7 @@ typedef struct
 {
     Goal goal_to_be_reached;
     unsigned int nr_goals_to_be_reached;
-    boolean notNecessarilyFinalMove;
+    bool notNecessarilyFinalMove;
 } final_move_optimisation_state;
 
 static final_move_optimisation_state const init_state = { { no_goal, initsquare }, 0, false };

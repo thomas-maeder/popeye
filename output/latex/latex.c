@@ -667,7 +667,7 @@ static void WriteDedication(FILE *file)
 static void WritePieces(FILE *file)
 {
   square const *bnp;
-  boolean piece_found = false;
+  bool piece_found = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -699,9 +699,9 @@ static void WritePieces(FILE *file)
   TraceFunctionResultEnd();
 }
 
-static boolean FindFairyWalks(boolean colour_has_piece[nr_piece_walks][nr_colours])
+static bool FindFairyWalks(bool colour_has_piece[nr_piece_walks][nr_colours])
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -744,10 +744,10 @@ static boolean FindFairyWalks(boolean colour_has_piece[nr_piece_walks][nr_colour
   return result;
 }
 
-static boolean FindPiecesWithSpecs(unsigned int SpecCount[nr_piece_flags-nr_sides],
+static bool FindPiecesWithSpecs(unsigned int SpecCount[nr_piece_flags-nr_sides],
                                    char ListSpec[nr_piece_flags-nr_sides][4*nr_files_on_board*nr_rows_on_board])
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -796,9 +796,9 @@ static boolean FindPiecesWithSpecs(unsigned int SpecCount[nr_piece_flags-nr_side
   return result;
 }
 
-static boolean FindHoles(char HolesSqList[4*nr_files_on_board*nr_rows_on_board])
+static bool FindHoles(char HolesSqList[4*nr_files_on_board*nr_rows_on_board])
 {
-  boolean result = false;
+  bool result = false;
   square const *bnp;
 
   TraceFunctionEntry(__func__);
@@ -831,9 +831,9 @@ static void WriteFairyWalk(FILE *file, Colour colour, piece_walk_type w)
 }
 
 static void WriteFairyWalks(FILE *file,
-                            boolean side_has_walk[nr_piece_walks][nr_colours])
+                            bool side_has_walk[nr_piece_walks][nr_colours])
 {
-  boolean fairy_walk_written = false;
+  bool fairy_walk_written = false;
   piece_walk_type p;
 
   TraceFunctionEntry(__func__);
@@ -875,7 +875,7 @@ static void WriteFairyWalks(FILE *file,
 }
 
 static void WritePiecesWithSpecs(FILE *file,
-                                 boolean remark_written,
+                                 bool remark_written,
                                  unsigned int const SpecCount[nr_piece_flags-nr_sides],
                                  char ListSpec[nr_piece_flags-nr_sides][4*nr_files_on_board*nr_rows_on_board])
 {
@@ -898,7 +898,7 @@ static void WritePiecesWithSpecs(FILE *file,
 }
 
 static void WriteHoles(FILE *file,
-                       boolean remark_written,
+                       bool remark_written,
                        char const HolesSqList[256])
 {
   TraceFunctionEntry(__func__);
@@ -914,15 +914,15 @@ static void WriteHoles(FILE *file,
 
 static void WriteFairyPieces(FILE *file)
 {
-  boolean colour_has_walk[nr_piece_walks][nr_colours];
-  boolean const fairy_walk_found = FindFairyWalks(colour_has_walk);
+  bool colour_has_walk[nr_piece_walks][nr_colours];
+  bool const fairy_walk_found = FindFairyWalks(colour_has_walk);
 
   unsigned int SpecCount[nr_piece_flags-nr_sides] = { 0 };
   char ListSpec[nr_piece_flags-nr_sides][4*nr_files_on_board*nr_rows_on_board];
-  boolean const piece_with_specs_found = FindPiecesWithSpecs(SpecCount,ListSpec);
+  bool const piece_with_specs_found = FindPiecesWithSpecs(SpecCount,ListSpec);
 
   char HolesSqList[4*nr_files_on_board*nr_rows_on_board] = "";
-  boolean const hole_found = FindHoles(HolesSqList);
+  bool const hole_found = FindHoles(HolesSqList);
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -956,7 +956,7 @@ static void WriteFairyPieces(FILE *file)
 static void WriteGridOrthogonalLines(FILE *file)
 {
   unsigned int i;
-  boolean line_written = false;
+  bool line_written = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -996,7 +996,7 @@ static void WriteGridOrthogonalLines(FILE *file)
 
 static void WriteGridIrregular(FILE *file)
 {
-  boolean line_written = false;
+  bool line_written = false;
   square const *bnp;
 
   TraceFunctionEntry(__func__);
@@ -1089,7 +1089,7 @@ static void WriteSquareFrames(FILE *file)
   if (CondFlag[magicsquare])
   {
     char MagicSqList[256] = "";
-    boolean magic_piece_found = false;
+    bool magic_piece_found = false;
 
     square const *bnp;
     for (bnp = boardnum; *bnp; bnp++)

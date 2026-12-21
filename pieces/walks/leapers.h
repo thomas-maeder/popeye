@@ -14,31 +14,31 @@
  */
 void leaper_generate_moves(vec_index_type kbeg, vec_index_type kend);
 
-boolean leapers_check(vec_index_type b, vec_index_type c, validator_id evaluate);
+bool leapers_check(vec_index_type b, vec_index_type c, validator_id evaluate);
 
-boolean king_check(validator_id evaluate);
-boolean knight_check(validator_id evaluate);
-boolean alfil_check(validator_id evaluate);
-boolean antilope_check(validator_id evaluate);
-boolean bison_check(validator_id evaluate);
-boolean bucephale_check(validator_id evaluate);
-boolean okapi_check(validator_id evaluate);
-boolean camel_check(validator_id evaluate);
-boolean dabbaba_check(validator_id evaluate);
-boolean fers_check(validator_id evaluate);
-boolean girafe_check(validator_id evaluate);
-boolean gnu_check(validator_id evaluate);
-boolean leap15_check(validator_id evaluate);
-boolean leap16_check(validator_id evaluate);
-boolean leap24_check(validator_id evaluate);
-boolean leap25_check(validator_id evaluate);
-boolean leap35_check(validator_id evaluate);
-boolean leap36_check(validator_id evaluate);
-boolean leap37_check(validator_id evaluate);
-boolean rccinq_check(validator_id evaluate);
-boolean squirrel_check(validator_id evaluate);
-boolean vizir_check(validator_id evaluate);
-boolean zebra_check(validator_id evaluate);
-boolean zebu_check(validator_id evaluate);
+bool king_check(validator_id evaluate);
+bool knight_check(validator_id evaluate);
+bool alfil_check(validator_id evaluate);
+bool antilope_check(validator_id evaluate);
+bool bison_check(validator_id evaluate);
+bool bucephale_check(validator_id evaluate);
+bool okapi_check(validator_id evaluate);
+bool camel_check(validator_id evaluate);
+bool dabbaba_check(validator_id evaluate);
+bool fers_check(validator_id evaluate);
+bool girafe_check(validator_id evaluate);
+bool gnu_check(validator_id evaluate);
+bool leap15_check(validator_id evaluate);
+bool leap16_check(validator_id evaluate);
+bool leap24_check(validator_id evaluate);
+bool leap25_check(validator_id evaluate);
+bool leap35_check(validator_id evaluate);
+bool leap36_check(validator_id evaluate);
+bool leap37_check(validator_id evaluate);
+bool rccinq_check(validator_id evaluate);
+bool squirrel_check(validator_id evaluate);
+bool vizir_check(validator_id evaluate);
+bool zebra_check(validator_id evaluate);
+bool zebu_check(validator_id evaluate);
 
 #endif

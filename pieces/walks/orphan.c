@@ -10,14 +10,14 @@
 
 piece_walk_type orphanpieces[nr_piece_walks];
 
-static boolean orphan_find_observation_chain(square sq_target,
+static bool orphan_find_observation_chain(square sq_target,
                                              piece_walk_type orphan_observer);
 
-static boolean find_next_orphan_in_chain(square sq_target,
+static bool find_next_orphan_in_chain(square sq_target,
                                          square const pos_orphans[],
                                          piece_walk_type orphan_observer)
 {
-  boolean result = false;
+  bool result = false;
   unsigned int orphan_id;
 
   TraceFunctionEntry(__func__);
@@ -27,7 +27,7 @@ static boolean find_next_orphan_in_chain(square sq_target,
 
   for (orphan_id = 0; orphan_id<being_solved.number_of_pieces[trait[nbply]][Orphan]; ++orphan_id)
   {
-    boolean does_orphan_observe;
+    bool does_orphan_observe;
 
     isolate_observee(Orphan,pos_orphans,orphan_id);
     move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture = sq_target;
@@ -49,10 +49,10 @@ static boolean find_next_orphan_in_chain(square sq_target,
   return result;
 }
 
-static boolean orphan_find_observation_chain(square sq_target,
+static bool orphan_find_observation_chain(square sq_target,
                                              piece_walk_type orphan_observer)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceSquare(sq_target);
@@ -120,7 +120,7 @@ void orphan_generate_moves(void)
   for (orphan_observer = orphanpieces; *orphan_observer!=Empty; ++orphan_observer)
     if (being_solved.number_of_pieces[White][*orphan_observer]+being_solved.number_of_pieces[Black][*orphan_observer]>0)
     {
-      boolean found_chain;
+      bool found_chain;
 
       siblingply(trait[nbply]);
       push_observation_target(initsquare);
@@ -141,10 +141,10 @@ void orphan_generate_moves(void)
   TraceFunctionResultEnd();
 }
 
-boolean orphan_check(validator_id evaluate)
+bool orphan_check(validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
-  boolean result = false;
+  bool result = false;
   piece_walk_type const *orphan_observer;
   square pos_orphans[63];
 

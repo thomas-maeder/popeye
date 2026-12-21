@@ -8,9 +8,9 @@
  * @param goal2 second goal
  * @return true iff goal1 and goal2 are equal
  */
-boolean are_goals_equal(Goal goal1, Goal goal2)
+bool are_goals_equal(Goal goal1, Goal goal2)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",goal1.type);

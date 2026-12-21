@@ -16,7 +16,7 @@ typedef struct
     action_type last;
 } revelation_status_type;
 
-// TODO this doesn't belong here
+/* TODO this doesn't belong here */
 typedef struct
 {
     action_type first;
@@ -26,7 +26,7 @@ typedef struct
 extern motivation_type motivation[MaxPieceId+1];
 extern motivation_type const motivation_null;
 
-extern boolean revelation_status_is_uninitialised;
+extern bool revelation_status_is_uninitialised;
 extern unsigned int nr_potential_revelations;
 extern revelation_status_type revelation_status[nr_squares_on_board];
 extern move_effect_journal_index_type top_before_revelations[maxply+1];

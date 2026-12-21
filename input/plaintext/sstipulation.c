@@ -301,8 +301,8 @@ static char *ParseStructuredStip_nested_branch(char *tok,
                                                unsigned int level)
 {
   expression_type * etype = (expression_type *)type;
-  boolean is_forced = false;
-  boolean is_suppressed = false;
+  bool is_forced = false;
+  bool is_suppressed = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%s",tok);
@@ -769,7 +769,7 @@ static char *ParseStructuredStip_branch_a(char *tok,
   TraceFunctionParamListEnd();
 
   {
-    boolean parry = false;
+    bool parry = false;
     slice_index const branch = ParseStructuredStip_make_branch_a(min_length,
                                                                  max_length,
                                                                  level);
@@ -934,7 +934,7 @@ static char *ParseStructuredStip_branch_h(char *tok,
   TraceFunctionParamListEnd();
 
   {
-    boolean parry = false;
+    bool parry = false;
     slice_index const branch = ParseStructuredStip_make_branch_h(min_length,
                                                                  max_length);
     link_to_branch(proxy,branch);

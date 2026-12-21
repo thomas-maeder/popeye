@@ -35,11 +35,11 @@ void bob_generate_moves(void)
   }
 }
 
-boolean bob_check(validator_id evaluate)
+bool bob_check(validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
   /* 4 hurdle lion */
-  boolean result = false;
+  bool result = false;
 
   ++observation_context;
 

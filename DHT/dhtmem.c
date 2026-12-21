@@ -62,7 +62,7 @@ static int EqualMemoryValue(dhtKey v1, dhtKey v2)
 
   if (length != value2->Leng)
     return 0;
-  if (!length) // We'll check this here to avoid (maybe) passing NULL as an argument to memcmp.
+  if (!length) /* We'll check this here to avoid (maybe) passing NULL as an argument to memcmp. */
     return 1;
   while (length > ((size_t)-1))
   {
@@ -105,7 +105,7 @@ static int DupMemoryValue(dhtValue kv, dhtValue *output)
         return 1;
       }
     } else {
-      mv->Data= NULL; // NULL is a valid pointer if Leng == 0
+      mv->Data= NULL; /* NULL is a valid pointer if Leng == 0 */
       output->object_pointer= mv;
       return 0;
     }

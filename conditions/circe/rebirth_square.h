@@ -54,7 +54,7 @@ void circe_solving_instrument_rebirth_square(slice_index si,
  * @param adapter the overrider
  * @return true if it hasn't been overridden yet
  */
-boolean circe_override_determine_rebirth_square(struct circe_variant_type *variant,
+bool circe_override_determine_rebirth_square(struct circe_variant_type *variant,
                                                 circe_determine_rebirth_square_type determine);
 
 
@@ -62,7 +62,7 @@ boolean circe_override_determine_rebirth_square(struct circe_variant_type *varia
  * @param adapter the overrider
  * @return true if the adapter hasn't been overridden yet
  */
-boolean circe_override_rebirth_square_adapter(struct circe_variant_type *variant,
+bool circe_override_rebirth_square_adapter(struct circe_variant_type *variant,
                                               circe_rebirth_square_adapter_type adapter);
 
 #endif

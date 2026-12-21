@@ -9,7 +9,7 @@
 
 #include "debugging/assert.h"
 
-static boolean goes_to_the_edge(numecoup n)
+static bool goes_to_the_edge(numecoup n)
 {
   return !NoEdge(move_generation_stack[n].arrival);
 }
@@ -17,7 +17,7 @@ static boolean goes_to_the_edge(numecoup n)
 /* Validate the geometry of observation according to Edgemover
  * @return true iff the observation is valid
  */
-boolean edgemover_validate_observation_geometry(slice_index si)
+bool edgemover_validate_observation_geometry(slice_index si)
 {
   return (goes_to_the_edge(CURRMOVE_OF_PLY(nbply))
           && pipe_validate_observation_recursive_delegate(si));
@@ -52,7 +52,7 @@ void edgemover_remove_illegal_moves_solve(slice_index si)
 
 static void insert_remover(slice_index si, stip_structure_traversal *st)
 {
-  boolean const (* const enabled)[nr_sides] = st->param;
+  bool const (* const enabled)[nr_sides] = st->param;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -76,7 +76,7 @@ static void insert_remover(slice_index si, stip_structure_traversal *st)
 void solving_insert_edgemover(slice_index si)
 {
   stip_structure_traversal st;
-  boolean enabled[nr_sides] = { CondFlag[whiteedge], CondFlag[blackedge] };
+  bool enabled[nr_sides] = { CondFlag[whiteedge], CondFlag[blackedge] };
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

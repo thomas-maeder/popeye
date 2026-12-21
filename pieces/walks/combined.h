@@ -5,14 +5,14 @@
 
 #include "solving/observation.h"
 
-boolean amazone_check(validator_id evaluate);
-boolean dolphin_check(validator_id evaluate);
-boolean dragon_check(validator_id evaluate);
-boolean empress_check(validator_id evaluate);
-boolean princess_check(validator_id evaluate);
-boolean gryphon_check(validator_id evaluate);
-boolean ship_check(validator_id evaluate);
-boolean gral_check(validator_id evaluate);
-boolean scorpion_check(validator_id evaluate);
+bool amazone_check(validator_id evaluate);
+bool dolphin_check(validator_id evaluate);
+bool dragon_check(validator_id evaluate);
+bool empress_check(validator_id evaluate);
+bool princess_check(validator_id evaluate);
+bool gryphon_check(validator_id evaluate);
+bool ship_check(validator_id evaluate);
+bool gral_check(validator_id evaluate);
+bool scorpion_check(validator_id evaluate);
 
 #endif

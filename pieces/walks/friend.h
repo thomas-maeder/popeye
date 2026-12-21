@@ -17,6 +17,6 @@ void restore_observees(piece_walk_type walk, square const pos_observees[]);
  */
 void friend_generate_moves(void);
 
-boolean friend_check(validator_id evaluate);
+bool friend_check(validator_id evaluate);
 
 #endif

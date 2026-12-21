@@ -11,9 +11,9 @@
 
 ply total_invisible_ply_replayed;
 
-static boolean is_move_still_playable(slice_index si)
+static bool is_move_still_playable(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -162,9 +162,9 @@ void total_invisible_move_repeater_solve(slice_index si)
   TraceFunctionResultEnd();
 }
 
-boolean replay_fleshed_out_move_sequence(play_phase_type phase_replay)
+bool replay_fleshed_out_move_sequence(play_phase_type phase_replay)
 {
-  boolean result = false;
+  bool result = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",phase_replay);

@@ -6,9 +6,9 @@
 #include "solving/pipe.h"
 #include "debugging/trace.h"
 
-static boolean is_move_bichrome(numecoup n)
+static bool is_move_bichrome(numecoup n)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",n);
@@ -29,7 +29,7 @@ static boolean is_move_bichrome(numecoup n)
 /* Validate the geometry of observation according to Bichrome Chess
  * @return true iff the observation is valid
  */
-boolean bichrome_validate_observation_geometry(slice_index si)
+bool bichrome_validate_observation_geometry(slice_index si)
 {
   return (is_move_bichrome(CURRMOVE_OF_PLY(nbply))
           && pipe_validate_observation_recursive_delegate(si));

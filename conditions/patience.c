@@ -11,10 +11,10 @@
 
 #include "debugging/assert.h"
 
-boolean PatienceB;
+bool PatienceB;
 static square sqdep[maxply+1];
 
-static boolean patience_legal(void)
+static bool patience_legal(void)
 {
   square bl_last_vacated = initsquare;
   square wh_last_vacated = initsquare;

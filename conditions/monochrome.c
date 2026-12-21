@@ -5,9 +5,9 @@
 #include "solving/pipe.h"
 #include "debugging/trace.h"
 
-static boolean monochrome_is_move_monochrome(numecoup n)
+static bool monochrome_is_move_monochrome(numecoup n)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",n);
@@ -29,7 +29,7 @@ static boolean monochrome_is_move_monochrome(numecoup n)
 /* Validate the geometry of observation according to Monochrome Chess
  * @return true iff the observation is valid
  */
-boolean monochrome_validate_observation_geometry(slice_index si)
+bool monochrome_validate_observation_geometry(slice_index si)
 {
   return (monochrome_is_move_monochrome(CURRMOVE_OF_PLY(nbply))
           && pipe_validate_observation_recursive_delegate(si));

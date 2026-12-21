@@ -29,7 +29,7 @@
 
 typedef struct
 {
-    boolean solving_constraint;
+    bool solving_constraint;
 } insert_regular_writer_slices_state_type;
 
 static void instrument_suppressor(slice_index si, stip_structure_traversal *st)
@@ -222,7 +222,7 @@ static void instrument_move(slice_index si, stip_structure_traversal *st)
 static void remember_constraint(slice_index si, stip_structure_traversal *st)
 {
   insert_regular_writer_slices_state_type * const insert_regular_writer_slices_state = st->param;
-  boolean const save_solving_constraint = insert_regular_writer_slices_state->solving_constraint;
+  bool const save_solving_constraint = insert_regular_writer_slices_state->solving_constraint;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -282,8 +282,8 @@ static void insert_regular_writer_slices(slice_index si)
 
 static void remember_postkey_play(slice_index si, stip_structure_traversal *st)
 {
-  boolean * const is_postkey_play = st->param;
-  boolean const save_is_postkey_play = *is_postkey_play;
+  bool * const is_postkey_play = st->param;
+  bool const save_is_postkey_play = *is_postkey_play;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -300,7 +300,7 @@ static void remember_postkey_play(slice_index si, stip_structure_traversal *st)
 static void insert_refuting_variation_writer(slice_index si,
                                              stip_structure_traversal *st)
 {
-  boolean const * const is_postkey_play = st->param;
+  bool const * const is_postkey_play = st->param;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -338,7 +338,7 @@ enum
 static void insert_root_writer_slices(slice_index si)
 {
   stip_structure_traversal st;
-  boolean is_postkey_play = false;
+  bool is_postkey_play = false;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

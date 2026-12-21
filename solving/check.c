@@ -63,7 +63,7 @@ void optimise_is_in_check(slice_index si)
   TraceFunctionResultEnd();
 }
 
-static boolean no_king_check_tester_is_in_check(slice_index si,
+static bool no_king_check_tester_is_in_check(slice_index si,
                                                 Side side_in_check)
 {
   if (being_solved.king_square[side_in_check]==initsquare)
@@ -72,10 +72,10 @@ static boolean no_king_check_tester_is_in_check(slice_index si,
     return pipe_is_in_check_recursive_delegate(si,side_in_check);
 }
 
-static boolean king_square_observation_tester_ply_initialiser_is_in_check(slice_index si,
+static bool king_square_observation_tester_ply_initialiser_is_in_check(slice_index si,
                                                                           Side side_in_check)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -93,10 +93,10 @@ static boolean king_square_observation_tester_ply_initialiser_is_in_check(slice_
   return result;
 }
 
-static boolean king_captured_observation_guard_is_in_check(slice_index si,
+static bool king_captured_observation_guard_is_in_check(slice_index si,
                                                            Side side_in_check)
 {
-   boolean result;
+   bool result;
    static twin_id_type has_detected_king_capture;
 
    TraceFunctionEntry(__func__);
@@ -123,10 +123,10 @@ static boolean king_captured_observation_guard_is_in_check(slice_index si,
 DEFINE_COUNTER(is_white_king_square_attacked)
 DEFINE_COUNTER(is_black_king_square_attacked)
 
-static boolean king_square_observation_tester_is_in_check(slice_index si,
+static bool king_square_observation_tester_is_in_check(slice_index si,
                                                           Side side_king_attacked)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -154,10 +154,10 @@ static boolean king_square_observation_tester_is_in_check(slice_index si,
   return result;
 }
 
-static boolean attack_target_is_in_check(slice_index si,
+static bool attack_target_is_in_check(slice_index si,
                                          Side side_observed)
 {
-  boolean result = false;
+  bool result = false;
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply-1)].capture;
   numecoup const curr = CURRMOVE_OF_PLY(nbply);
   square const sq_departure = move_generation_stack[curr].departure;
@@ -186,9 +186,9 @@ static boolean attack_target_is_in_check(slice_index si,
  * @param side_in_check which side?
  * @return true iff side_in_check is in check according to slice si
  */
-boolean is_in_check_recursive(slice_index si, Side side_in_check)
+bool is_in_check_recursive(slice_index si, Side side_in_check)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -307,7 +307,7 @@ boolean is_in_check_recursive(slice_index si, Side side_in_check)
  * @param side_in_check which side?
  * @return true iff side_in_check is in check according to slice si
  */
-boolean is_in_check(Side side_in_check)
+bool is_in_check(Side side_in_check)
 {
   return fork_is_in_check_recursive_delegate(temporary_hack_check_tester,
                                              side_in_check);

@@ -119,7 +119,7 @@ static void apply_setplay_series(slice_index adapter,
 static void remember_defense(slice_index si,
                              stip_structure_traversal *st)
 {
-  boolean * const result = st->param;
+  bool * const result = st->param;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -139,10 +139,10 @@ static void remember_defense(slice_index si,
  * @param st holds the setplay application traversal
  * @return true iff there is a defense move on the normal path
  */
-static boolean find_defense_in_normal_path(slice_index adapter,
+static bool find_defense_in_normal_path(slice_index adapter,
                                            stip_structure_traversal *st)
 {
-  boolean result = false;
+  bool result = false;
   stip_structure_traversal st_nested;
 
   TraceFunctionEntry(__func__);

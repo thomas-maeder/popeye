@@ -15,9 +15,9 @@
 /* Validate an observation according to Brunner Chess
  * @return true iff the observation is valid
  */
-boolean brunner_validate_observation(slice_index si)
+bool brunner_validate_observation(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

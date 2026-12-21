@@ -179,7 +179,7 @@ unsigned long allochash(unsigned long nr_kilos);
 /* Determine whether the hash table has been successfully allocated
  * @return true iff the hashtable has been allocated
  */
-boolean is_hashtable_allocated(void);
+bool is_hashtable_allocated(void);
 
 void HashStats(unsigned int level, char const *trailer);
 

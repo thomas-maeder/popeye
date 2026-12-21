@@ -206,10 +206,10 @@ void init_guard_dirs(square black_king_pos)
  * @param from where might the king guard?
  * @return true iff the king guards a flight
  */
-static boolean white_king_guards_flight(square from)
+static bool white_king_guards_flight(square from)
 {
   move_diff_type const diff = move_diff_code[abs(being_solved.king_square[Black]-from)];
-  boolean const result = diff>3 && diff<=8;
+  bool const result = diff>3 && diff<=8;
 
   TraceFunctionEntry(__func__);
   TraceSquare(from);

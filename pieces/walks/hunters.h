@@ -30,18 +30,18 @@ piece_walk_type hunter_find_type(piece_walk_type away, piece_walk_type home);
 piece_walk_type hunter_make_type(piece_walk_type away, piece_walk_type home);
 
 void hunter_generate_moves(void);
-boolean hunter_check(validator_id evaluate);
+bool hunter_check(validator_id evaluate);
 
 void rook_hunter_generate_moves(void);
-boolean rookhunter_check(validator_id evaluate);
+bool rookhunter_check(validator_id evaluate);
 
 void bishop_hunter_generate_moves(void);
-boolean bishophunter_check(validator_id evaluate);
+bool bishophunter_check(validator_id evaluate);
 
 /* Make sure that the observer has the expected direction
  * @return true iff the observation is valid
  */
-boolean hunter_enforce_observer_direction(slice_index si);
+bool hunter_enforce_observer_direction(slice_index si);
 
 /* Initialise the solving machinery with hunter direction enforcement
  * @param root identifies the root slice of the solving machinery

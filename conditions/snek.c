@@ -36,9 +36,9 @@ static void find_next_snekked(piece_walk_type walk_captured)
       ++current_snekked_pos[nbply];
 }
 
-static boolean find_first_snekked(piece_walk_type walk_captured)
+static bool find_first_snekked(piece_walk_type walk_captured)
 {
-  boolean result;
+  bool result;
 
   current_snekked_pos[nbply] = boardnum;
   find_next_snekked(walk_captured);
@@ -152,9 +152,9 @@ static void find_next_snekked_circle(piece_walk_type walk_snekked)
       ++current_snekked_pos[nbply];
 }
 
-static boolean find_first_snekked_circle(piece_walk_type walk_snekked)
+static bool find_first_snekked_circle(piece_walk_type walk_snekked)
 {
-  boolean result;
+  bool result;
 
   current_snekked_pos[nbply] = boardnum;
   find_next_snekked_circle(walk_snekked);

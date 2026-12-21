@@ -7,11 +7,11 @@
 #include "solving/pipe.h"
 #include "debugging/trace.h"
 
-static boolean is_not_king_captures_guarded_king(numecoup n)
+static bool is_not_king_captures_guarded_king(numecoup n)
 {
   square const sq_observer = move_generation_stack[n].departure;
   square const sq_observee = move_generation_stack[n].capture;
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",n);
@@ -33,9 +33,9 @@ static boolean is_not_king_captures_guarded_king(numecoup n)
 /* Validate an observation according to Shielded Kings
  * @return true iff the observation is valid
  */
-boolean shielded_kings_validate_observation(slice_index si)
+bool shielded_kings_validate_observation(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -110,7 +110,7 @@ void shielded_kings_initialise_solving(slice_index si)
                                            &insert_remover);
   stip_traverse_structure(si,&st);
 
-  // needed for combination with transmuting kings etc.
+  /* needed for combination with transmuting kings etc. */
   stip_instrument_observation_validation(si,nr_sides,STShieldedKingsRemoveIllegalCaptures);
 
   stip_instrument_check_validation(si,nr_sides,STShieldedKingsRemoveIllegalCaptures);

@@ -8,9 +8,9 @@
 #include "pieces/pieces.h"
 #include "position/position.h"
 
-static boolean is_mover_supported(numecoup n)
+static bool is_mover_supported(numecoup n)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -28,9 +28,9 @@ static boolean is_mover_supported(numecoup n)
 /* Validate an observation according to Patrol Chess
  * @return true iff the observation is valid
  */
-boolean patrol_validate_observation(slice_index si)
+bool patrol_validate_observation(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -48,9 +48,9 @@ boolean patrol_validate_observation(slice_index si)
   return result;
 }
 
-static boolean is_not_unsupported_patrol_capture(numecoup n)
+static bool is_not_unsupported_patrol_capture(numecoup n)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -139,9 +139,9 @@ void patrol_initialise_solving(slice_index si)
 /* Validate an observation according to Ultra-Patrol Chess
  * @return true iff the observation is valid
  */
-boolean ultrapatrol_validate_observation(slice_index si)
+bool ultrapatrol_validate_observation(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

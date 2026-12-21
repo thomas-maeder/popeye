@@ -389,7 +389,7 @@ static void front_check_by_pawn(slice_index si,
 
 static void generate_front_check_via(slice_index si,
                                      square via,
-                                     boolean diagonal)
+                                     bool diagonal)
 {
   unsigned int index;
 
@@ -447,7 +447,7 @@ static void generate_front_check(slice_index si,
 {
   int const dir = CheckDir(Queen)[being_solved.king_square[Black]-rear_pos];
   square const start = rear_pos+dir;
-  boolean const diagonal = SquareCol(rear_pos)==SquareCol(start);
+  bool const diagonal = SquareCol(rear_pos)==SquareCol(start);
   Flags const mask = BIT(Black)|BIT(Royal);
   square s;
 

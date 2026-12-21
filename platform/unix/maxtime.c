@@ -204,7 +204,7 @@ void platform_init(void)
 #endif /*HAVE_SIGACTION*/
 }
 
-boolean platform_set_maxtime_timer(maxtime_type seconds)
+bool platform_set_maxtime_timer(maxtime_type seconds)
 {
   periods_counter = 0;
   nr_periods = 1;
@@ -233,7 +233,7 @@ void platform_init(void)
 {
 }
 
-boolean platform_set_maxtime_timer(maxtime_type seconds)
+bool platform_set_maxtime_timer(maxtime_type seconds)
 {
   if (seconds==no_time_set)
   {

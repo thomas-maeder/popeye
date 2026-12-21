@@ -65,7 +65,7 @@ void ubiubi_generate_moves(void)
   utiubi_generate_moves_recursive(curr_generation->departure,board_state);
 }
 
-static boolean ubiubi_check_recursive(square intermediate_square,
+static bool ubiubi_check_recursive(square intermediate_square,
                                       ubiubi_traversal_state_type traversal_state,
                                       validator_id evaluate)
 {
@@ -92,7 +92,7 @@ static boolean ubiubi_check_recursive(square intermediate_square,
   return false;
 }
 
-boolean ubiubi_check(validator_id evaluate)
+bool ubiubi_check(validator_id evaluate)
 {
   ubiubi_traversal_state_type board_state;
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;

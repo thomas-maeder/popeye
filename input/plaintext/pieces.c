@@ -48,7 +48,7 @@ typedef struct
  * @param s where to add the piece
  * @param param other aspectes of the piece
  */
-static boolean HandleAddedPiece(square s, void *param)
+static bool HandleAddedPiece(square s, void *param)
 {
   piece_addition_settings * const settings = param;
 
@@ -75,7 +75,7 @@ static boolean HandleAddedPiece(square s, void *param)
  * @return first unparsed character in tok
  * @note assigns Empty to *pienam if tok doesn't start with a recognised piece walk shortcut
  */
-static char *ParseWalkShortcut(boolean onechar, char *tok, piece_walk_type *pienam)
+static char *ParseWalkShortcut(bool onechar, char *tok, piece_walk_type *pienam)
 {
   if (onechar)
   {
@@ -296,7 +296,7 @@ static char *ParsePieceWalkAndSquares(char *tok, Flags Spec)
  * @param colour_is_mandatory is a colour indication mandatory or optional?
  * @return the detected colour, 0 if none is detected
  */
-Flags ParseColour(char *tok, boolean colour_is_mandatory)
+Flags ParseColour(char *tok, bool colour_is_mandatory)
 {
   Colour const colour = GetUniqIndex(nr_colours,ColourTab,tok);
   if (colour==nr_colours)

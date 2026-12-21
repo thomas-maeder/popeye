@@ -12,9 +12,9 @@
 
 ConditionNumberedVariantType SingleBoxType;
 
-static boolean singlebox_officer_out_of_box(void)
+static bool singlebox_officer_out_of_box(void)
 {
-  boolean result = false;
+  bool result = false;
   piece_walk_type orthodox_walk;
 
   TraceFunctionEntry(__func__);
@@ -43,9 +43,9 @@ static boolean singlebox_officer_out_of_box(void)
   return result;
 }
 
-static boolean singlebox_pawn_out_of_box(void)
+static bool singlebox_pawn_out_of_box(void)
 {
-  boolean const result = (being_solved.number_of_pieces[White][Pawn]>game_array.number_of_pieces[White][Pawn]
+  bool const result = (being_solved.number_of_pieces[White][Pawn]>game_array.number_of_pieces[White][Pawn]
                           || being_solved.number_of_pieces[Black][Pawn]>game_array.number_of_pieces[Black][Pawn]);
 
   TraceFunctionEntry(__func__);
@@ -60,7 +60,7 @@ static boolean singlebox_pawn_out_of_box(void)
 /* Determine whether the move just played is legal according to Singlebox Type 1
  * @return true iff the move is legal
  */
-boolean singlebox_type1_illegal(void)
+bool singlebox_type1_illegal(void)
 {
   return singlebox_officer_out_of_box() || singlebox_pawn_out_of_box();
 }

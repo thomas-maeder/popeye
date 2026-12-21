@@ -30,9 +30,9 @@ slice_index alloc_target_remove_non_reachers_slice(square target)
 
 static square target_square = initsquare;
 
-static boolean reaches_targetsquare(numecoup n)
+static bool reaches_targetsquare(numecoup n)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();

@@ -17,7 +17,7 @@
 
 static ply bul_ply[maxply+1];
 
-static boolean is_false(numecoup n)
+static bool is_false(numecoup n)
 {
   return false;
 }
@@ -36,12 +36,12 @@ static void do_hurdle_movement(slice_index si)
   move_effect_journal_do_piece_movement(move_effect_reason_bul,sq_departure,sq_arrival);
 }
 
-static boolean are_hurdle_movements_exhausted(void)
+static bool are_hurdle_movements_exhausted(void)
 {
   return CURRMOVE_OF_PLY(bul_ply[nbply])==CURRMOVE_OF_PLY(bul_ply[nbply]-1);
 }
 
-static boolean advance_hurdle_movement(void)
+static bool advance_hurdle_movement(void)
 {
   ply const save_nbply = nbply;
 
@@ -52,12 +52,12 @@ static boolean advance_hurdle_movement(void)
   return !are_hurdle_movements_exhausted();
 }
 
-static boolean generate_hurdle_movements(slice_index si,
+static bool generate_hurdle_movements(slice_index si,
                                          move_effect_journal_index_type const movement,
                                          square sq_hurdle,
                                          piece_flag_type flag)
 {
-  boolean result;
+  bool result;
   ply const save_nbply = nbply;
   piece_walk_type walk_moving = move_effect_journal[movement].u.piece_movement.moving;
   Side const side_moving = SLICE_STARTER(si);

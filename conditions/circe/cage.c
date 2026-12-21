@@ -149,10 +149,10 @@ void circe_cage_no_cage_fork_solve(slice_index si)
   TraceFunctionResultEnd();
 }
 
-static boolean find_non_capturing_move(move_effect_journal_index_type rebirth,
+static bool find_non_capturing_move(move_effect_journal_index_type rebirth,
                                        Side moving_side)
 {
-  boolean result;
+  bool result;
   square const sq_rebirth = move_effect_journal[rebirth].u.piece_addition.added.on;
 
   TraceFunctionEntry(__func__);
@@ -197,7 +197,7 @@ void circe_cage_cage_tester_solve(slice_index si)
     else
     {
       circe_rebirth_context_elmt_type const * const context = &circe_rebirth_context_stack[circe_rebirth_context_stack_pointer];
-      boolean non_capturing_move_found;
+      bool non_capturing_move_found;
 
       ++circe_rebirth_context_stack_pointer;
       non_capturing_move_found = find_non_capturing_move(rebirth,context->rebirth_as);
@@ -217,7 +217,7 @@ void circe_cage_cage_tester_solve(slice_index si)
   TraceFunctionResultEnd();
 }
 
-static boolean is_false(numecoup n)
+static bool is_false(numecoup n)
 {
   return false;
 }
@@ -251,7 +251,7 @@ void circe_cage_futile_captures_remover_solve(slice_index si)
 
 static void remember_finding(slice_index si, stip_structure_traversal *st)
 {
-  boolean * const finding = st->param;
+  bool * const finding = st->param;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -269,7 +269,7 @@ static void remember_finding(slice_index si, stip_structure_traversal *st)
 
 static void insert_remover(slice_index si, stip_structure_traversal *st)
 {
-  boolean const * const finding = st->param;
+  bool const * const finding = st->param;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);
@@ -292,7 +292,7 @@ static void insert_remover(slice_index si, stip_structure_traversal *st)
  */
 void circe_cage_optimise_away_futile_captures(slice_index si)
 {
-  boolean finding = false;
+  bool finding = false;
   stip_structure_traversal st;
 
   TraceFunctionEntry(__func__);

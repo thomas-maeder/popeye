@@ -12,10 +12,10 @@
 #include <ctype.h>
 #include <string.h>
 
-boolean WriteSpec(output_engine_type const * engine, FILE *file,
-                  Flags sp, piece_walk_type p, boolean printcolours)
+bool WriteSpec(output_engine_type const * engine, FILE *file,
+                  Flags sp, piece_walk_type p, bool printcolours)
 {
-  boolean result = false;
+  bool result = false;
 
   if (is_piece_neutral(sp))
   {

@@ -6,9 +6,9 @@
 #include "debugging/trace.h"
 #include "debugging/assert.h"
 
-static boolean Intelligent(slice_index si)
+static bool Intelligent(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

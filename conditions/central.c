@@ -9,12 +9,12 @@
 #include "debugging/assert.h"
 
 /* avoid stack overflow in case of cycles */
-static boolean is_in_chain[maxsquare];
+static bool is_in_chain[maxsquare];
 
-static boolean is_mover_supported(numecoup n)
+static bool is_mover_supported(numecoup n)
 {
   square const sq_departure = move_generation_stack[n].departure;
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",n);
@@ -45,9 +45,9 @@ static boolean is_mover_supported(numecoup n)
 /* Validate an observation according to Central Chess
  * @return true iff the observation is valid
  */
-boolean central_validate_observation(slice_index si)
+bool central_validate_observation(slice_index si)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",si);

@@ -25,7 +25,7 @@ unsigned int en_passant_nr_retro_squares;
 /* Determine whether the retro information concernng en passant is consistent
  * @return true iff the informatoin is consistent
  */
-boolean en_passant_are_retro_squares_consistent(void)
+bool en_passant_are_retro_squares_consistent(void)
 {
   if (en_passant_nr_retro_squares>=en_passant_retro_min_squares)
   {
@@ -46,7 +46,7 @@ boolean en_passant_are_retro_squares_consistent(void)
  * @param side side to move
  * @param diff vector from start to end square of the doublestep
  **/
-static boolean has_doublestep_right_direction(Side side, numvec diff)
+static bool has_doublestep_right_direction(Side side, numvec diff)
 {
   return (side==White) == (diff<0);
 }
@@ -216,9 +216,9 @@ void move_effect_journal_redo_remember_ep(move_effect_journal_entry_type const *
  * @param ply the ply
  * @return true iff a multi step move was played in ply ply
  */
-boolean en_passant_was_multistep_played(ply ply)
+bool en_passant_was_multistep_played(ply ply)
 {
-  boolean const result = en_passant_top[ply]>en_passant_top[ply-1];
+  bool const result = en_passant_top[ply]>en_passant_top[ply-1];
 
   TraceFunctionEntry(__func__);
   TraceFunctionParam("%u",ply);
@@ -258,7 +258,7 @@ square en_passant_find_capturee(void)
   return result;
 }
 
-static boolean en_passant_test_check_one_square_crossed(square sq_crossed,
+static bool en_passant_test_check_one_square_crossed(square sq_crossed,
                                                         numvec dir_capture,
                                                         en_passant_check_tester_type tester,
                                                         validator_id evaluate)
@@ -274,12 +274,12 @@ static boolean en_passant_test_check_one_square_crossed(square sq_crossed,
  * @param evaluate address of evaluater function
  * @return true if side trait[nbply] gives check by ep. capture
  */
-boolean en_passant_test_check(numvec dir_capture,
+bool en_passant_test_check(numvec dir_capture,
                               en_passant_check_tester_type tester,
                               validator_id evaluate)
 {
   square const sq_target = move_generation_stack[CURRMOVE_OF_PLY(nbply)].capture;
-  boolean result = false;
+  bool result = false;
   ply const ply_parent = parent_ply[nbply];
 
   TraceFunctionEntry(__func__);
@@ -319,9 +319,9 @@ boolean en_passant_test_check(numvec dir_capture,
  * @param s the square
  * @return true iff an en passant capture to s is currently possible
  */
-boolean en_passant_is_capture_possible_to(Side side, square s)
+bool en_passant_is_capture_possible_to(Side side, square s)
 {
-  boolean result = false;
+  bool result = false;
   ply const ply_parent = parent_ply[nbply];
 
   TraceFunctionEntry(__func__);
@@ -429,9 +429,9 @@ square en_passant_find_potential(square sq_multistep_departure)
  * @return true iff a generated move with capture square sq_capture is an
  *         en passant capture
  */
-boolean en_passant_is_ep_capture(square sq_capture)
+bool en_passant_is_ep_capture(square sq_capture)
 {
-  boolean const result = sq_capture>square_h8 && sq_capture<maxsquare;
+  bool const result = sq_capture>square_h8 && sq_capture<maxsquare;
 
   TraceFunctionEntry(__func__);
   TraceSquare(sq_capture-offset_en_passant_capture);

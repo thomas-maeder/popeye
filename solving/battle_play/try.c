@@ -35,9 +35,9 @@ static unsigned int user_set_max_nr_refutations;
  * @param tok input token from which to read the number
  * @return true iff the number could be successfully read
  */
-boolean read_max_nr_refutations(char const *tok)
+bool read_max_nr_refutations(char const *tok)
 {
-  boolean result;
+  bool result;
   char *end;
   unsigned long ul;
 

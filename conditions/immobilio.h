@@ -8,13 +8,13 @@
 /* Implementation of condition Immobilio
  */
 
-extern boolean immobilio_is_restricted_to_walks;
-extern boolean immobilio_is_walk_affected[nr_piece_walks];
+extern bool immobilio_is_restricted_to_walks;
+extern bool immobilio_is_walk_affected[nr_piece_walks];
 
 /* Validate an observater according to Immobilio
  * @return true iff the observation is valid
  */
-boolean immobilio_validate_observer(slice_index si);
+bool immobilio_validate_observer(slice_index si);
 
 /* Generate moves for a single piece
  * @param identifies generator slice

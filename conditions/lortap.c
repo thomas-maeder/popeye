@@ -6,9 +6,9 @@
 #include "solving/pipe.h"
 #include "debugging/trace.h"
 
-static boolean is_mover_unsupported(numecoup n)
+static bool is_mover_unsupported(numecoup n)
 {
-  boolean result;
+  bool result;
 
   TraceFunctionEntry(__func__);
   TraceFunctionParamListEnd();
@@ -26,7 +26,7 @@ static boolean is_mover_unsupported(numecoup n)
 /* Validate an observation according to Lortap
  * @return true iff the observation is valid
  */
-boolean lortap_validate_observation(slice_index si)
+bool lortap_validate_observation(slice_index si)
 {
   return (is_mover_unsupported(CURRMOVE_OF_PLY(nbply))
           && pipe_validate_observation_recursive_delegate(si));

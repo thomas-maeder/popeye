@@ -17,7 +17,7 @@ void reset_max_flights(void);
  * @param textToken text token from which to read
  * @return true iff max flight setting was successfully read
  */
-boolean read_max_flights(const char *textToken);
+bool read_max_flights(const char *textToken);
 
 /* Retrieve the current max flights setting
  * @return current max flights setting
