@@ -784,8 +784,12 @@ static char *ReadOrigin(void)
 {
   if (ReadToEndOfLine())
   {
-    strcat(ActOrigin,InputLine);
-    strcat(ActOrigin,"\n");
+    size_t const len = strlen(ActOrigin);
+    if (len < sizeof(ActOrigin)-1)
+    {
+      snprintf(ActOrigin+len, sizeof(ActOrigin)-1-len, "%s", InputLine);
+      strcat(ActOrigin,"\n");
+    }
   }
 
   return ReadNextTokStr();
