@@ -754,8 +754,12 @@ static char *ReadAuthor(void)
 {
   if (ReadToEndOfLine())
   {
-    strcat(ActAuthor,InputLine);
-    strcat(ActAuthor,"\n");
+    size_t const len = strlen(ActAuthor);
+    if (len < sizeof(ActAuthor)-1)
+    {
+      snprintf(ActAuthor+len, sizeof(ActAuthor)-1-len, "%s", InputLine);
+      strcat(ActAuthor,"\n");
+    }
   }
 
   return ReadNextTokStr();
@@ -765,8 +769,12 @@ static char *ReadAward(void)
 {
   if (ReadToEndOfLine())
   {
-    strcpy(ActAward,InputLine);
-    strcat(ActAward, "\n");
+    size_t const len = strlen(ActAward);
+    if (len < sizeof(ActAward)-1)
+    {
+      snprintf(ActAward+len, sizeof(ActAward)-1-len, "%s", InputLine);
+      strcat(ActAward,"\n");
+    }
   }
 
   return ReadNextTokStr();
@@ -787,8 +795,12 @@ static char *ReadTitle(void)
 {
   if (ReadToEndOfLine())
   {
-    strcat(ActTitle,InputLine);
-    strcat(ActTitle,"\n");
+    size_t const len = strlen(ActTitle);
+    if (len < sizeof(ActTitle)-1)
+    {
+      snprintf(ActTitle+len, sizeof(ActTitle)-1-len, "%s", InputLine);
+      strcat(ActTitle,"\n");
+    }
   }
 
   return ReadNextTokStr();
