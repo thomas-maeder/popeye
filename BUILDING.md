@@ -92,9 +92,7 @@ docker run --rm --tty --interactive --user $(id -u):$(id -g) --volume "$PWD":/sr
 
 #### MacOS
 
-For cross-compilation for MacOS, it is probably easiest to build a docker image based on `crazymax/osxcross` (ask your favorite AI how to do that); make sure to provide the following packages:
-
-`build-essential autoconf automake libtool pkg-config clang lld libc6-dev`
+For cross-compilation for MacOS, it is probably easiest to build a docker image based on `crazymax/osxcross` (ask your favorite AI how to do that); make sure to install `clang`.
 
 If your image is `osxcross-26.1-ubuntu-26.04`, then do:
 ```
@@ -119,18 +117,6 @@ depending on the target architecture. And yes:
 Compiling Popeye into WebAssembly can be done using something like:
 ```
 docker run --rm --interactive --tty --volume $PWD:/src --user $(id -u):$(id -g) --name emcc emscripten/emsdk:latest bash
-```
-To continue, we need autoconf, which can be only installed as `root` in a separate shell of the same container:
-```
-docker exec --interactive --tty --user=root emcc bash
-apt update
-apt install autoconf
-exit
-```
-
-and now, in the first shell:
-```
-./autogen.sh
 ./configure CC=emcc LDFLAGS="-s ALLOW_MEMORY_GROWTH -s STACK_SIZE=2MB -s STACK_OVERFLOW_CHECK=2 -s ASSERTIONS" --program-suffix=.js
 make install
 ```
@@ -149,6 +135,12 @@ npx http-server -o -a 127.0.0.1 --port 0 -c-1
 
 1. Run `./autogen.sh` to regenerate the build system
 2. Run `./configure` and `make` to rebuild
+
+If all else fails, 
+```
+./configure --enable-maintainer-mode
+```
+can be used to rebuild the make machinery.
 
 ### Adding a new source directory
 
